@@ -325,3 +325,23 @@ function cobra_ai_get_feature_settings(string $feature_id, ?string $key = null, 
 function cobra_ai_admin(): ?\CobraAI\Admin {
     return cobra_ai()->admin;
 }
+
+/**
+ * Translated, correctly pluralized name of a Stripe billing interval
+ * (day / week / month / year). Unknown values are returned unchanged.
+ */
+function cobra_ai_billing_interval_label(string $interval, int $count = 1): string
+{
+    switch (strtolower($interval)) {
+        case 'day':
+            return _n('day', 'days', $count, 'cobra-ai');
+        case 'week':
+            return _n('week', 'weeks', $count, 'cobra-ai');
+        case 'month':
+            return _n('month', 'months', $count, 'cobra-ai');
+        case 'year':
+            return _n('year', 'years', $count, 'cobra-ai');
+    }
+
+    return $interval;
+}

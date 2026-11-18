@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Cobra AI\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-31 12:00+0000\n"
-"PO-Revision-Date: 2025-03-31 12:00+0000\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2026-11-18 12:00+0000\n"
+"Last-Translator: Cobra AI\n"
 "Language-Team: \n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
@@ -969,3 +969,6242 @@ msgstr "Renseignez le prix, le nombre de crédits et le type de crédit"
 
 msgid "Publish the product — it will be available via the shortcode <code>[stripe_product id=\"...\"]</code>"
 msgstr "Publiez le produit — il sera disponible via le shortcode <code>[stripe_product id=\"...\"]</code>"
+# --- Added 2026-11-18: translations for strings that were missing ---
+
+#: admin/views/dashboard.php:43
+msgid "Cobra AI Dashboard"
+msgstr "Tableau de bord Cobra AI"
+
+#: admin/views/dashboard.php:52
+msgid "No features are currently active. %1$sGo to Features%2$s to enable some features."
+msgstr "Aucune fonctionnalité n'est active pour le moment. %1$sAllez dans Fonctionnalités%2$s pour en activer."
+
+#: admin/views/dashboard.php:67
+msgid "Active Features"
+msgstr "Fonctionnalités actives"
+
+#: admin/views/dashboard.php:75
+msgid "Memory Limit"
+msgstr "Limite de mémoire"
+
+#: admin/views/dashboard.php:83
+msgid "Max Execution Time"
+msgstr "Temps d'exécution maximal"
+
+#: admin/views/dashboard.php:91
+msgid "Upload Limit"
+msgstr "Limite de téléversement"
+
+#: admin/views/dashboard.php:101
+msgid "Manage Features"
+msgstr "Gérer les fonctionnalités"
+
+#: admin/views/dashboard.php:134
+msgid "by %s"
+msgstr "par %s"
+
+#: admin/views/dashboard.php:142
+msgid "Usage"
+msgstr "Utilisation"
+
+#: admin/views/dashboard.php:161
+msgid "Help"
+msgstr "Aide"
+
+#: admin/views/dashboard.php:173
+msgid "No features are currently active. %1$sGo to the Features page%2$s to enable some features."
+msgstr "Aucune fonctionnalité n'est active pour le moment. %1$sAllez sur la page Fonctionnalités%2$s pour en activer."
+
+#: admin/views/dashboard.php:186
+msgid "Quick Actions"
+msgstr "Actions rapides"
+
+#: admin/views/dashboard.php:197
+msgid "Global Settings"
+msgstr "Paramètres globaux"
+
+#: admin/views/dashboard.php:203
+msgid "Clear Cache"
+msgstr "Vider le cache"
+
+#: admin/views/dashboard.php:240
+msgid "Loading documentation..."
+msgstr "Chargement de la documentation..."
+
+#: admin/views/dashboard.php:265
+msgid "Error loading documentation"
+msgstr "Erreur lors du chargement de la documentation"
+
+#: admin/views/dashboard.php:291
+msgid "Failed to clear cache"
+msgstr "Échec du vidage du cache"
+
+#: admin/views/features.php:44
+msgid "Feature settings updated successfully."
+msgstr "Paramètres de la fonctionnalité mis à jour avec succès."
+
+#: admin/views/features.php:52
+msgid "Status:"
+msgstr "Statut :"
+
+#: admin/views/features.php:56
+msgid "Active"
+msgstr "Actif"
+
+#: admin/views/features.php:57
+msgid "Inactive"
+msgstr "Inactif"
+
+#: admin/views/features.php:63
+msgid "Search:"
+msgstr "Rechercher :"
+
+#: admin/views/features.php:65
+msgid "Search features..."
+msgstr "Rechercher des fonctionnalités..."
+
+#: admin/views/features.php:94
+msgid "Feature is healthy"
+msgstr "La fonctionnalité fonctionne correctement"
+
+#: admin/views/features.php:98
+msgid "Feature has warnings"
+msgstr "La fonctionnalité présente des avertissements"
+
+#: admin/views/features.php:108
+msgid "Feature has errors"
+msgstr "La fonctionnalité présente des erreurs"
+
+#: admin/views/features.php:124
+msgid "View Documentation"
+msgstr "Voir la documentation"
+
+#: admin/views/features.php:130
+msgid "Cannot activate - dependencies not met"
+msgstr "Activation impossible : dépendances non satisfaites"
+
+#: admin/views/features.php:155
+msgid "By %s"
+msgstr "Par %s"
+
+#: admin/views/features.php:164
+msgid "Required Features:"
+msgstr "Fonctionnalités requises :"
+
+#: admin/views/features.php:180
+msgid "One or more dependencies are missing"
+msgstr "Une ou plusieurs dépendances sont manquantes"
+
+#: admin/views/features.php:198
+msgid "Dependencies:"
+msgstr "Dépendances :"
+
+#: admin/views/features.php:224
+msgid "30-Day Usage:"
+msgstr "Utilisation sur 30 jours :"
+
+#: admin/views/features.php:245
+msgid "View Logs"
+msgstr "Voir les journaux"
+
+#: admin/views/features.php:262
+msgid "No features are currently available."
+msgstr "Aucune fonctionnalité n'est disponible pour le moment."
+
+#: admin/views/features.php:287
+msgid "Feature Logs"
+msgstr "Journaux de la fonctionnalité"
+
+#: admin/views/features.php:340
+msgid "Failed to update feature status."
+msgstr "Échec de la mise à jour du statut de la fonctionnalité."
+
+#: admin/views/features.php:422
+msgid "Loading logs..."
+msgstr "Chargement des journaux..."
+
+#: admin/views/features.php:445
+msgid "All Levels"
+msgstr "Tous les niveaux"
+
+#: admin/views/features.php:446
+msgid "Errors"
+msgstr "Erreurs"
+
+#: admin/views/features.php:447
+msgid "Warnings"
+msgstr "Avertissements"
+
+#: admin/views/features.php:448
+msgid "Info"
+msgstr "Infos"
+
+#: admin/views/features.php:451
+msgid "Search logs..."
+msgstr "Rechercher dans les journaux..."
+
+#: admin/views/features.php:457
+msgid "Time"
+msgstr "Heure"
+
+#: admin/views/features.php:458
+msgid "Level"
+msgstr "Niveau"
+
+#: admin/views/features.php:460
+msgid "Context"
+msgstr "Contexte"
+
+#: admin/views/features.php:472
+msgid "View Context"
+msgstr "Voir le contexte"
+
+#: admin/views/features.php:501
+msgid "No logs found for this feature."
+msgstr "Aucun journal trouvé pour cette fonctionnalité."
+
+#: admin/views/features.php:514
+msgid "Failed to load logs. Please try again."
+msgstr "Échec du chargement des journaux. Veuillez réessayer."
+
+#: admin/views/features.php:555
+msgid "Log Context"
+msgstr "Contexte du journal"
+
+#: admin/views/settings.php:97
+msgid "Never"
+msgstr "Jamais"
+
+#: admin/views/settings.php:104
+msgid "Cobra AI Global Settings"
+msgstr "Paramètres globaux de Cobra AI"
+
+#: admin/views/settings.php:110
+msgid "Settings updated successfully."
+msgstr "Paramètres mis à jour avec succès."
+
+#: admin/views/settings.php:116
+msgid "Failed to save settings. Please try again."
+msgstr "Échec de l'enregistrement des paramètres. Veuillez réessayer."
+
+#: admin/views/settings.php:131
+msgid "Core Settings"
+msgstr "Paramètres principaux"
+
+#: admin/views/settings.php:137
+msgid "Security, Performance & Logging"
+msgstr "Sécurité, performances et journalisation"
+
+#: admin/views/settings.php:143
+msgid "Database Backup"
+msgstr "Sauvegarde de la base de données"
+
+#: admin/views/settings.php:149
+msgid "System Info"
+msgstr "Infos système"
+
+#: admin/views/settings.php:155
+msgid "Logs"
+msgstr "Journaux"
+
+#: admin/views/settings.php:169
+msgid "Core Configuration"
+msgstr "Configuration principale"
+
+#: admin/views/settings.php:171
+msgid "Configure the basic settings for Cobra AI plugin operation."
+msgstr "Configurez les paramètres de base du fonctionnement du plugin Cobra AI."
+
+#: admin/views/settings.php:176
+msgid "Environment Mode"
+msgstr "Mode d'environnement"
+
+#: admin/views/settings.php:184
+msgid "Staging"
+msgstr "Préproduction"
+
+#: admin/views/settings.php:187
+msgid "Development"
+msgstr "Développement"
+
+#: admin/views/settings.php:190
+msgid "Choose the environment mode for appropriate error handling and logging."
+msgstr "Choisissez le mode d'environnement pour une gestion des erreurs et une journalisation adaptées."
+
+#: admin/views/settings.php:196
+msgid "Data Handling Mode"
+msgstr "Mode de traitement des données"
+
+#: admin/views/settings.php:201
+msgid "Strict - Maximum validation"
+msgstr "Strict - Validation maximale"
+
+#: admin/views/settings.php:204
+msgid "Balanced - Standard validation"
+msgstr "Équilibré - Validation standard"
+
+#: admin/views/settings.php:207
+msgid "Flexible - Minimal validation"
+msgstr "Souple - Validation minimale"
+
+#: admin/views/settings.php:210
+msgid "Controls how strictly data is validated and processed."
+msgstr "Définit la rigueur de la validation et du traitement des données."
+
+#: admin/views/settings.php:216
+msgid "Plugin Timezone"
+msgstr "Fuseau horaire du plugin"
+
+#: admin/views/settings.php:221
+msgid "Use WordPress Timezone"
+msgstr "Utiliser le fuseau horaire de WordPress"
+
+#: admin/views/settings.php:227
+msgid "Server Timezone"
+msgstr "Fuseau horaire du serveur"
+
+#: admin/views/settings.php:235
+msgid "Automatic Cleanup"
+msgstr "Nettoyage automatique"
+
+#: admin/views/settings.php:241
+msgid "Enable automatic cleanup of old data"
+msgstr "Activer le nettoyage automatique des anciennes données"
+
+#: admin/views/settings.php:246
+msgid "Delete data older than (days)"
+msgstr "Supprimer les données de plus de (jours)"
+
+#: admin/views/settings.php:254
+msgid "Feature Management"
+msgstr "Gestion des fonctionnalités"
+
+#: admin/views/settings.php:260
+msgid "Auto-update feature configurations"
+msgstr "Mettre à jour automatiquement les configurations des fonctionnalités"
+
+#: admin/views/settings.php:265
+msgid "Enable feature isolation (prevents conflicts)"
+msgstr "Activer l'isolation des fonctionnalités (évite les conflits)"
+
+#: admin/views/settings.php:280
+msgid "Security Settings"
+msgstr "Paramètres de sécurité"
+
+#: admin/views/settings.php:285
+msgid "Rate Limiting"
+msgstr "Limitation du débit"
+
+#: admin/views/settings.php:290
+msgid "Enable rate limiting protection"
+msgstr "Activer la protection par limitation du débit"
+
+#: admin/views/settings.php:295
+msgid "Max requests per hour per user"
+msgstr "Nombre maximal de requêtes par heure et par utilisateur"
+
+#: admin/views/settings.php:300
+msgid "Rate limit period (seconds)"
+msgstr "Période de limitation (secondes)"
+
+#: admin/views/settings.php:308
+msgid "IP Access Control"
+msgstr "Contrôle d'accès par IP"
+
+#: admin/views/settings.php:311
+msgid "Leave empty to allow all IPs, or enter one IP per line"
+msgstr "Laissez vide pour autoriser toutes les IP, ou saisissez une IP par ligne"
+
+#: admin/views/settings.php:319
+msgid "Restrict access to specific IP addresses. Leave empty to allow all."
+msgstr "Restreint l'accès à des adresses IP précises. Laissez vide pour tout autoriser."
+
+#: admin/views/settings.php:324
+msgid "Authentication"
+msgstr "Authentification"
+
+#: admin/views/settings.php:329
+msgid "Require user authentication for API access"
+msgstr "Exiger l'authentification de l'utilisateur pour l'accès à l'API"
+
+#: admin/views/settings.php:334
+msgid "Enable API key authentication"
+msgstr "Activer l'authentification par clé API"
+
+#: admin/views/settings.php:346
+msgid "Performance Settings"
+msgstr "Paramètres de performance"
+
+#: admin/views/settings.php:351
+msgid "Caching"
+msgstr "Mise en cache"
+
+#: admin/views/settings.php:356
+msgid "Enable response caching"
+msgstr "Activer la mise en cache des réponses"
+
+#: admin/views/settings.php:361
+msgid "Cache duration (seconds)"
+msgstr "Durée du cache (secondes)"
+
+#: admin/views/settings.php:366
+msgid "Enable cache compression"
+msgstr "Activer la compression du cache"
+
+#: admin/views/settings.php:373
+msgid "Optimization"
+msgstr "Optimisation"
+
+#: admin/views/settings.php:378
+msgid "Minify JSON output"
+msgstr "Minifier la sortie JSON"
+
+#: admin/views/settings.php:383
+msgid "Enable lazy loading for features"
+msgstr "Activer le chargement différé des fonctionnalités"
+
+#: admin/views/settings.php:388
+msgid "Max execution time (seconds)"
+msgstr "Temps d'exécution maximal (secondes)"
+
+#: admin/views/settings.php:395
+msgid "Resource Limits"
+msgstr "Limites de ressources"
+
+#: admin/views/settings.php:400
+msgid "Memory limit (MB)"
+msgstr "Limite de mémoire (Mo)"
+
+#: admin/views/settings.php:405
+msgid "Max concurrent requests"
+msgstr "Nombre maximal de requêtes simultanées"
+
+#: admin/views/settings.php:417
+msgid "Logging Settings"
+msgstr "Paramètres de journalisation"
+
+#: admin/views/settings.php:422
+msgid "General Logging"
+msgstr "Journalisation générale"
+
+#: admin/views/settings.php:427
+msgid "Enable system logging"
+msgstr "Activer la journalisation système"
+
+#: admin/views/settings.php:433
+msgid "Error - Critical issues only"
+msgstr "Erreur - Problèmes critiques uniquement"
+
+#: admin/views/settings.php:436
+msgid "Warning - Errors and warnings"
+msgstr "Avertissement - Erreurs et avertissements"
+
+#: admin/views/settings.php:439
+msgid "Info - General information"
+msgstr "Info - Informations générales"
+
+#: admin/views/settings.php:442
+msgid "Debug - Everything (development only)"
+msgstr "Débogage - Tout (développement uniquement)"
+
+#: admin/views/settings.php:445
+msgid "Logging level"
+msgstr "Niveau de journalisation"
+
+#: admin/views/settings.php:452
+msgid "Log Management"
+msgstr "Gestion des journaux"
+
+#: admin/views/settings.php:457
+msgid "Keep logs for (days)"
+msgstr "Conserver les journaux pendant (jours)"
+
+#: admin/views/settings.php:462
+msgid "Max log file size (MB)"
+msgstr "Taille maximale du fichier journal (Mo)"
+
+#: admin/views/settings.php:467
+msgid "Log user actions"
+msgstr "Journaliser les actions des utilisateurs"
+
+#: admin/views/settings.php:472
+msgid "Log API requests"
+msgstr "Journaliser les requêtes API"
+
+#: admin/views/settings.php:486
+msgid "Database Backup Management"
+msgstr "Gestion des sauvegardes de la base de données"
+
+#: admin/views/settings.php:488
+msgid "Backup and restore your Cobra AI plugin data and configurations."
+msgstr "Sauvegardez et restaurez les données et configurations du plugin Cobra AI."
+
+#: admin/views/settings.php:492
+msgid "Backup Information"
+msgstr "Informations sur les sauvegardes"
+
+#: admin/views/settings.php:495
+msgid "Last Backup"
+msgstr "Dernière sauvegarde"
+
+#: admin/views/settings.php:504
+msgid "Backup Location"
+msgstr "Emplacement des sauvegardes"
+
+#: admin/views/settings.php:507
+msgid "Default backup directory. Make sure this location is writable."
+msgstr "Dossier de sauvegarde par défaut. Assurez-vous que cet emplacement est accessible en écriture."
+
+#: admin/views/settings.php:511
+msgid "Database Size"
+msgstr "Taille de la base de données"
+
+#: admin/views/settings.php:522
+msgid "Backup Settings"
+msgstr "Paramètres de sauvegarde"
+
+#: admin/views/settings.php:525
+msgid "Automatic Backup"
+msgstr "Sauvegarde automatique"
+
+#: admin/views/settings.php:530
+msgid "Enable automatic daily backups"
+msgstr "Activer les sauvegardes quotidiennes automatiques"
+
+#: admin/views/settings.php:540
+msgid "Backup time (24h format)"
+msgstr "Heure de sauvegarde (format 24 h)"
+
+#: admin/views/settings.php:547
+msgid "Backup Retention"
+msgstr "Conservation des sauvegardes"
+
+#: admin/views/settings.php:552
+msgid "Keep backups for (days)"
+msgstr "Conserver les sauvegardes pendant (jours)"
+
+#: admin/views/settings.php:557
+msgid "Maximum number of backups to keep"
+msgstr "Nombre maximal de sauvegardes à conserver"
+
+#: admin/views/settings.php:564
+msgid "Backup Options"
+msgstr "Options de sauvegarde"
+
+#: admin/views/settings.php:569
+msgid "Include uploaded files"
+msgstr "Inclure les fichiers téléversés"
+
+#: admin/views/settings.php:574
+msgid "Compress backup files"
+msgstr "Compresser les fichiers de sauvegarde"
+
+#: admin/views/settings.php:579
+msgid "Email notification on backup completion"
+msgstr "Notification par e-mail à la fin de la sauvegarde"
+
+#: admin/views/settings.php:589
+msgid "Custom backup directory (leave empty to use default location)"
+msgstr "Dossier de sauvegarde personnalisé (laissez vide pour utiliser l'emplacement par défaut)"
+
+#: admin/views/settings.php:597
+msgid "Backup Actions"
+msgstr "Actions de sauvegarde"
+
+#: admin/views/settings.php:599
+msgid "Creating backup..."
+msgstr "Création de la sauvegarde..."
+
+#: admin/views/settings.php:601
+msgid "Create Backup Now"
+msgstr "Créer une sauvegarde maintenant"
+
+#: admin/views/settings.php:605
+msgid "Download Latest Backup"
+msgstr "Télécharger la dernière sauvegarde"
+
+#: admin/views/settings.php:609
+msgid "Restore from Backup"
+msgstr "Restaurer depuis une sauvegarde"
+
+#: admin/views/settings.php:613
+msgid "Cleanup Old Backups"
+msgstr "Nettoyer les anciennes sauvegardes"
+
+#: admin/views/settings.php:619
+msgid "Restore from File"
+msgstr "Restaurer depuis un fichier"
+
+#: admin/views/settings.php:622
+msgid "Upload & Restore"
+msgstr "Téléverser et restaurer"
+
+#: admin/views/settings.php:624
+msgid "Upload a backup file (.sql or .zip) to restore your data."
+msgstr "Téléversez un fichier de sauvegarde (.sql ou .zip) pour restaurer vos données."
+
+#: admin/views/settings.php:630
+msgid "Backup History"
+msgstr "Historique des sauvegardes"
+
+#: admin/views/settings.php:636
+msgid "Size"
+msgstr "Taille"
+
+#: admin/views/settings.php:645
+msgid "No backups found. Create your first backup above."
+msgstr "Aucune sauvegarde trouvée. Créez votre première sauvegarde ci-dessus."
+
+#: admin/views/settings.php:660
+msgid "System Information"
+msgstr "Informations système"
+
+#: admin/views/settings.php:662
+msgid "Detailed information about your server environment and Cobra AI plugin status."
+msgstr "Informations détaillées sur votre environnement serveur et l'état du plugin Cobra AI."
+
+#: admin/views/settings.php:666
+msgid "WordPress & PHP Environment"
+msgstr "Environnement WordPress et PHP"
+
+#: admin/views/settings.php:670
+msgid "WordPress Version"
+msgstr "Version de WordPress"
+
+#: admin/views/settings.php:681
+msgid "PHP Version"
+msgstr "Version de PHP"
+
+#: admin/views/settings.php:718
+msgid "Upload Max Filesize"
+msgstr "Taille maximale de téléversement"
+
+#: admin/views/settings.php:723
+msgid "Post Max Size"
+msgstr "Taille maximale des requêtes POST"
+
+#: admin/views/settings.php:728
+msgid "Max Input Vars"
+msgstr "Nombre maximal de variables d'entrée"
+
+#: admin/views/settings.php:744
+msgid "Server & Database"
+msgstr "Serveur et base de données"
+
+#: admin/views/settings.php:748
+msgid "Server Software"
+msgstr "Logiciel serveur"
+
+#: admin/views/settings.php:753
+msgid "Database Version"
+msgstr "Version de la base de données"
+
+#: admin/views/settings.php:758
+msgid "Active Plugins"
+msgstr "Extensions actives"
+
+#: admin/views/settings.php:763
+msgid "Active Theme"
+msgstr "Thème actif"
+
+#: admin/views/settings.php:773
+msgid "Debug & Development"
+msgstr "Débogage et développement"
+
+#: admin/views/settings.php:793
+msgid "Display Errors"
+msgstr "Affichage des erreurs"
+
+#: admin/views/settings.php:804
+msgid "Cobra AI Version"
+msgstr "Version de Cobra AI"
+
+#: admin/views/settings.php:814
+msgid "System Actions"
+msgstr "Actions système"
+
+#: admin/views/settings.php:822
+msgid "Clear Logs"
+msgstr "Vider les journaux"
+
+#: admin/views/settings.php:826
+msgid "Run Diagnostics"
+msgstr "Lancer le diagnostic"
+
+#: admin/views/settings.php:830
+msgid "Download System Info"
+msgstr "Télécharger les infos système"
+
+#: admin/views/settings.php:834
+msgid "Test Email"
+msgstr "Tester l'e-mail"
+
+#: admin/views/settings.php:841
+msgid "Diagnostic Results"
+msgstr "Résultats du diagnostic"
+
+#: admin/views/settings.php:854
+msgid "System Logs"
+msgstr "Journaux système"
+
+#: admin/views/settings.php:868
+msgid "Level:"
+msgstr "Niveau :"
+
+#: admin/views/settings.php:870
+msgid "All levels"
+msgstr "Tous les niveaux"
+
+#: admin/views/settings.php:878
+msgid "Show:"
+msgstr "Afficher :"
+
+#: admin/views/settings.php:887
+msgid "Filter"
+msgstr "Filtrer"
+
+#: admin/views/settings.php:891
+msgid "Clear All Logs"
+msgstr "Vider tous les journaux"
+
+#: admin/views/settings.php:896
+msgid "No logs to display."
+msgstr "Aucun journal à afficher."
+
+#: admin/views/settings.php:928
+msgid "View"
+msgstr "Voir"
+
+#: admin/views/settings.php:959
+msgid "Save Settings"
+msgstr "Enregistrer les paramètres"
+
+#: admin/views/settings.php:960
+msgid "Are you sure you want to reset all settings to default values?"
+msgstr "Voulez-vous vraiment réinitialiser tous les paramètres à leurs valeurs par défaut ?"
+
+#: admin/views/settings.php:961
+msgid "Reset to Defaults"
+msgstr "Réinitialiser aux valeurs par défaut"
+
+#: admin/views/settings.php:989
+msgid "Are you sure you want to delete all logs? This cannot be undone."
+msgstr "Voulez-vous vraiment supprimer tous les journaux ? Cette action est irréversible."
+
+#: admin/views/settings.php:1004
+msgid "Failed to clear logs"
+msgstr "Échec du vidage des journaux"
+
+#: admin/views/settings.php:1060
+msgid "Are you sure you want to clear the cache?"
+msgstr "Voulez-vous vraiment vider le cache ?"
+
+#: admin/views/settings.php:1061
+msgid "Clearing cache..."
+msgstr "Vidage du cache..."
+
+#: admin/views/settings.php:1068
+msgid "Cache cleared successfully."
+msgstr "Cache vidé avec succès."
+
+#: admin/views/settings.php:1070
+msgid "Error clearing cache."
+msgstr "Erreur lors du vidage du cache."
+
+#: admin/views/settings.php:1079
+msgid "Are you sure you want to clear all logs?"
+msgstr "Voulez-vous vraiment vider tous les journaux ?"
+
+#: admin/views/settings.php:1080
+msgid "Clearing logs..."
+msgstr "Vidage des journaux..."
+
+#: admin/views/settings.php:1087
+msgid "Logs cleared successfully."
+msgstr "Journaux vidés avec succès."
+
+#: admin/views/settings.php:1089
+msgid "Error clearing logs."
+msgstr "Erreur lors du vidage des journaux."
+
+#: admin/views/settings.php:1098
+msgid "Running diagnostics..."
+msgstr "Diagnostic en cours..."
+
+#: admin/views/settings.php:1108
+msgid "Error running diagnostics."
+msgstr "Erreur lors du diagnostic."
+
+#: admin/views/settings.php:1128
+msgid "Backup created successfully."
+msgstr "Sauvegarde créée avec succès."
+
+#: admin/views/settings.php:1131
+msgid "Error creating backup: "
+msgstr "Erreur lors de la création de la sauvegarde : "
+
+#: admin/views/settings.php:1143
+msgid "Are you sure you want to delete old backup files?"
+msgstr "Voulez-vous vraiment supprimer les anciens fichiers de sauvegarde ?"
+
+#: admin/views/settings.php:1144
+msgid "Cleaning up old backups..."
+msgstr "Nettoyage des anciennes sauvegardes..."
+
+#: admin/views/settings.php:1151
+msgid "Old backups cleaned up successfully."
+msgstr "Anciennes sauvegardes nettoyées avec succès."
+
+#: admin/views/settings.php:1154
+msgid "Error cleaning up backups."
+msgstr "Erreur lors du nettoyage des sauvegardes."
+
+#: admin/views/settings.php:1184
+msgid "Enter email address to send test email:"
+msgstr "Saisissez l'adresse e-mail à laquelle envoyer l'e-mail de test :"
+
+#: admin/views/settings.php:1186
+msgid "Sending test email..."
+msgstr "Envoi de l'e-mail de test..."
+
+#: admin/views/settings.php:1194
+msgid "Test email sent successfully."
+msgstr "E-mail de test envoyé avec succès."
+
+#: admin/views/settings.php:1196
+msgid "Error sending test email: "
+msgstr "Erreur lors de l'envoi de l'e-mail de test : "
+
+#: admin/views/settings.php:1206
+msgid "Are you sure you want to reset all settings to default values? This cannot be undone."
+msgstr "Voulez-vous vraiment réinitialiser tous les paramètres à leurs valeurs par défaut ? Cette action est irréversible."
+
+#: admin/views/settings.php:1207
+msgid "Resetting settings..."
+msgstr "Réinitialisation des paramètres..."
+
+#: admin/views/settings.php:1214
+msgid "Settings reset successfully. Page will reload."
+msgstr "Paramètres réinitialisés avec succès. La page va se recharger."
+
+#: admin/views/settings.php:1217
+msgid "Error resetting settings."
+msgstr "Erreur lors de la réinitialisation des paramètres."
+
+#: admin/views/settings.php:1227
+msgid "Saving settings..."
+msgstr "Enregistrement des paramètres..."
+
+#: cobra-ai-features.php:410
+msgid "Cobra AI Features requires PHP version %s or higher. You are running version %s."
+msgstr "Cobra AI Features nécessite PHP %s ou supérieur. Vous utilisez la version %s."
+
+#: cobra-ai-features.php:420
+msgid "Cobra AI Features requires WordPress version %s or higher. You are running version %s."
+msgstr "Cobra AI Features nécessite WordPress %s ou supérieur. Vous utilisez la version %s."
+
+#: features/ai/Feature.php:172
+msgid "You have reached your daily request limit."
+msgstr "Vous avez atteint votre limite quotidienne de requêtes."
+
+#: features/ai/Feature.php:176
+msgid "System is under maintenance."
+msgstr "Le système est en maintenance."
+
+#: features/ai/Feature.php:203
+msgid "At least one provider must be configured"
+msgstr "Au moins un fournisseur doit être configuré"
+
+#: features/ai/Feature.php:208
+msgid "API key is required for %s provider"
+msgstr "Une clé API est requise pour le fournisseur %s"
+
+#: features/ai/Feature.php:218
+msgid "Daily request limit must be greater than 0"
+msgstr "La limite quotidienne de requêtes doit être supérieure à 0"
+
+#: features/ai/Feature.php:225
+msgid "Maintenance message is required when maintenance is active"
+msgstr "Un message de maintenance est requis lorsque la maintenance est active"
+
+#: features/ai/Feature.php:231
+msgid "Maintenance end date must be after start date"
+msgstr "La date de fin de maintenance doit être postérieure à la date de début"
+
+#: features/ai/Feature.php:435
+msgid "Tracking not found"
+msgstr "Suivi introuvable"
+
+#: features/ai/Feature.php:439
+msgid "Forbidden"
+msgstr "Accès interdit"
+
+#: features/ai/Feature.php:452
+msgid "prompt is required"
+msgstr "Le prompt est requis"
+
+#: features/ai/Feature.php:514
+msgid "Provide either a file upload or an audio_url"
+msgstr "Fournissez soit un fichier téléversé, soit une audio_url"
+
+#: features/ai/Feature.php:537
+msgid "text is required"
+msgstr "Le texte est requis"
+
+#: features/ai/includes/AIAdmin.php:67
+msgid "AI Trackings"
+msgstr "Suivis IA"
+
+#: features/ai/includes/AIAdmin.php:107
+msgid "Are you sure you want to delete this tracking?"
+msgstr "Voulez-vous vraiment supprimer ce suivi ?"
+
+#: features/ai/includes/AIAdmin.php:108
+msgid "Loading..."
+msgstr "Chargement..."
+
+#: features/ai/includes/AIAdmin.php:109
+msgid "An error occurred"
+msgstr "Une erreur est survenue"
+
+#: features/ai/includes/AIAdmin.php:159
+msgid "Invalid user"
+msgstr "Utilisateur invalide"
+
+#: features/ai/includes/AIAdmin.php:188
+msgid "AI Requests"
+msgstr "Requêtes IA"
+
+#: features/ai/includes/AIAdmin.php:207
+msgid "Total: %d<br>Today: %d"
+msgstr "Total : %d<br>Aujourd'hui : %d"
+
+#: features/ai/includes/AIAdmin.php:220
+msgid "View History"
+msgstr "Voir l'historique"
+
+#: features/ai/includes/AIAdmin.php:238
+msgid "AI History"
+msgstr "Historique IA"
+
+#: features/ai/includes/AIAdmin.php:275
+msgid "Permission denied"
+msgstr "Permission refusée"
+
+#: features/ai/includes/AIAdmin.php:342
+msgid "Failed to delete tracking"
+msgstr "Échec de la suppression du suivi"
+
+#: features/ai/includes/AIAdmin.php:361
+msgid "AI features are currently in maintenance mode. Message: %s"
+msgstr "Les fonctionnalités IA sont actuellement en mode maintenance. Message : %s"
+
+#: features/ai/includes/AIAdmin.php:373
+msgid "API key not configured for %s provider"
+msgstr "Clé API non configurée pour le fournisseur %s"
+
+#: features/ai/includes/AIAdmin.php:426
+msgid "Missing required parameters"
+msgstr "Paramètres requis manquants"
+
+#: features/ai/includes/AIAdmin.php:459
+msgid "Unsupported provider: %s"
+msgstr "Fournisseur non pris en charge : %s"
+
+#: features/ai/includes/AIAdmin.php:486
+msgid "Unknown error occurred"
+msgstr "Une erreur inconnue est survenue"
+
+#: features/ai/includes/AIAdmin.php:492
+msgid "Successfully connected to OpenAI API"
+msgstr "Connexion à l'API OpenAI réussie"
+
+#: features/ai/includes/AIAdmin.php:497
+msgid "OpenAI connection failed: %s"
+msgstr "Échec de la connexion à OpenAI : %s"
+
+#: features/ai/includes/AIAdmin.php:525
+msgid "Invalid API key"
+msgstr "Clé API invalide"
+
+#: features/ai/includes/AIAdmin.php:530
+msgid "Successfully connected to Claude API"
+msgstr "Connexion à l'API Claude réussie"
+
+#: features/ai/includes/AIAdmin.php:535
+msgid "Claude connection failed: %s"
+msgstr "Échec de la connexion à Claude : %s"
+
+#: features/ai/includes/AIAdmin.php:571
+msgid "Successfully connected to Gemini API"
+msgstr "Connexion à l'API Gemini réussie"
+
+#: features/ai/includes/AIAdmin.php:576
+msgid "Gemini connection failed: %s"
+msgstr "Échec de la connexion à Gemini : %s"
+
+#: features/ai/includes/AIAdmin.php:609
+msgid "Successfully connected to Perplexity API"
+msgstr "Connexion à l'API Perplexity réussie"
+
+#: features/ai/includes/AIAdmin.php:614
+msgid "Perplexity connection failed: %s"
+msgstr "Échec de la connexion à Perplexity : %s"
+
+#: features/ai/includes/AIManager.php:143
+msgid "Invalid or inactive AI provider"
+msgstr "Fournisseur IA invalide ou inactif"
+
+#: features/ai/includes/AIManager.php:149
+msgid "User not logged in"
+msgstr "Utilisateur non connecté"
+
+#: features/ai/includes/AIProvider.php:89
+msgid "API key is required"
+msgstr "Une clé API est requise"
+
+#: features/ai/includes/AIProvider.php:192
+msgid "Request failed after multiple retries"
+msgstr "La requête a échoué après plusieurs tentatives"
+
+#: features/ai/includes/AIProvider.php:363
+msgid "Provider %s does not support image generation"
+msgstr "Le fournisseur %s ne prend pas en charge la génération d'images"
+
+#: features/ai/includes/AIProvider.php:378
+msgid "Provider %s does not support audio transcription"
+msgstr "Le fournisseur %s ne prend pas en charge la transcription audio"
+
+#: features/ai/includes/AIProvider.php:393
+msgid "Provider %s does not support text-to-speech"
+msgstr "Le fournisseur %s ne prend pas en charge la synthèse vocale"
+
+#: features/ai/includes/AIProvider.php:438
+msgid "cURL is required for audio file uploads"
+msgstr "cURL est requis pour le téléversement de fichiers audio"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:48
+msgid "Provider"
+msgstr "Fournisseur"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:49
+msgid "Consumed"
+msgstr "Consommés"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:78
+msgid "Delete"
+msgstr "Supprimer"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:204
+msgid "Unknown User"
+msgstr "Utilisateur inconnu"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:222
+msgid "View All"
+msgstr "Tout voir"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:296
+msgid "View Full"
+msgstr "Voir en entier"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:329
+msgid "Completed"
+msgstr "Terminé"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:432
+msgid "Text"
+msgstr "Texte"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:443
+msgid "All providers"
+msgstr "Tous les fournisseurs"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:452
+msgid "All types"
+msgstr "Tous les types"
+
+#: features/ai/includes/Class_Tracking_List_Table.php:470
+msgid "No trackings found."
+msgstr "Aucun suivi trouvé."
+
+#: features/ai/includes/Providers/OpenAI.php:393
+msgid "No image data received from OpenAI API"
+msgstr "Aucune donnée d'image reçue de l'API OpenAI"
+
+#: features/ai/includes/Providers/OpenAI.php:415
+msgid "Invalid uploaded file"
+msgstr "Fichier téléversé invalide"
+
+#: features/ai/includes/Providers/OpenAI.php:427
+msgid "Invalid audio input. Provide a $_FILES array, an absolute file path, or a URL."
+msgstr "Entrée audio invalide. Fournissez un tableau $_FILES, un chemin de fichier absolu ou une URL."
+
+#: features/ai/includes/Providers/OpenAI.php:521
+msgid "TTS request failed"
+msgstr "Échec de la requête de synthèse vocale"
+
+#: features/ai/includes/Providers/OpenAI.php:550
+msgid "Could not create TTS upload directory"
+msgstr "Impossible de créer le dossier de téléversement de la synthèse vocale"
+
+#: features/ai/includes/Providers/OpenAI.php:557
+msgid "Could not save TTS audio file"
+msgstr "Impossible d'enregistrer le fichier audio de la synthèse vocale"
+
+#: features/ai/views/admin/trackings.php:12
+msgid "Tracking(s) deleted successfully."
+msgstr "Suivi(s) supprimé(s) avec succès."
+
+#: features/ai/views/admin/trackings.php:40
+msgid "All Providers"
+msgstr "Tous les fournisseurs"
+
+#: features/ai/views/admin/trackings.php:50
+msgid "All Statuses"
+msgstr "Tous les statuts"
+
+#: features/ai/views/admin/trackings.php:67
+msgid "All Types"
+msgstr "Tous les types"
+
+#: features/ai/views/admin/trackings.php:91
+msgid "Start Date"
+msgstr "Date de début"
+
+#: features/ai/views/admin/trackings.php:95
+msgid "End Date"
+msgstr "Date de fin"
+
+#: features/ai/views/admin/trackings.php:105
+msgid "Search trackings..."
+msgstr "Rechercher des suivis..."
+
+#: features/ai/views/admin/trackings.php:119
+msgid "Total Requests"
+msgstr "Total des requêtes"
+
+#: features/ai/views/admin/trackings.php:151
+msgid "Tracking Details"
+msgstr "Détails du suivi"
+
+#: features/ai/views/admin/trackings.php:185
+msgid "Response"
+msgstr "Réponse"
+
+#: features/ai/views/admin/user-profile-trackings.php:7
+msgid "AI Usage History"
+msgstr "Historique d'utilisation de l'IA"
+
+#: features/ai/views/admin/user-profile-trackings.php:20
+msgid "View full history"
+msgstr "Voir tout l'historique"
+
+#: features/ai/views/admin/user-profile-trackings.php:26
+msgid "Active Providers"
+msgstr "Fournisseurs actifs"
+
+#: features/ai/views/admin/user-profile-trackings.php:34
+msgid "Recent Requests"
+msgstr "Requêtes récentes"
+
+#: features/ai/views/admin/user-profile-trackings.php:40
+msgid "Model"
+msgstr "Modèle"
+
+#: features/ai/views/admin/user-profile-trackings.php:58
+msgid "No AI requests recorded yet."
+msgstr "Aucune requête IA enregistrée pour le moment."
+
+#: features/ai/views/admin/user-trackings.php:7
+msgid "Invalid user ID"
+msgstr "ID utilisateur invalide"
+
+#: features/ai/views/admin/user-trackings.php:17
+msgid "AI Requests History: %s"
+msgstr "Historique des requêtes IA : %s"
+
+#: features/ai/views/admin/user-trackings.php:25
+msgid "Edit User"
+msgstr "Modifier l'utilisateur"
+
+#: features/ai/views/admin/user-trackings.php:43
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: features/ai/views/admin/user-trackings.php:51
+msgid "This Week"
+msgstr "Cette semaine"
+
+#: features/ai/views/admin/user-trackings.php:59
+msgid "This Month"
+msgstr "Ce mois-ci"
+
+#: features/ai/views/admin/user-trackings.php:67
+msgid "Usage by Provider"
+msgstr "Utilisation par fournisseur"
+
+#: features/ai/views/admin/user-trackings.php:170
+msgid "Search requests..."
+msgstr "Rechercher des requêtes..."
+
+#: features/ai/views/admin/user-trackings.php:338
+msgid "Start date cannot be after end date"
+msgstr "La date de début ne peut pas être postérieure à la date de fin"
+
+#: features/ai/views/profile/tracking-details.php:12
+msgid "User not found"
+msgstr "Utilisateur introuvable"
+
+#: features/ai/views/profile/tracking-details.php:22
+msgid "Tracking Details #%d"
+msgstr "Détails du suivi n°%d"
+
+#: features/ai/views/profile/tracking-details.php:62
+msgid "Back"
+msgstr "Retour"
+
+#: features/ai/views/profile/tracking-details.php:70
+msgid "User Information"
+msgstr "Informations sur l'utilisateur"
+
+#: features/ai/views/profile/tracking-details.php:93
+msgid "Request Details"
+msgstr "Détails de la requête"
+
+#: features/ai/views/profile/tracking-details.php:97
+msgid "Consumed Tokens"
+msgstr "Tokens consommés"
+
+#: features/ai/views/profile/tracking-details.php:101
+msgid "IP Address"
+msgstr "Adresse IP"
+
+#: features/ai/views/profile/tracking-details.php:106
+msgid "Duration"
+msgstr "Durée"
+
+#: features/ai/views/profile/tracking-details.php:109
+msgid "%s seconds"
+msgstr "%s secondes"
+
+#: features/ai/views/profile/tracking-details.php:120
+msgid "Provider Settings"
+msgstr "Paramètres du fournisseur"
+
+#: features/ai/views/profile/tracking-details.php:495
+msgid "Retry Request"
+msgstr "Relancer la requête"
+
+#: features/ai/views/profile/tracking-details.php:502
+msgid "Retrying..."
+msgstr "Nouvelle tentative..."
+
+#: features/ai/views/profile/tracking-details.php:543
+msgid "Show More"
+msgstr "Afficher plus"
+
+#: features/ai/views/profile/tracking-details.php:556
+msgid "Show Less"
+msgstr "Afficher moins"
+
+#: features/ai/views/profile/trackings-tab.php:31
+msgid "Daily Limit"
+msgstr "Limite quotidienne"
+
+#: features/ai/views/profile/trackings-tab.php:41
+msgid "%d / %d requests today"
+msgstr "%d / %d requêtes aujourd'hui"
+
+#: features/ai/views/profile/trackings-tab.php:48
+msgid "Unlimited"
+msgstr "Illimité"
+
+#: features/ai/views/profile/trackings-tab.php:63
+msgid "Today: %d"
+msgstr "Aujourd'hui : %d"
+
+#: features/ai/views/profile/trackings-tab.php:64
+msgid "Week: %d"
+msgstr "Semaine : %d"
+
+#: features/ai/views/profile/trackings-tab.php:65
+msgid "Month: %d"
+msgstr "Mois : %d"
+
+#: features/ai/views/profile/trackings-tab.php:74
+msgid "Provider Usage"
+msgstr "Utilisation par fournisseur"
+
+#: features/ai/views/profile/trackings-tab.php:93
+msgid "Response Types"
+msgstr "Types de réponse"
+
+#: features/ai/views/profile/trackings-tab.php:164
+msgid "Additional Info"
+msgstr "Informations complémentaires"
+
+#: features/ai/views/profile/trackings-tab.php:185
+msgid "View All Requests"
+msgstr "Voir toutes les requêtes"
+
+#: features/ai/views/profile/trackings-tab.php:190
+msgid "No requests found."
+msgstr "Aucune requête trouvée."
+
+#: features/ai/views/profile/trackings-tab.php:532
+msgid "Copy to clipboard"
+msgstr "Copier dans le presse-papiers"
+
+#: features/ai/views/settings.php:10
+msgid "AI Feature Settings"
+msgstr "Paramètres de la fonctionnalité IA"
+
+#: features/ai/views/settings.php:19
+msgid "AI Providers"
+msgstr "Fournisseurs IA"
+
+#: features/ai/views/settings.php:20
+msgid "Usage Limits"
+msgstr "Limites d'utilisation"
+
+#: features/ai/views/settings.php:22
+msgid "Display"
+msgstr "Affichage"
+
+#: features/ai/views/settings.php:208
+msgid "Test Connection"
+msgstr "Tester la connexion"
+
+#: features/ai/views/settings.php:226
+msgid "Image Generation"
+msgstr "Génération d'images"
+
+#: features/ai/views/settings.php:227
+msgid "Audio / STT"
+msgstr "Audio / transcription"
+
+#: features/ai/views/settings.php:228
+msgid "Text-to-Speech"
+msgstr "Synthèse vocale"
+
+#: features/ai/views/settings.php:233
+msgid "Image Generation Settings"
+msgstr "Paramètres de génération d'images"
+
+#: features/ai/views/settings.php:236
+msgid "Image Model"
+msgstr "Modèle d'image"
+
+#: features/ai/views/settings.php:250
+msgid "Image Size"
+msgstr "Taille de l'image"
+
+#: features/ai/views/settings.php:260
+msgid "Available sizes depend on the selected model."
+msgstr "Les tailles disponibles dépendent du modèle sélectionné."
+
+#: features/ai/views/settings.php:264
+msgid "Quality"
+msgstr "Qualité"
+
+#: features/ai/views/settings.php:270
+msgid "DALL-E 3 only."
+msgstr "DALL-E 3 uniquement."
+
+#: features/ai/views/settings.php:277
+msgid "Vivid"
+msgstr "Vif"
+
+#: features/ai/views/settings.php:278
+msgid "Natural"
+msgstr "Naturel"
+
+#: features/ai/views/settings.php:284
+msgid "Response Format"
+msgstr "Format de réponse"
+
+#: features/ai/views/settings.php:287
+msgid "URL (recommended)"
+msgstr "URL (recommandé)"
+
+#: features/ai/views/settings.php:288
+msgid "Base64 JSON"
+msgstr "JSON Base64"
+
+#: features/ai/views/settings.php:297
+msgid "Audio Transcription Settings"
+msgstr "Paramètres de transcription audio"
+
+#: features/ai/views/settings.php:300
+msgid "Transcription Model"
+msgstr "Modèle de transcription"
+
+#: features/ai/views/settings.php:313
+msgid "Language"
+msgstr "Langue"
+
+#: features/ai/views/settings.php:320
+msgid "ISO 639-1 code. Leave blank for auto-detection."
+msgstr "Code ISO 639-1. Laissez vide pour une détection automatique."
+
+#: features/ai/views/settings.php:341
+msgid "Text-to-Speech Settings"
+msgstr "Paramètres de synthèse vocale"
+
+#: features/ai/views/settings.php:344
+msgid "TTS Model"
+msgstr "Modèle de synthèse vocale"
+
+#: features/ai/views/settings.php:358
+msgid "Voice"
+msgstr "Voix"
+
+#: features/ai/views/settings.php:371
+msgid "Speed"
+msgstr "Vitesse"
+
+#: features/ai/views/settings.php:377
+msgid "Range: 0.25 – 4.0"
+msgstr "Plage : 0,25 – 4,0"
+
+#: features/ai/views/settings.php:381
+msgid "Audio Format"
+msgstr "Format audio"
+
+#: features/ai/views/settings.php:407
+msgid "Daily Request Limit"
+msgstr "Limite quotidienne de requêtes"
+
+#: features/ai/views/settings.php:417
+msgid "Maximum number of requests per user per day (0 for unlimited)"
+msgstr "Nombre maximal de requêtes par utilisateur et par jour (0 pour illimité)"
+
+#: features/ai/views/settings.php:424
+msgid "Limit Message"
+msgstr "Message de limite"
+
+#: features/ai/views/settings.php:433
+msgid "Message to display when user reaches the daily limit"
+msgstr "Message à afficher lorsque l'utilisateur atteint la limite quotidienne"
+
+#: features/ai/views/settings.php:445
+msgid "Maintenance Mode"
+msgstr "Mode maintenance"
+
+#: features/ai/views/settings.php:454
+msgid "Enable maintenance mode"
+msgstr "Activer le mode maintenance"
+
+#: features/ai/views/settings.php:461
+msgid "Maintenance Message"
+msgstr "Message de maintenance"
+
+#: features/ai/views/settings.php:498
+msgid "Excluded Roles"
+msgstr "Rôles exclus"
+
+#: features/ai/views/settings.php:514
+msgid "Selected roles will still have access during maintenance"
+msgstr "Les rôles sélectionnés conserveront l'accès pendant la maintenance"
+
+#: features/ai/views/settings.php:526
+msgid "Profile Tracking"
+msgstr "Suivi dans le profil"
+
+#: features/ai/views/settings.php:535
+msgid "Show tracking history in user profile"
+msgstr "Afficher l'historique de suivi dans le profil utilisateur"
+
+#: features/ai/views/settings.php:542
+msgid "REST API"
+msgstr "API REST"
+
+#: features/ai/views/settings.php:551
+msgid "Enable REST API endpoints"
+msgstr "Activer les points de terminaison de l'API REST"
+
+#: features/authgoogle/Feature.php:107
+msgid "Login with Google"
+msgstr "Se connecter avec Google"
+
+#: features/authgoogle/Feature.php:258
+msgid "Logged in as %s"
+msgstr "Connecté en tant que %s"
+
+#: features/authgoogle/Feature.php:276
+msgid "Security check failed"
+msgstr "Échec de la vérification de sécurité"
+
+#: features/authgoogle/Feature.php:286
+msgid "Google API credentials not configured"
+msgstr "Identifiants de l'API Google non configurés"
+
+#: features/authgoogle/Feature.php:401
+msgid "Google sign-in was cancelled."
+msgstr "La connexion avec Google a été annulée."
+
+#: features/authgoogle/Feature.php:402
+msgid "Your sign-in session expired. Please try again."
+msgstr "Votre session de connexion a expiré. Veuillez réessayer."
+
+#: features/authgoogle/Feature.php:403
+msgid "No account matches this Google account and registration is disabled."
+msgstr "Aucun compte ne correspond à ce compte Google et l'inscription est désactivée."
+
+#: features/authgoogle/Feature.php:404
+msgid "Google sign-in failed. Please try again."
+msgstr "La connexion avec Google a échoué. Veuillez réessayer."
+
+#: features/authgoogle/Feature.php:442
+msgid "Failed to exchange code for tokens"
+msgstr "Échec de l'échange du code contre des jetons"
+
+#: features/authgoogle/Feature.php:473
+msgid "Failed to get user info"
+msgstr "Échec de la récupération des informations utilisateur"
+
+#: features/authgoogle/Feature.php:490
+msgid "Required user information is missing"
+msgstr "Des informations utilisateur requises sont manquantes"
+
+#: features/authgoogle/Feature.php:526
+msgid "Auto-registration is disabled"
+msgstr "L'inscription automatique est désactivée"
+
+#: features/authgoogle/Feature.php:760
+msgid "Google account successfully disconnected"
+msgstr "Compte Google déconnecté avec succès"
+
+#: features/authgoogle/views/settings.php:17
+msgid "Google Authentication Settings"
+msgstr "Paramètres d'authentification Google"
+
+#: features/authgoogle/views/settings.php:21
+msgid "Settings saved successfully."
+msgstr "Paramètres enregistrés avec succès."
+
+#: features/authgoogle/views/settings.php:27
+msgid "To use Google authentication, you need to create OAuth credentials in the Google Cloud Console. "
+msgstr "Pour utiliser l'authentification Google, vous devez créer des identifiants OAuth dans la Google Cloud Console. "
+
+#: features/authgoogle/views/settings.php:28
+msgid "Go to Google Cloud Console"
+msgstr "Aller à la Google Cloud Console"
+
+#: features/authgoogle/views/settings.php:39
+msgid "Enable Google Login"
+msgstr "Activer la connexion Google"
+
+#: features/authgoogle/views/settings.php:47
+msgid "Allow users to login with their Google account"
+msgstr "Permettre aux utilisateurs de se connecter avec leur compte Google"
+
+#: features/authgoogle/views/settings.php:53
+msgid "Auto Registration"
+msgstr "Inscription automatique"
+
+#: features/authgoogle/views/settings.php:61
+msgid "Automatically register new users who login with Google"
+msgstr "Inscrire automatiquement les nouveaux utilisateurs qui se connectent avec Google"
+
+#: features/authgoogle/views/settings.php:67
+msgid "Display Options"
+msgstr "Options d'affichage"
+
+#: features/authgoogle/views/settings.php:70
+msgid "Where to show Google login"
+msgstr "Où afficher la connexion Google"
+
+#: features/authgoogle/views/settings.php:78
+msgid "Show on Cobra AI Login Form"
+msgstr "Afficher sur le formulaire de connexion Cobra AI"
+
+#: features/authgoogle/views/settings.php:87
+msgid "Show on Cobra AI Registration Form"
+msgstr "Afficher sur le formulaire d'inscription Cobra AI"
+
+#: features/authgoogle/views/settings.php:96
+msgid "Show on WordPress Default Login Form"
+msgstr "Afficher sur le formulaire de connexion WordPress par défaut"
+
+#: features/authgoogle/views/settings.php:105
+msgid "Show on WooCommerce Forms"
+msgstr "Afficher sur les formulaires WooCommerce"
+
+#: features/authgoogle/views/settings.php:109
+msgid "Choose where to display the Google login button. Cobra AI forms use hooks for modular integration."
+msgstr "Choisissez où afficher le bouton de connexion Google. Les formulaires Cobra AI utilisent des hooks pour une intégration modulaire."
+
+#: features/authgoogle/views/settings.php:116
+msgid "Default User Role"
+msgstr "Rôle par défaut des utilisateurs"
+
+#: features/authgoogle/views/settings.php:132
+msgid "Role assigned to new users who register with Google"
+msgstr "Rôle attribué aux nouveaux utilisateurs qui s'inscrivent avec Google"
+
+#: features/authgoogle/views/settings.php:138
+msgid "Button Text"
+msgstr "Texte du bouton"
+
+#: features/authgoogle/views/settings.php:148
+msgid "Google Client ID"
+msgstr "ID client Google"
+
+#: features/authgoogle/views/settings.php:155
+msgid "Enter your Google OAuth Client ID"
+msgstr "Saisissez votre ID client OAuth Google"
+
+#: features/authgoogle/views/settings.php:161
+msgid "Google Client Secret"
+msgstr "Secret client Google"
+
+#: features/authgoogle/views/settings.php:168
+msgid "Enter your Google OAuth Client Secret"
+msgstr "Saisissez votre secret client OAuth Google"
+
+#: features/authgoogle/views/settings.php:174
+msgid "Redirect URI"
+msgstr "URI de redirection"
+
+#: features/authgoogle/views/settings.php:181
+msgid "Copy"
+msgstr "Copier"
+
+#: features/authgoogle/views/settings.php:184
+msgid "Add this URL to your Google OAuth Authorized Redirect URIs"
+msgstr "Ajoutez cette URL à vos URI de redirection autorisés OAuth Google"
+
+#: features/authgoogle/views/settings.php:195
+msgid "Shortcode Usage"
+msgstr "Utilisation du shortcode"
+
+#: features/authgoogle/views/settings.php:196
+msgid "Use this shortcode to display the Google login button on any page or post:"
+msgstr "Utilisez ce shortcode pour afficher le bouton de connexion Google sur n'importe quelle page ou article :"
+
+#: features/authgoogle/views/settings.php:214
+msgid "Copied!"
+msgstr "Copié !"
+
+#: features/contact/Feature.php:102
+msgid "Contact Submissions"
+msgstr "Messages de contact"
+
+#: features/contact/Feature.php:112
+msgid "View Submission"
+msgstr "Voir le message"
+
+#: features/contact/Feature.php:125
+msgid "Recent Contact Submissions"
+msgstr "Messages de contact récents"
+
+#: features/contact/Feature.php:141
+msgid "No submissions yet."
+msgstr "Aucun message pour le moment."
+
+#: features/contact/Feature.php:161
+msgid "View all submissions"
+msgstr "Voir tous les messages"
+
+#: features/contact/Feature.php:255
+msgid "Please complete the reCAPTCHA verification."
+msgstr "Veuillez compléter la vérification reCAPTCHA."
+
+#: features/contact/Feature.php:264
+msgid "reCAPTCHA verification failed. Please try again."
+msgstr "La vérification reCAPTCHA a échoué. Veuillez réessayer."
+
+#: features/contact/Feature.php:283
+msgid "Send Message"
+msgstr "Envoyer le message"
+
+#: features/contact/Feature.php:284
+msgid "Thank you! Your message has been sent successfully."
+msgstr "Merci ! Votre message a bien été envoyé."
+
+#: features/contact/Feature.php:285
+msgid "Sorry, there was an error sending your message. Please try again later."
+msgstr "Désolé, une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer plus tard."
+
+#: features/contact/Feature.php:316
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr "La vérification de sécurité a échoué. Veuillez actualiser la page et réessayer."
+
+#: features/contact/Feature.php:347
+msgid "Please fill in the %s field."
+msgstr "Veuillez renseigner le champ %s."
+
+#: features/contact/Feature.php:353
+msgid "Please enter a valid email address."
+msgstr "Veuillez saisir une adresse e-mail valide."
+
+#: features/contact/Feature.php:383
+msgid "Failed to save your message. Please try again later."
+msgstr "Échec de l'enregistrement de votre message. Veuillez réessayer plus tard."
+
+#: features/contact/Feature.php:427
+msgid "Invalid submission ID."
+msgstr "ID de message invalide."
+
+#: features/contact/Feature.php:439
+msgid "Submission not found."
+msgstr "Message introuvable."
+
+#: features/contact/Feature.php:488
+msgid "Failed to mark message as read."
+msgstr "Échec du marquage du message comme lu."
+
+#: features/contact/Feature.php:491
+msgid "Message marked as read."
+msgstr "Message marqué comme lu."
+
+#: features/contact/Feature.php:505
+msgid "Invalid submission ID or empty response."
+msgstr "ID de message invalide ou réponse vide."
+
+#: features/contact/Feature.php:535
+msgid "Failed to save response."
+msgstr "Échec de l'enregistrement de la réponse."
+
+#: features/contact/Feature.php:540
+msgid "Re: %s"
+msgstr "Re : %s"
+
+#: features/contact/Feature.php:561
+msgid "Response sent successfully."
+msgstr "Réponse envoyée avec succès."
+
+#: features/contact/Feature.php:589
+msgid "Failed to delete message."
+msgstr "Échec de la suppression du message."
+
+#: features/contact/Feature.php:592
+msgid "Message deleted successfully."
+msgstr "Message supprimé avec succès."
+
+#: features/contact/Feature.php:612
+msgid "New Contact Form Submission on %s"
+msgstr "Nouveau message du formulaire de contact sur %s"
+
+#: features/contact/Feature.php:1420
+msgid "Your Name"
+msgstr "Votre nom"
+
+#: features/contact/Feature.php:1421
+msgid "Your Email"
+msgstr "Votre e-mail"
+
+#: features/contact/Feature.php:1422
+msgid "Subject"
+msgstr "Objet"
+
+#: features/contact/Feature.php:1423
+msgid "Your Message"
+msgstr "Votre message"
+
+#: features/contact/Feature.php:1443
+msgid "Please fill in all required fields."
+msgstr "Veuillez remplir tous les champs obligatoires."
+
+#: features/contact/includes/Submissions_Table.php:33
+msgid "Name"
+msgstr "Nom"
+
+#: features/contact/includes/Submissions_Table.php:80
+msgid "Unread"
+msgstr "Non lu"
+
+#: features/contact/includes/Submissions_Table.php:81
+msgid "Read"
+msgstr "Lu"
+
+#: features/contact/includes/Submissions_Table.php:82
+msgid "Replied"
+msgstr "Répondu"
+
+#: features/contact/includes/Submissions_Table.php:129
+msgid "Mark as Read"
+msgstr "Marquer comme lu"
+
+#: features/contact/includes/Submissions_Table.php:143
+msgid "Security check failed. Please try again."
+msgstr "Échec de la vérification de sécurité. Veuillez réessayer."
+
+#: features/contact/includes/Submissions_Table.php:166
+msgid "Submissions deleted successfully."
+msgstr "Messages supprimés avec succès."
+
+#: features/contact/includes/Submissions_Table.php:190
+msgid "Submissions marked as read."
+msgstr "Messages marqués comme lus."
+
+#: features/contact/includes/Submissions_Table.php:318
+msgid "No submissions found."
+msgstr "Aucun message trouvé."
+
+#: features/contact/templates/contact-form.php:231
+msgid "Sending..."
+msgstr "Envoi..."
+
+#: features/contact/views/settings.php:23
+msgid "Contact Form Settings"
+msgstr "Paramètres du formulaire de contact"
+
+#: features/contact/views/settings.php:37
+msgid "Secondary menu"
+msgstr "Menu secondaire"
+
+#: features/contact/views/settings.php:38
+msgid "Form Fields"
+msgstr "Champs du formulaire"
+
+#: features/contact/views/settings.php:42
+msgid "Styling"
+msgstr "Style"
+
+#: features/contact/views/settings.php:50
+msgid "Form Fields to Display"
+msgstr "Champs du formulaire à afficher"
+
+#: features/contact/views/settings.php:58
+msgid "Name field"
+msgstr "Champ nom"
+
+#: features/contact/views/settings.php:65
+msgid "Email field"
+msgstr "Champ e-mail"
+
+#: features/contact/views/settings.php:72
+msgid "Subject field"
+msgstr "Champ objet"
+
+#: features/contact/views/settings.php:79
+msgid "Message field"
+msgstr "Champ message"
+
+#: features/contact/views/settings.php:86
+msgid "Field Labels"
+msgstr "Libellés des champs"
+
+#: features/contact/views/settings.php:89
+msgid "Name Label:"
+msgstr "Libellé du nom :"
+
+#: features/contact/views/settings.php:96
+msgid "Email Label:"
+msgstr "Libellé de l'e-mail :"
+
+#: features/contact/views/settings.php:103
+msgid "Subject Label:"
+msgstr "Libellé de l'objet :"
+
+#: features/contact/views/settings.php:110
+msgid "Message Label:"
+msgstr "Libellé du message :"
+
+#: features/contact/views/settings.php:119
+msgid "Subject Options"
+msgstr "Options d'objet"
+
+#: features/contact/views/settings.php:128
+msgid "Enter one subject option per line. These will be shown in the dropdown."
+msgstr "Saisissez une option d'objet par ligne. Elles seront affichées dans la liste déroulante."
+
+#: features/contact/views/settings.php:142
+msgid "Autofill for Logged-in Users"
+msgstr "Remplissage automatique pour les utilisateurs connectés"
+
+#: features/contact/views/settings.php:148
+msgid "Automatically fill name and email for logged-in users"
+msgstr "Remplir automatiquement le nom et l'e-mail pour les utilisateurs connectés"
+
+#: features/contact/views/settings.php:160
+msgid "Enable reCAPTCHA"
+msgstr "Activer reCAPTCHA"
+
+#: features/contact/views/settings.php:167
+msgid "Protect form with Google reCAPTCHA"
+msgstr "Protéger le formulaire avec Google reCAPTCHA"
+
+#: features/contact/views/settings.php:171
+msgid "This will add reCAPTCHA validation to prevent spam submissions."
+msgstr "Ajoute une validation reCAPTCHA pour empêcher les envois de spam."
+
+#: features/contact/views/settings.php:173
+msgid "The reCAPTCHA feature is not active. Please activate and configure the reCAPTCHA feature in the Features page."
+msgstr "La fonctionnalité reCAPTCHA n'est pas active. Veuillez l'activer et la configurer dans la page Fonctionnalités."
+
+#: features/contact/views/settings.php:185
+msgid "Enable Notifications"
+msgstr "Activer les notifications"
+
+#: features/contact/views/settings.php:191
+msgid "Send email notifications for new submissions"
+msgstr "Envoyer des notifications par e-mail pour les nouveaux messages"
+
+#: features/contact/views/settings.php:197
+msgid "Notification Recipients"
+msgstr "Destinataires des notifications"
+
+#: features/contact/views/settings.php:202
+msgid "Email addresses that will receive notifications. Separate multiple emails with commas."
+msgstr "Adresses e-mail qui recevront les notifications. Séparez-les par des virgules."
+
+#: features/contact/views/settings.php:207
+msgid "Notification Email Template"
+msgstr "Modèle d'e-mail de notification"
+
+#: features/contact/views/settings.php:217
+msgid "HTML template for notification emails. You can use these variables:"
+msgstr "Modèle HTML des e-mails de notification. Vous pouvez utiliser ces variables :"
+
+#: features/contact/views/settings.php:225
+msgid "Reply Email Template"
+msgstr "Modèle d'e-mail de réponse"
+
+#: features/contact/views/settings.php:235
+msgid "HTML template for reply emails. You can use these variables:"
+msgstr "Modèle HTML des e-mails de réponse. Vous pouvez utiliser ces variables :"
+
+#: features/contact/views/settings.php:248
+msgid "Success Message"
+msgstr "Message de succès"
+
+#: features/contact/views/settings.php:253
+msgid "Message displayed after successful form submission."
+msgstr "Message affiché après l'envoi réussi du formulaire."
+
+#: features/contact/views/settings.php:258
+msgid "Error Message"
+msgstr "Message d'erreur"
+
+#: features/contact/views/settings.php:263
+msgid "Message displayed when an error occurs during form submission."
+msgstr "Message affiché lorsqu'une erreur survient lors de l'envoi du formulaire."
+
+#: features/contact/views/settings.php:268
+msgid "Required Fields Message"
+msgstr "Message des champs obligatoires"
+
+#: features/contact/views/settings.php:277
+msgid "Invalid Email Message"
+msgstr "Message d'e-mail invalide"
+
+#: features/contact/views/settings.php:291
+msgid "CSS Class"
+msgstr "Classe CSS"
+
+#: features/contact/views/settings.php:296
+msgid "Additional CSS class to add to the form."
+msgstr "Classe CSS supplémentaire à ajouter au formulaire."
+
+#: features/contact/views/settings.php:301
+msgid "Include Default CSS"
+msgstr "Inclure le CSS par défaut"
+
+#: features/contact/views/settings.php:307
+msgid "Include default CSS styles for the form"
+msgstr "Inclure les styles CSS par défaut du formulaire"
+
+#: features/contact/views/settings.php:309
+msgid "Disable this if you want to style the form entirely with your theme's CSS."
+msgstr "Désactivez cette option si vous souhaitez styliser le formulaire entièrement avec le CSS de votre thème."
+
+#: features/contact/views/settings.php:323
+msgid "Use the following shortcode to display your contact form:"
+msgstr "Utilisez le shortcode suivant pour afficher votre formulaire de contact :"
+
+#: features/contact/views/settings.php:326
+msgid "Available Parameters"
+msgstr "Paramètres disponibles"
+
+#: features/contact/views/settings.php:330
+msgid "Parameter"
+msgstr "Paramètre"
+
+#: features/contact/views/settings.php:332
+msgid "Example"
+msgstr "Exemple"
+
+#: features/contact/views/settings.php:338
+msgid "Add a title above the form"
+msgstr "Ajouter un titre au-dessus du formulaire"
+
+#: features/contact/views/settings.php:343
+msgid "Custom subject options (comma-separated)"
+msgstr "Options d'objet personnalisées (séparées par des virgules)"
+
+#: features/contact/views/settings.php:348
+msgid "Show or hide subject field"
+msgstr "Afficher ou masquer le champ objet"
+
+#: features/contact/views/settings.php:353
+msgid "Custom submit button text"
+msgstr "Texte personnalisé du bouton d'envoi"
+
+#: features/contact/views/settings.php:358
+msgid "Custom success message"
+msgstr "Message de succès personnalisé"
+
+#: features/contact/views/settings.php:363
+msgid "Custom error message"
+msgstr "Message d'erreur personnalisé"
+
+#: features/contact/views/settings.php:368
+msgid "URL to redirect after successful submission"
+msgstr "URL de redirection après un envoi réussi"
+
+#: features/contact/views/settings.php:374
+msgid "Example Shortcode"
+msgstr "Exemple de shortcode"
+
+#: features/contact/views/submission-detail.php:30
+msgid "Contact Form Submission"
+msgstr "Message du formulaire de contact"
+
+#: features/contact/views/submission-detail.php:33
+msgid "← Back to Submissions"
+msgstr "← Retour aux messages"
+
+#: features/contact/views/submission-detail.php:43
+msgid "Message Content"
+msgstr "Contenu du message"
+
+#: features/contact/views/submission-detail.php:53
+msgid "From:"
+msgstr "De :"
+
+#: features/contact/views/submission-detail.php:58
+msgid "Date:"
+msgstr "Date :"
+
+#: features/contact/views/submission-detail.php:67
+msgid "User:"
+msgstr "Utilisateur :"
+
+#: features/contact/views/submission-detail.php:80
+msgid "IP Address:"
+msgstr "Adresse IP :"
+
+#: features/contact/views/submission-detail.php:86
+msgid "Message:"
+msgstr "Message :"
+
+#: features/contact/views/submission-detail.php:98
+msgid "Your Response"
+msgstr "Votre réponse"
+
+#: features/contact/views/submission-detail.php:103
+msgid "Replied on:"
+msgstr "Répondu le :"
+
+#: features/contact/views/submission-detail.php:118
+msgid "Send Another Response"
+msgstr "Envoyer une autre réponse"
+
+#: features/contact/views/submission-detail.php:119
+msgid "Send Response"
+msgstr "Envoyer la réponse"
+
+#: features/contact/views/submission-detail.php:128
+msgid "Enter your response here. This will be sent to the user via email."
+msgstr "Saisissez votre réponse ici. Elle sera envoyée à l'utilisateur par e-mail."
+
+#: features/contact/views/submission-detail.php:156
+msgid "Reply via Email"
+msgstr "Répondre par e-mail"
+
+#: features/contact/views/submission-detail.php:160
+msgid "Delete Submission"
+msgstr "Supprimer le message"
+
+#: features/contact/views/submission-detail.php:168
+msgid "Email Template Variables"
+msgstr "Variables du modèle d'e-mail"
+
+#: features/contact/views/submission-detail.php:172
+msgid "You can use these variables in your response:"
+msgstr "Vous pouvez utiliser ces variables dans votre réponse :"
+
+#: features/contact/views/submission-detail.php:175
+msgid "Sender name"
+msgstr "Nom de l'expéditeur"
+
+#: features/contact/views/submission-detail.php:176
+msgid "Sender email"
+msgstr "E-mail de l'expéditeur"
+
+#: features/contact/views/submission-detail.php:177
+msgid "Message subject"
+msgstr "Objet du message"
+
+#: features/contact/views/submission-detail.php:178
+msgid "Original message"
+msgstr "Message d'origine"
+
+#: features/contact/views/submission-detail.php:179
+msgid "Your response"
+msgstr "Votre réponse"
+
+#: features/contact/views/submission-detail.php:255
+msgid "Please enter a response."
+msgstr "Veuillez saisir une réponse."
+
+#: features/contact/views/submission-detail.php:261
+msgid "Are you sure you want to send this response?"
+msgstr "Voulez-vous vraiment envoyer cette réponse ?"
+
+#: features/contact/views/submission-detail.php:315
+msgid "Marking..."
+msgstr "Marquage..."
+
+#: features/contact/views/submission-detail.php:349
+msgid "Are you sure you want to delete this submission? This action cannot be undone."
+msgstr "Voulez-vous vraiment supprimer ce message ? Cette action est irréversible."
+
+#: features/contact/views/submission-detail.php:354
+msgid "Deleting..."
+msgstr "Suppression..."
+
+#: features/contact/views/submissions.php:20
+msgid "Contact Form Submissions"
+msgstr "Messages du formulaire de contact"
+
+#: features/contact/views/submissions.php:61
+msgid "Are you sure you want to delete this submission?"
+msgstr "Voulez-vous vraiment supprimer ce message ?"
+
+#: features/credits/Feature.php:157
+msgid "My credits"
+msgstr "Mes crédits"
+
+#: features/credits/Feature.php:194
+msgid "Available balance"
+msgstr "Solde disponible"
+
+#: features/credits/Feature.php:202
+msgid "Breakdown by type"
+msgstr "Répartition par type"
+
+#: features/credits/Feature.php:209
+msgid "Available"
+msgstr "Disponible"
+
+#: features/credits/Feature.php:232
+msgid "Next expiration: %s"
+msgstr "Prochaine expiration : %s"
+
+#: features/credits/Feature.php:239
+msgid "Recent activity"
+msgstr "Activité récente"
+
+#: features/credits/Feature.php:241
+msgid "No credit activity yet."
+msgstr "Aucune activité de crédit pour le moment."
+
+#: features/credits/Feature.php:249
+msgid "Used"
+msgstr "Utilisé"
+
+#: features/credits/Feature.php:251
+msgid "Expires"
+msgstr "Expire le"
+
+#: features/credits/Feature.php:252
+msgid "Comment"
+msgstr "Commentaire"
+
+#: features/credits/Feature.php:386
+msgid "At least one credit type must be selected"
+msgstr "Au moins un type de crédit doit être sélectionné"
+
+#: features/credits/Feature.php:390
+msgid "Invalid credit unit selected"
+msgstr "Unité de crédit sélectionnée invalide"
+
+#: features/credits/Feature.php:396
+msgid "Default duration cannot be negative"
+msgstr "La durée par défaut ne peut pas être négative"
+
+#: features/credits/Feature.php:399
+msgid "Grace period cannot be negative"
+msgstr "Le délai de grâce ne peut pas être négatif"
+
+#: features/credits/Feature.php:565
+msgid "Subscription"
+msgstr "Abonnement"
+
+#: features/credits/Feature.php:567
+msgid "Free"
+msgstr "Gratuit"
+
+#: features/credits/Feature.php:569
+msgid "Gift"
+msgstr "Cadeau"
+
+#: features/credits/Feature.php:570
+msgid "Reward"
+msgstr "Récompense"
+
+#: features/credits/Feature.php:571
+msgid "Discount"
+msgstr "Remise"
+
+#: features/credits/Feature.php:619
+msgid "Add Credit"
+msgstr "Ajouter un crédit"
+
+#: features/credits/Feature.php:813
+msgid "[%s] Credit Expired"
+msgstr "[%s] Crédit expiré"
+
+#: features/credits/Feature.php:818
+msgid "Your credit of %s %s has expired."
+msgstr "Votre crédit de %s %s a expiré."
+
+#: features/credits/includes/Class_Credits_List_Table.php:44
+msgid "Remaining"
+msgstr "Restant"
+
+#: features/credits/includes/Class_Credits_List_Table.php:291
+msgid "Expired"
+msgstr "Expiré"
+
+#: features/credits/includes/Class_Credits_List_Table.php:292
+msgid "Deleted"
+msgstr "Supprimé"
+
+#: features/credits/includes/Class_Credits_List_Table.php:329
+msgid "Are you sure you want to delete this credit?"
+msgstr "Voulez-vous vraiment supprimer ce crédit ?"
+
+#: features/credits/includes/Class_Credits_List_Table.php:343
+msgid "Mark as Expired"
+msgstr "Marquer comme expiré"
+
+#: features/credits/includes/CreditAdmin.php:75
+msgid "Credits Management"
+msgstr "Gestion des crédits"
+
+#: features/credits/includes/CreditAdmin.php:114
+msgid "Invalid credit ID"
+msgstr "ID de crédit invalide"
+
+#: features/credits/includes/CreditAdmin.php:129
+msgid "Credit not found"
+msgstr "Crédit introuvable"
+
+#: features/credits/includes/CreditAdmin.php:170
+msgid "You do not have permission to perform this action."
+msgstr "Vous n'avez pas la permission d'effectuer cette action."
+
+#: features/credits/includes/CreditAdmin.php:524
+msgid "Add Credits"
+msgstr "Ajouter des crédits"
+
+#: features/credits/includes/CreditAdmin.php:563
+msgid "No users selected"
+msgstr "Aucun utilisateur sélectionné"
+
+#: features/credits/includes/CreditCron.php:69
+msgid "Once Weekly"
+msgstr "Une fois par semaine"
+
+#: features/credits/includes/CreditCron.php:320
+msgid "[%s] Credits Expiring Soon"
+msgstr "[%s] Crédits bientôt expirés"
+
+#: features/credits/includes/CreditCron.php:382
+msgid "Hello {user_name},"
+msgstr "Bonjour {user_name},"
+
+#: features/credits/includes/CreditCron.php:384
+msgid "This is a reminder that you have credits that will expire soon on {site_name}:"
+msgstr "Ceci est un rappel : vous avez des crédits qui vont bientôt expirer sur {site_name} :"
+
+#: features/credits/includes/CreditCron.php:388
+msgid "To avoid losing these credits, please use them before they expire."
+msgstr "Pour ne pas perdre ces crédits, veuillez les utiliser avant leur expiration."
+
+#: features/credits/includes/CreditCron.php:390
+msgid "View your credits"
+msgstr "Voir vos crédits"
+
+#: features/credits/includes/CreditCron.php:392
+msgid "Best regards,"
+msgstr "Cordialement,"
+
+#: features/credits/views/add-credit.php:35
+msgid "Select a user..."
+msgstr "Sélectionnez un utilisateur..."
+
+#: features/credits/views/add-credit.php:49
+msgid "Credit Type"
+msgstr "Type de crédit"
+
+#: features/credits/views/add-credit.php:80
+msgid "Expiration Date"
+msgstr "Date d'expiration"
+
+#: features/credits/views/add-credit.php:88
+msgid "Leave empty for no expiration"
+msgstr "Laissez vide pour aucune expiration"
+
+#: features/credits/views/add-credit.php:110
+msgid "Cancel"
+msgstr "Annuler"
+
+#: features/credits/views/add-credit.php:123
+msgid "Please fill in all required fields"
+msgstr "Veuillez remplir tous les champs obligatoires"
+
+#: features/credits/views/bulk-add-credits.php:7
+msgid "Bulk Add Credits"
+msgstr "Ajout de crédits en masse"
+
+#: features/credits/views/bulk-add-credits.php:14
+msgid "Selected Users"
+msgstr "Utilisateurs sélectionnés"
+
+#: features/credits/views/bulk-add-credits.php:20
+msgid "Current Credits"
+msgstr "Crédits actuels"
+
+#: features/credits/views/bulk-add-credits.php:86
+msgid "This comment will be added to all credit entries"
+msgstr "Ce commentaire sera ajouté à toutes les entrées de crédit"
+
+#: features/credits/views/bulk-add-credits.php:92
+msgid "Add Credits to All Users"
+msgstr "Ajouter des crédits à tous les utilisateurs"
+
+#: features/credits/views/bulk-add-credits.php:96
+msgid "Back to Users List"
+msgstr "Retour à la liste des utilisateurs"
+
+#: features/credits/views/credits-list.php:10
+msgid "Add New Credit"
+msgstr "Ajouter un nouveau crédit"
+
+#: features/credits/views/credits-list.php:20
+msgid "Search users..."
+msgstr "Rechercher des utilisateurs..."
+
+#: features/credits/views/credits-list.php:23
+msgid "All credit types"
+msgstr "Tous les types de crédit"
+
+#: features/credits/views/credits-list.php:33
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+#: features/credits/views/edit-credit.php:7
+msgid "Edit Credit"
+msgstr "Modifier le crédit"
+
+#: features/credits/views/edit-credit.php:115
+msgid "Update Credit"
+msgstr "Mettre à jour le crédit"
+
+#: features/credits/views/edit-credit.php:120
+msgid "Back to Credits List"
+msgstr "Retour à la liste des crédits"
+
+#: features/credits/views/settings.php:16
+msgid "Credits Settings"
+msgstr "Paramètres des crédits"
+
+#: features/credits/views/settings.php:26
+msgid "Credit Types"
+msgstr "Types de crédit"
+
+#: features/credits/views/settings.php:38
+msgid "Credit Unit"
+msgstr "Unité de crédit"
+
+#: features/credits/views/settings.php:52
+msgid "Credit Name"
+msgstr "Nom du crédit"
+
+#: features/credits/views/settings.php:59
+msgid "Name for credits (e.g., \"Credits\", \"Points\", \"Coins\")"
+msgstr "Nom des crédits (p. ex. « Crédits », « Points », « Pièces »)"
+
+#: features/credits/views/settings.php:65
+msgid "Credit Symbol"
+msgstr "Symbole du crédit"
+
+#: features/credits/views/settings.php:72
+msgid "Symbol or abbreviation (e.g., \"pts\", \"$\", \"€\")"
+msgstr "Symbole ou abréviation (p. ex. « pts », « $ », « € »)"
+
+#: features/credits/views/settings.php:83
+msgid "Enabled Credit Types"
+msgstr "Types de crédit activés"
+
+#: features/credits/views/settings.php:99
+msgid "Type Order"
+msgstr "Ordre des types"
+
+#: features/credits/views/settings.php:116
+msgid "Drag to reorder credit types. This affects the order of consumption."
+msgstr "Faites glisser pour réorganiser les types de crédit. Cela influe sur l'ordre de consommation."
+
+#: features/credits/views/settings.php:127
+msgid "Enable Expiration Notices"
+msgstr "Activer les avis d'expiration"
+
+#: features/credits/views/settings.php:135
+msgid "Send notifications when credits are about to expire"
+msgstr "Envoyer des notifications lorsque des crédits sont sur le point d'expirer"
+
+#: features/credits/views/settings.php:141
+msgid "Notice Days"
+msgstr "Jours de préavis"
+
+#: features/credits/views/settings.php:149
+msgid "Days before expiration to send notification"
+msgstr "Nombre de jours avant l'expiration pour envoyer la notification"
+
+#: features/credits/views/settings.php:155
+msgid "Email Template"
+msgstr "Modèle d'e-mail"
+
+#: features/credits/views/settings.php:164
+msgid "Available placeholders: {site_name}, {user_name}, {credit_list}, {credits_page_url}"
+msgstr "Variables disponibles : {site_name}, {user_name}, {credit_list}, {credits_page_url}"
+
+#: features/credits/views/settings.php:175
+msgid "Default Duration"
+msgstr "Durée par défaut"
+
+#: features/credits/views/settings.php:183
+msgid "Default number of days before credits expire (0 = never)"
+msgstr "Nombre de jours par défaut avant l'expiration des crédits (0 = jamais)"
+
+#: features/credits/views/settings.php:189
+msgid "Grace Period"
+msgstr "Délai de grâce"
+
+#: features/credits/views/settings.php:200
+msgid "Number of days after expiration before credits are removed"
+msgstr "Nombre de jours après l'expiration avant la suppression des crédits"
+
+#: features/credits/views/settings.php:206
+msgid "Auto Expire"
+msgstr "Expiration automatique"
+
+#: features/credits/views/settings.php:214
+msgid "Automatically expire credits after expiration date"
+msgstr "Faire expirer automatiquement les crédits après la date d'expiration"
+
+#: features/credits/views/settings.php:225
+msgid "Show in Profile"
+msgstr "Afficher dans le profil"
+
+#: features/credits/views/settings.php:233
+msgid "Show credit information in user profile"
+msgstr "Afficher les informations de crédit dans le profil utilisateur"
+
+#: features/credits/views/settings.php:239
+msgid "Show in Admin List"
+msgstr "Afficher dans la liste d'administration"
+
+#: features/credits/views/settings.php:247
+msgid "Show credit column in admin users list"
+msgstr "Afficher la colonne des crédits dans la liste des utilisateurs de l'administration"
+
+#: features/credits/views/settings.php:253
+msgid "History Items"
+msgstr "Éléments d'historique"
+
+#: features/credits/views/settings.php:261
+msgid "Number of items to show per page in credit history"
+msgstr "Nombre d'éléments à afficher par page dans l'historique des crédits"
+
+#: features/credits/views/user-profile-credits.php:43
+msgid "Total Credits"
+msgstr "Total des crédits"
+
+#: features/credits/views/user-profile-credits.php:50
+msgid "Active:"
+msgstr "Actifs :"
+
+#: features/credits/views/user-profile-credits.php:58
+msgid "Next Expiration:"
+msgstr "Prochaine expiration :"
+
+#: features/credits/views/user-profile-credits.php:69
+msgid "Credits by Type"
+msgstr "Crédits par type"
+
+#: features/credits/views/user-profile-credits.php:105
+msgid "Credit History"
+msgstr "Historique des crédits"
+
+#: features/credits/views/user-profile-credits.php:169
+msgid "View complete credit history"
+msgstr "Voir l'historique complet des crédits"
+
+#: features/faq/Feature.php:121
+msgid "FAQs"
+msgstr "FAQ"
+
+#: features/faq/Feature.php:123
+msgid "Add New FAQ"
+msgstr "Ajouter une nouvelle FAQ"
+
+#: features/faq/Feature.php:125
+msgid "Edit FAQ"
+msgstr "Modifier la FAQ"
+
+#: features/faq/Feature.php:126
+msgid "New FAQ"
+msgstr "Nouvelle FAQ"
+
+#: features/faq/Feature.php:127
+msgid "View FAQ"
+msgstr "Voir la FAQ"
+
+#: features/faq/Feature.php:128
+msgid "Search FAQs"
+msgstr "Rechercher des FAQ"
+
+#: features/faq/Feature.php:129
+msgid "No FAQs found"
+msgstr "Aucune FAQ trouvée"
+
+#: features/faq/Feature.php:130
+msgid "No FAQs found in Trash"
+msgstr "Aucune FAQ trouvée dans la corbeille"
+
+#: features/faq/Feature.php:134
+msgid "Frequently Asked Questions"
+msgstr "Foire aux questions"
+
+#: features/faq/Feature.php:208
+msgid "FAQ Categories"
+msgstr "Catégories de FAQ"
+
+#: features/faq/Feature.php:209
+msgid "FAQ Category"
+msgstr "Catégorie de FAQ"
+
+#: features/faq/Feature.php:210
+msgid "Search FAQ Categories"
+msgstr "Rechercher des catégories de FAQ"
+
+#: features/faq/Feature.php:211
+msgid "All FAQ Categories"
+msgstr "Toutes les catégories de FAQ"
+
+#: features/faq/Feature.php:212
+msgid "Parent FAQ Category"
+msgstr "Catégorie de FAQ parente"
+
+#: features/faq/Feature.php:213
+msgid "Parent FAQ Category:"
+msgstr "Catégorie de FAQ parente :"
+
+#: features/faq/Feature.php:214
+msgid "Edit FAQ Category"
+msgstr "Modifier la catégorie de FAQ"
+
+#: features/faq/Feature.php:215
+msgid "Update FAQ Category"
+msgstr "Mettre à jour la catégorie de FAQ"
+
+#: features/faq/Feature.php:216
+msgid "Add New FAQ Category"
+msgstr "Ajouter une nouvelle catégorie de FAQ"
+
+#: features/faq/Feature.php:217
+msgid "New FAQ Category Name"
+msgstr "Nom de la nouvelle catégorie de FAQ"
+
+#: features/faq/Feature.php:218
+msgid "Categories"
+msgstr "Catégories"
+
+#: features/faq/Feature.php:335
+msgid "Have more questions? Contact us"
+msgstr "D'autres questions ? Contactez-nous"
+
+#: features/faq/Feature.php:537
+msgid "FAQ not found"
+msgstr "FAQ introuvable"
+
+#: features/faq/Feature.php:635
+msgid "Views"
+msgstr "Vues"
+
+#: features/faq/Feature.php:636
+msgid "Helpful"
+msgstr "Utile"
+
+#: features/faq/Feature.php:692
+msgid "Searching..."
+msgstr "Recherche..."
+
+#: features/faq/Feature.php:693
+msgid "No results found"
+msgstr "Aucun résultat trouvé"
+
+#: features/faq/Feature.php:694
+msgid "Load More"
+msgstr "Charger plus"
+
+#: features/faq/Feature.php:696
+msgid "Thank you for your feedback!"
+msgstr "Merci pour votre retour !"
+
+#: features/faq/Feature.php:697
+msgid "Copied to clipboard!"
+msgstr "Copié dans le presse-papiers !"
+
+#: features/faq/templates/faq-display.php:20
+msgid "Search FAQs..."
+msgstr "Rechercher dans les FAQ..."
+
+#: features/faq/templates/faq-display.php:25
+msgid "All Categories"
+msgstr "Toutes les catégories"
+
+#: features/faq/templates/faq-item.php:32
+msgid "Toggle answer"
+msgstr "Afficher/masquer la réponse"
+
+#: features/faq/templates/faq-item.php:61
+msgid "Updated: %s"
+msgstr "Mis à jour : %s"
+
+#: features/faq/templates/faq-item.php:81
+msgid "Was this answer helpful?"
+msgstr "Cette réponse vous a-t-elle été utile ?"
+
+#: features/faq/templates/faq-item.php:87
+msgid "Yes"
+msgstr "Oui"
+
+#: features/faq/templates/faq-item.php:93
+msgid "No"
+msgstr "Non"
+
+#: features/faq/templates/faq-item.php:109
+msgid "Share"
+msgstr "Partager"
+
+#: features/faq/views/settings.php:17
+msgid "FAQ Settings"
+msgstr "Paramètres de la FAQ"
+
+#: features/faq/views/settings.php:32
+msgid "Display Settings"
+msgstr "Paramètres d'affichage"
+
+#: features/faq/views/settings.php:36
+msgid "FAQ Title"
+msgstr "Titre de la FAQ"
+
+#: features/faq/views/settings.php:45
+msgid "The title displayed above your FAQs"
+msgstr "Le titre affiché au-dessus de vos FAQ"
+
+#: features/faq/views/settings.php:52
+msgid "Items Per Page"
+msgstr "Éléments par page"
+
+#: features/faq/views/settings.php:62
+msgid "Number of FAQs to display per page"
+msgstr "Nombre de FAQ à afficher par page"
+
+#: features/faq/views/settings.php:69
+msgid "Show Categories"
+msgstr "Afficher les catégories"
+
+#: features/faq/views/settings.php:79
+msgid "Display FAQ categories"
+msgstr "Afficher les catégories de FAQ"
+
+#: features/faq/views/settings.php:86
+msgid "Order By"
+msgstr "Trier par"
+
+#: features/faq/views/settings.php:94
+msgid "Title"
+msgstr "Titre"
+
+#: features/faq/views/settings.php:97
+msgid "Most Viewed"
+msgstr "Les plus consultées"
+
+#: features/faq/views/settings.php:110
+msgid "Descending"
+msgstr "Décroissant"
+
+#: features/faq/views/settings.php:113
+msgid "Ascending"
+msgstr "Croissant"
+
+#: features/faq/views/settings.php:121
+msgid "Footer Text"
+msgstr "Texte du pied de page"
+
+#: features/faq/views/settings.php:130
+msgid "Text displayed at the bottom of the FAQ section"
+msgstr "Texte affiché en bas de la section FAQ"
+
+#: features/faq/views/settings.php:137
+msgid "Footer Link"
+msgstr "Lien du pied de page"
+
+#: features/faq/views/settings.php:150
+msgid "Load More Type"
+msgstr "Type de chargement"
+
+#: features/faq/views/settings.php:158
+msgid "Load More Button"
+msgstr "Bouton « Charger plus »"
+
+#: features/faq/views/settings.php:166
+msgid "Show Meta"
+msgstr "Afficher les métadonnées"
+
+#: features/faq/views/settings.php:176
+msgid "Display FAQ meta information"
+msgstr "Afficher les métadonnées de la FAQ"
+
+#: features/faq/views/settings.php:183
+msgid "Show Views"
+msgstr "Afficher les vues"
+
+#: features/faq/views/settings.php:193
+msgid "Display FAQ views count"
+msgstr "Afficher le nombre de vues de la FAQ"
+
+#: features/faq/views/settings.php:200
+msgid "Show Last Updated"
+msgstr "Afficher la dernière mise à jour"
+
+#: features/faq/views/settings.php:210
+msgid "Display last updated date"
+msgstr "Afficher la date de dernière mise à jour"
+
+#: features/faq/views/settings.php:217
+msgid "Show Helpful Buttons"
+msgstr "Afficher les boutons « Utile »"
+
+#: features/faq/views/settings.php:227
+msgid "Display helpful buttons"
+msgstr "Afficher les boutons « Utile »"
+
+#: features/faq/views/settings.php:234
+msgid "Show Share Button"
+msgstr "Afficher le bouton de partage"
+
+#: features/faq/views/settings.php:244
+msgid "Display share button"
+msgstr "Afficher le bouton de partage"
+
+#: features/faq/views/settings.php:253
+msgid "Search Settings"
+msgstr "Paramètres de recherche"
+
+#: features/faq/views/settings.php:257
+msgid "Enable Search"
+msgstr "Activer la recherche"
+
+#: features/faq/views/settings.php:267
+msgid "Show search functionality"
+msgstr "Afficher la fonction de recherche"
+
+#: features/faq/views/settings.php:274
+msgid "Enable Autocomplete"
+msgstr "Activer l'autocomplétion"
+
+#: features/faq/views/settings.php:284
+msgid "Enable search autocomplete"
+msgstr "Activer l'autocomplétion de la recherche"
+
+#: features/faq/views/settings.php:291
+msgid "Minimum Characters"
+msgstr "Nombre minimal de caractères"
+
+#: features/faq/views/settings.php:301
+msgid "Minimum characters required to trigger search"
+msgstr "Nombre minimal de caractères requis pour lancer la recherche"
+
+#: features/faq/views/settings.php:308
+msgid "Category Filter"
+msgstr "Filtre par catégorie"
+
+#: features/faq/views/settings.php:318
+msgid "Show category filter in search"
+msgstr "Afficher le filtre par catégorie dans la recherche"
+
+#: features/faq/views/settings.php:327
+msgid "Styling Settings"
+msgstr "Paramètres de style"
+
+#: features/faq/views/settings.php:331
+msgid "Theme"
+msgstr "Thème"
+
+#: features/faq/views/settings.php:336
+msgid "Default"
+msgstr "Par défaut"
+
+#: features/faq/views/settings.php:342
+msgid "Boxed"
+msgstr "Encadré"
+
+#: features/faq/views/settings.php:350
+msgid "Enable Animations"
+msgstr "Activer les animations"
+
+#: features/faq/views/settings.php:360
+msgid "Enable animation effects"
+msgstr "Activer les effets d'animation"
+
+#: features/faq/views/settings.php:367
+msgid "Highlight Search Results"
+msgstr "Surligner les résultats de recherche"
+
+#: features/faq/views/settings.php:377
+msgid "Highlight search terms in results"
+msgstr "Surligner les termes recherchés dans les résultats"
+
+#: features/faq/views/settings.php:390
+msgid "Use the following shortcode to display your FAQs:"
+msgstr "Utilisez le shortcode suivant pour afficher vos FAQ :"
+
+#: features/faq/views/settings.php:393
+msgid "Optional Parameters"
+msgstr "Paramètres facultatifs"
+
+#: features/faq/views/settings.php:395
+msgid "Display FAQs from a specific category"
+msgstr "Afficher les FAQ d'une catégorie précise"
+
+#: features/faq/views/settings.php:396
+msgid "Number of FAQs to display"
+msgstr "Nombre de FAQ à afficher"
+
+#: features/faq/views/settings.php:397
+msgid "Order by: date, title, or views"
+msgstr "Trier par : date, title ou views"
+
+#: features/faq/views/settings.php:398
+msgid "Sort order: DESC or ASC"
+msgstr "Ordre de tri : DESC ou ASC"
+
+#: features/recaptcha/Feature.php:147
+msgid "Invalid reCAPTCHA version."
+msgstr "Version de reCAPTCHA invalide."
+
+#: features/recaptcha/Feature.php:154
+msgid "Invalid site key format."
+msgstr "Format de clé de site invalide."
+
+#: features/recaptcha/Feature.php:162
+msgid "Invalid secret key format."
+msgstr "Format de clé secrète invalide."
+
+#: features/recaptcha/Feature.php:169
+msgid "Invalid theme selection."
+msgstr "Sélection de thème invalide."
+
+#: features/recaptcha/Feature.php:175
+msgid "Invalid size selection."
+msgstr "Sélection de taille invalide."
+
+#: features/recaptcha/Feature.php:181
+msgid "Invalid badge position."
+msgstr "Position du badge invalide."
+
+#: features/recaptcha/Feature.php:189
+msgid "Score threshold must be between 0 and 1."
+msgstr "Le seuil de score doit être compris entre 0 et 1."
+
+#: features/recaptcha/Feature.php:401
+msgid "Comment Submission Failed"
+msgstr "Échec de l'envoi du commentaire"
+
+#: features/recaptcha/Feature.php:429
+msgid "Access Denied"
+msgstr "Accès refusé"
+
+#: features/recaptcha/Feature.php:489
+msgid "The secret key is missing."
+msgstr "La clé secrète est manquante."
+
+#: features/recaptcha/Feature.php:490
+msgid "The secret key is invalid or malformed."
+msgstr "La clé secrète est invalide ou mal formée."
+
+#: features/recaptcha/Feature.php:491
+msgid "Please complete the reCAPTCHA."
+msgstr "Veuillez compléter le reCAPTCHA."
+
+#: features/recaptcha/Feature.php:492
+msgid "The reCAPTCHA response is invalid or expired."
+msgstr "La réponse reCAPTCHA est invalide ou a expiré."
+
+#: features/recaptcha/Feature.php:493
+msgid "The request is invalid or malformed."
+msgstr "La requête est invalide ou mal formée."
+
+#: features/recaptcha/Feature.php:494
+msgid "The response is no longer valid: either is too old or has been used previously."
+msgstr "La réponse n'est plus valide : elle est trop ancienne ou a déjà été utilisée."
+
+#: features/recaptcha/Feature.php:497
+msgid "An error occurred."
+msgstr "Une erreur est survenue."
+
+#: features/recaptcha/Feature.php:720
+msgid "reCAPTCHA is currently deactivated."
+msgstr "reCAPTCHA est actuellement désactivé."
+
+#: features/recaptcha/Feature.php:726
+msgid "reCAPTCHA version is not selected."
+msgstr "La version de reCAPTCHA n'est pas sélectionnée."
+
+#: features/recaptcha/Feature.php:728
+msgid "Invalid reCAPTCHA version selected."
+msgstr "Version de reCAPTCHA sélectionnée invalide."
+
+#: features/recaptcha/Feature.php:735
+msgid "Site key is not configured"
+msgstr "La clé de site n'est pas configurée"
+
+#: features/recaptcha/Feature.php:737
+msgid "Site key format is invalid"
+msgstr "Le format de la clé de site est invalide"
+
+#: features/recaptcha/Feature.php:741
+msgid "Secret key is not configured"
+msgstr "La clé secrète n'est pas configurée"
+
+#: features/recaptcha/Feature.php:743
+msgid "Secret key format is invalid"
+msgstr "Le format de la clé secrète est invalide"
+
+#: features/recaptcha/Feature.php:749
+msgid "API keys configuration: %s."
+msgstr "Configuration des clés API : %s."
+
+#: features/recaptcha/Feature.php:756
+msgid "No forms are selected for protection."
+msgstr "Aucun formulaire n'est sélectionné pour la protection."
+
+#: features/recaptcha/Feature.php:764
+msgid "%d form is protected by reCAPTCHA."
+msgid_plural "%d forms are protected by reCAPTCHA."
+msgstr[0] "%d formulaire est protégé par reCAPTCHA."
+msgstr[1] "%d formulaires sont protégés par reCAPTCHA."
+
+#: features/recaptcha/Feature.php:781
+msgid "Score threshold is not set for v3, using default (0.5)."
+msgstr "Le seuil de score n'est pas défini pour la v3, utilisation de la valeur par défaut (0,5)."
+
+#: features/recaptcha/Feature.php:787
+msgid "Logging is enabled."
+msgstr "La journalisation est activée."
+
+#: features/recaptcha/Feature.php:791
+msgid "Logs table is missing."
+msgstr "La table des journaux est manquante."
+
+#: features/recaptcha/Feature.php:868
+msgid "reCAPTCHA Configuration Errors:"
+msgstr "Erreurs de configuration de reCAPTCHA :"
+
+#: features/recaptcha/Feature.php:877
+msgid "Configure reCAPTCHA"
+msgstr "Configurer reCAPTCHA"
+
+#: features/recaptcha/Feature.php:908
+msgid "Invalid security token."
+msgstr "Jeton de sécurité invalide."
+
+#: features/recaptcha/Feature.php:922
+msgid "Both site key and secret key are required."
+msgstr "La clé de site et la clé secrète sont toutes deux requises."
+
+#: features/recaptcha/Feature.php:938
+msgid "Configuration test completed."
+msgstr "Test de configuration terminé."
+
+#: features/recaptcha/Feature.php:996
+msgid "Invalid response from reCAPTCHA server."
+msgstr "Réponse invalide du serveur reCAPTCHA."
+
+#: features/recaptcha/Feature.php:1006
+msgid "The secret key appears to be invalid."
+msgstr "La clé secrète semble invalide."
+
+#: features/recaptcha/Feature.php:1010
+msgid "Unexpected response from reCAPTCHA server."
+msgstr "Réponse inattendue du serveur reCAPTCHA."
+
+#: features/recaptcha/Feature.php:1015
+msgid "API connection test failed: %s"
+msgstr "Échec du test de connexion à l'API : %s"
+
+#: features/recaptcha/Feature.php:1025
+msgid "All configuration checks passed successfully."
+msgstr "Toutes les vérifications de configuration ont réussi."
+
+#: features/recaptcha/includes/RecaptchaHandler.php:273
+msgid "reCAPTCHA verification failed."
+msgstr "La vérification reCAPTCHA a échoué."
+
+#: features/recaptcha/includes/RecaptchaVerifier.php:200
+msgid "The action name does not match."
+msgstr "Le nom de l'action ne correspond pas."
+
+#: features/recaptcha/includes/RecaptchaVerifier.php:201
+msgid "The verification score is too low."
+msgstr "Le score de vérification est trop faible."
+
+#: features/recaptcha/includes/RecaptchaVerifier.php:202
+msgid "An unknown error occurred."
+msgstr "Une erreur inconnue est survenue."
+
+#: features/recaptcha/views/settings.php:33
+msgid "reCAPTCHA Version"
+msgstr "Version de reCAPTCHA"
+
+#: features/recaptcha/views/settings.php:42
+msgid "reCAPTCHA v2 Checkbox"
+msgstr "reCAPTCHA v2 (case à cocher)"
+
+#: features/recaptcha/views/settings.php:48
+msgid "Invisible reCAPTCHA"
+msgstr "reCAPTCHA invisible"
+
+#: features/recaptcha/views/settings.php:57
+msgid "Select the reCAPTCHA version you want to use."
+msgstr "Sélectionnez la version de reCAPTCHA que vous souhaitez utiliser."
+
+#: features/recaptcha/views/settings.php:67
+msgid "API Keys"
+msgstr "Clés API"
+
+#: features/recaptcha/views/settings.php:71
+msgid "Get your API keys from %s"
+msgstr "Obtenez vos clés API sur %s"
+
+#: features/recaptcha/views/settings.php:79
+msgid "Site Key"
+msgstr "Clé du site"
+
+#: features/recaptcha/views/settings.php:89
+msgid "Secret Key"
+msgstr "Clé secrète"
+
+#: features/recaptcha/views/settings.php:102
+msgid "Appearance Settings"
+msgstr "Paramètres d'apparence"
+
+#: features/recaptcha/views/settings.php:109
+msgid "Light"
+msgstr "Clair"
+
+#: features/recaptcha/views/settings.php:112
+msgid "Dark"
+msgstr "Sombre"
+
+#: features/recaptcha/views/settings.php:135
+msgid "V3 Settings"
+msgstr "Paramètres v3"
+
+#: features/recaptcha/views/settings.php:139
+msgid "Score Threshold"
+msgstr "Seuil de score"
+
+#: features/recaptcha/views/settings.php:146
+msgid "Set the minimum score threshold (0.0 - 1.0). Higher values are more strict."
+msgstr "Définissez le seuil de score minimal (0,0 - 1,0). Plus la valeur est élevée, plus le contrôle est strict."
+
+#: features/recaptcha/views/settings.php:155
+msgid "Badge Position"
+msgstr "Position du badge"
+
+#: features/recaptcha/views/settings.php:162
+msgid "Bottom Right"
+msgstr "En bas à droite"
+
+#: features/recaptcha/views/settings.php:165
+msgid "Bottom Left"
+msgstr "En bas à gauche"
+
+#: features/recaptcha/views/settings.php:168
+msgid "Inline"
+msgstr "En ligne"
+
+#: features/recaptcha/views/settings.php:178
+msgid "Form Protection"
+msgstr "Protection des formulaires"
+
+#: features/recaptcha/views/settings.php:181
+msgid "Protected Forms"
+msgstr "Formulaires protégés"
+
+#: features/recaptcha/views/settings.php:188
+msgid "Login Form"
+msgstr "Formulaire de connexion"
+
+#: features/recaptcha/views/settings.php:195
+msgid "Registration Form"
+msgstr "Formulaire d'inscription"
+
+#: features/recaptcha/views/settings.php:202
+msgid "Lost Password Form"
+msgstr "Formulaire de mot de passe oublié"
+
+#: features/recaptcha/views/settings.php:209
+msgid "Comments Form"
+msgstr "Formulaire de commentaires"
+
+#: features/recaptcha/views/settings.php:216
+msgid "Protected Posts Form"
+msgstr "Formulaire des articles protégés"
+
+#: features/recaptcha/views/settings.php:223
+msgid "Contact Form"
+msgstr "Formulaire de contact"
+
+#: features/recaptcha/views/settings.php:230
+msgid "Testimonials Form"
+msgstr "Formulaire de témoignages"
+
+#: features/recaptcha/views/settings.php:237
+msgid "Custom Form"
+msgstr "Formulaire personnalisé"
+
+#: features/recaptcha/views/settings.php:244
+msgid "Custom Form Selectors"
+msgstr "Sélecteurs de formulaires personnalisés"
+
+#: features/recaptcha/views/settings.php:250
+msgid "Enter CSS selectors for custom forms (one per line). Example: #my-form, .custom-form"
+msgstr "Saisissez les sélecteurs CSS des formulaires personnalisés (un par ligne). Exemple : #my-form, .custom-form"
+
+#: features/recaptcha/views/settings.php:259
+msgid "Advanced Settings"
+msgstr "Paramètres avancés"
+
+#: features/recaptcha/views/settings.php:263
+msgid "Submit Button"
+msgstr "Bouton d'envoi"
+
+#: features/recaptcha/views/settings.php:270
+msgid "Disable submit button until reCAPTCHA is completed"
+msgstr "Désactiver le bouton d'envoi tant que le reCAPTCHA n'est pas complété"
+
+#: features/recaptcha/views/settings.php:276
+msgid "Allowlisted IPs"
+msgstr "IP autorisées"
+
+#: features/recaptcha/views/settings.php:286
+msgid "Enter IP addresses to bypass reCAPTCHA (one per line)"
+msgstr "Saisissez les adresses IP exemptées de reCAPTCHA (une par ligne)"
+
+#: features/recaptcha/views/settings.php:322
+msgid "Select the language for the reCAPTCHA interface"
+msgstr "Sélectionnez la langue de l'interface reCAPTCHA"
+
+#: features/recaptcha/views/settings.php:331
+msgid "Error Messages"
+msgstr "Messages d'erreur"
+
+#: features/recaptcha/views/settings.php:335
+msgid "Missing Secret Key"
+msgstr "Clé secrète manquante"
+
+#: features/recaptcha/views/settings.php:336
+msgid "Invalid Secret Key"
+msgstr "Clé secrète invalide"
+
+#: features/recaptcha/views/settings.php:337
+msgid "Missing Response"
+msgstr "Réponse manquante"
+
+#: features/recaptcha/views/settings.php:338
+msgid "Invalid Response"
+msgstr "Réponse invalide"
+
+#: features/recaptcha/views/settings.php:339
+msgid "Bad Request"
+msgstr "Requête incorrecte"
+
+#: features/recaptcha/views/settings.php:340
+msgid "Timeout or Duplicate"
+msgstr "Délai dépassé ou doublon"
+
+#: features/recaptcha/views/settings.php:362
+msgid "Test reCAPTCHA"
+msgstr "Tester reCAPTCHA"
+
+#: features/recaptcha/views/settings.php:363
+msgid "Use this form to test your reCAPTCHA configuration:"
+msgstr "Utilisez ce formulaire pour tester votre configuration reCAPTCHA :"
+
+#: features/recaptcha/views/settings.php:372
+msgid "Test Results:"
+msgstr "Résultats du test :"
+
+#: features/recaptcha/views/settings.php:404
+msgid "Please enter both site key and secret key first."
+msgstr "Veuillez d'abord saisir la clé du site et la clé secrète."
+
+#: features/recaptcha/views/settings.php:411
+msgid "Testing..."
+msgstr "Test en cours..."
+
+#: features/recaptcha/views/settings.php:430
+msgid "Test failed. Please try again."
+msgstr "Le test a échoué. Veuillez réessayer."
+
+#: features/recaptcha/views/settings.php:452
+msgid "Checks"
+msgstr "Vérifications"
+
+#: features/register/Feature.php:225
+msgid "Email Verified"
+msgstr "E-mail vérifié"
+
+#: features/register/Feature.php:227
+msgid "Auth"
+msgstr "Authentification"
+
+#: features/register/Feature.php:228
+msgid "Created At"
+msgstr "Créé le"
+
+#: features/register/Feature.php:704
+msgid "Zip"
+msgstr "Code postal"
+
+#: features/register/Feature.php:917
+msgid "You do not have permission to create pages."
+msgstr "Vous n'avez pas la permission de créer des pages."
+
+#: features/register/Feature.php:926
+msgid "Missing required data."
+msgstr "Données requises manquantes."
+
+#: features/register/Feature.php:947
+msgid "Page created successfully."
+msgstr "Page créée avec succès."
+
+#: features/register/Feature.php:974
+msgid "You do not have permission to reset page settings."
+msgstr "Vous n'avez pas la permission de réinitialiser les paramètres de page."
+
+#: features/register/Feature.php:983
+msgid "Missing required field data."
+msgstr "Données de champ requises manquantes."
+
+#: features/register/Feature.php:991
+msgid "Failed to reset page setting."
+msgstr "Échec de la réinitialisation du paramètre de page."
+
+#: features/register/Feature.php:1118
+msgid "Password must be less than 60 characters"
+msgstr "Le mot de passe doit contenir moins de 60 caractères"
+
+#: features/register/Feature.php:1124
+msgid "Passwords match"
+msgstr "Les mots de passe correspondent"
+
+#: features/register/Feature.php:1127
+msgid "Check failed"
+msgstr "Vérification échouée"
+
+#: features/register/Feature.php:1128
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+#: features/register/Feature.php:1129
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+#: features/register/Feature.php:1130
+msgid "This field is required"
+msgstr "Ce champ est obligatoire"
+
+#: features/register/Feature.php:1132
+msgid "Password does not meet the requirements"
+msgstr "Le mot de passe ne respecte pas les exigences"
+
+#: features/register/includes/EmailHandler.php:45
+msgid "hours"
+msgstr "heures"
+
+#: features/register/includes/EmailHandler.php:52
+msgid "Verify Your Email Address"
+msgstr "Vérifiez votre adresse e-mail"
+
+#: features/register/includes/EmailHandler.php:85
+msgid "Email Verification Successful"
+msgstr "Vérification de l'e-mail réussie"
+
+#: features/register/includes/EmailHandler.php:113
+msgid "Account Approved"
+msgstr "Compte approuvé"
+
+#: features/register/includes/EmailHandler.php:137
+msgid "Account Application Status"
+msgstr "Statut de la demande de compte"
+
+#: features/register/includes/EmailHandler.php:172
+msgid "Password Reset Request"
+msgstr "Demande de réinitialisation du mot de passe"
+
+#: features/register/includes/EmailHandler.php:198
+msgid "New User Registration: %s"
+msgstr "Nouvelle inscription d'utilisateur : %s"
+
+#: features/register/includes/EmailHandler.php:298
+msgid "This email was sent from %s"
+msgstr "Cet e-mail a été envoyé depuis %s"
+
+#: features/register/includes/EmailHandler.php:301
+msgid "If you have any questions, please contact us at:"
+msgstr "Pour toute question, contactez-nous à l'adresse suivante :"
+
+#: features/register/includes/EmailHandler.php:309
+msgid "All rights reserved."
+msgstr "Tous droits réservés."
+
+#: features/register/includes/ShortcodeHandler.php:70
+msgid "Invalid request."
+msgstr "Requête invalide."
+
+#: features/register/includes/ShortcodeHandler.php:82
+msgid "Missing required parameters."
+msgstr "Paramètres requis manquants."
+
+#: features/register/includes/ShortcodeHandler.php:93
+msgid "Invalid email format."
+msgstr "Format d'e-mail invalide."
+
+#: features/register/includes/ShortcodeHandler.php:101
+msgid "This email is already registered."
+msgstr "Cet e-mail est déjà enregistré."
+
+#: features/register/includes/ShortcodeHandler.php:107
+msgid "Email is available."
+msgstr "L'e-mail est disponible."
+
+#: features/register/includes/ShortcodeHandler.php:115
+msgid "Invalid username format."
+msgstr "Format de nom d'utilisateur invalide."
+
+#: features/register/includes/ShortcodeHandler.php:123
+msgid "This username is already taken."
+msgstr "Ce nom d'utilisateur est déjà pris."
+
+#: features/register/includes/ShortcodeHandler.php:129
+msgid "Username is available."
+msgstr "Le nom d'utilisateur est disponible."
+
+#: features/register/includes/ShortcodeHandler.php:135
+msgid "Invalid check type."
+msgstr "Type de vérification invalide."
+
+#: features/register/includes/ShortcodeHandler.php:296
+msgid "You are logged in as an administrator and can view this form for testing purposes."
+msgstr "Vous êtes connecté en tant qu'administrateur et pouvez voir ce formulaire à des fins de test."
+
+#: features/register/includes/ShortcodeHandler.php:302
+msgid "You are already registered."
+msgstr "Vous êtes déjà inscrit."
+
+#: features/register/includes/ShortcodeHandler.php:304
+msgid "View your account"
+msgstr "Voir votre compte"
+
+#: features/register/includes/ShortcodeHandler.php:342
+msgid "You are already logged in."
+msgstr "Vous êtes déjà connecté."
+
+#: features/register/includes/ShortcodeHandler.php:381
+msgid "Invalid or expired password reset link."
+msgstr "Lien de réinitialisation du mot de passe invalide ou expiré."
+
+#: features/register/includes/ShortcodeHandler.php:400
+msgid "You need to be logged in to access your account dashboard."
+msgstr "Vous devez être connecté pour accéder à votre tableau de bord."
+
+#: features/register/includes/ShortcodeHandler.php:402
+msgid "Sign in now"
+msgstr "Se connecter maintenant"
+
+#: features/register/includes/ShortcodeHandler.php:422
+msgid "Current password is incorrect."
+msgstr "Le mot de passe actuel est incorrect."
+
+#: features/register/includes/ShortcodeHandler.php:428
+msgid "Please enter your new password."
+msgstr "Veuillez saisir votre nouveau mot de passe."
+
+#: features/register/includes/ShortcodeHandler.php:509
+msgid "Please enter your email address or username."
+msgstr "Veuillez saisir votre adresse e-mail ou votre nom d'utilisateur."
+
+#: features/register/includes/ShortcodeHandler.php:520
+msgid "There is no user registered with that email address."
+msgstr "Aucun utilisateur n'est enregistré avec cette adresse e-mail."
+
+#: features/register/includes/ShortcodeHandler.php:531
+msgid "Unable to send password reset email."
+msgstr "Impossible d'envoyer l'e-mail de réinitialisation du mot de passe."
+
+#: features/register/includes/ShortcodeHandler.php:887
+msgid "Åland Islands"
+msgstr "Îles Åland"
+
+#: features/register/includes/ShortcodeHandler.php:888
+msgid "Albania"
+msgstr "Albanie"
+
+#: features/register/includes/ShortcodeHandler.php:889
+msgid "Algeria"
+msgstr "Algérie"
+
+#: features/register/includes/ShortcodeHandler.php:890
+msgid "American Samoa"
+msgstr "Samoa américaines"
+
+#: features/register/includes/ShortcodeHandler.php:891
+msgid "Andorra"
+msgstr "Andorre"
+
+#: features/register/includes/ShortcodeHandler.php:894
+msgid "Antarctica"
+msgstr "Antarctique"
+
+#: features/register/includes/ShortcodeHandler.php:895
+msgid "Antigua and Barbuda"
+msgstr "Antigua-et-Barbuda"
+
+#: features/register/includes/ShortcodeHandler.php:896
+msgid "Argentina"
+msgstr "Argentine"
+
+#: features/register/includes/ShortcodeHandler.php:897
+msgid "Armenia"
+msgstr "Arménie"
+
+#: features/register/includes/ShortcodeHandler.php:899
+msgid "Australia"
+msgstr "Australie"
+
+#: features/register/includes/ShortcodeHandler.php:900
+msgid "Austria"
+msgstr "Autriche"
+
+#: features/register/includes/ShortcodeHandler.php:901
+msgid "Azerbaijan"
+msgstr "Azerbaïdjan"
+
+#: features/register/includes/ShortcodeHandler.php:903
+msgid "Bahrain"
+msgstr "Bahreïn"
+
+#: features/register/includes/ShortcodeHandler.php:905
+msgid "Barbados"
+msgstr "Barbade"
+
+#: features/register/includes/ShortcodeHandler.php:906
+msgid "Belarus"
+msgstr "Biélorussie"
+
+#: features/register/includes/ShortcodeHandler.php:907
+msgid "Belgium"
+msgstr "Belgique"
+
+#: features/register/includes/ShortcodeHandler.php:909
+msgid "Benin"
+msgstr "Bénin"
+
+#: features/register/includes/ShortcodeHandler.php:910
+msgid "Bermuda"
+msgstr "Bermudes"
+
+#: features/register/includes/ShortcodeHandler.php:911
+msgid "Bhutan"
+msgstr "Bhoutan"
+
+#: features/register/includes/ShortcodeHandler.php:912
+msgid "Bolivia"
+msgstr "Bolivie"
+
+#: features/register/includes/ShortcodeHandler.php:913
+msgid "Bosnia and Herzegovina"
+msgstr "Bosnie-Herzégovine"
+
+#: features/register/includes/ShortcodeHandler.php:915
+msgid "Bouvet Island"
+msgstr "Île Bouvet"
+
+#: features/register/includes/ShortcodeHandler.php:916
+msgid "Brazil"
+msgstr "Brésil"
+
+#: features/register/includes/ShortcodeHandler.php:917
+msgid "British Indian Ocean Territory"
+msgstr "Territoire britannique de l'océan Indien"
+
+#: features/register/includes/ShortcodeHandler.php:918
+msgid "Brunei Darussalam"
+msgstr "Brunéi Darussalam"
+
+#: features/register/includes/ShortcodeHandler.php:919
+msgid "Bulgaria"
+msgstr "Bulgarie"
+
+#: features/register/includes/ShortcodeHandler.php:922
+msgid "Cambodia"
+msgstr "Cambodge"
+
+#: features/register/includes/ShortcodeHandler.php:923
+msgid "Cameroon"
+msgstr "Cameroun"
+
+#: features/register/includes/ShortcodeHandler.php:925
+msgid "Cape Verde"
+msgstr "Cap-Vert"
+
+#: features/register/includes/ShortcodeHandler.php:926
+msgid "Cayman Islands"
+msgstr "Îles Caïmans"
+
+#: features/register/includes/ShortcodeHandler.php:927
+msgid "Central African Republic"
+msgstr "République centrafricaine"
+
+#: features/register/includes/ShortcodeHandler.php:928
+msgid "Chad"
+msgstr "Tchad"
+
+#: features/register/includes/ShortcodeHandler.php:929
+msgid "Chile"
+msgstr "Chili"
+
+#: features/register/includes/ShortcodeHandler.php:930
+msgid "China"
+msgstr "Chine"
+
+#: features/register/includes/ShortcodeHandler.php:931
+msgid "Christmas Island"
+msgstr "Île Christmas"
+
+#: features/register/includes/ShortcodeHandler.php:932
+msgid "Cocos (Keeling) Islands"
+msgstr "Îles Cocos (Keeling)"
+
+#: features/register/includes/ShortcodeHandler.php:933
+msgid "Colombia"
+msgstr "Colombie"
+
+#: features/register/includes/ShortcodeHandler.php:934
+msgid "Comoros"
+msgstr "Comores"
+
+#: features/register/includes/ShortcodeHandler.php:936
+msgid "Congo, Democratic Republic"
+msgstr "Congo, République démocratique du"
+
+#: features/register/includes/ShortcodeHandler.php:937
+msgid "Cook Islands"
+msgstr "Îles Cook"
+
+#: features/register/includes/ShortcodeHandler.php:939
+msgid "Cote D'Ivoire"
+msgstr "Côte d'Ivoire"
+
+#: features/register/includes/ShortcodeHandler.php:940
+msgid "Croatia"
+msgstr "Croatie"
+
+#: features/register/includes/ShortcodeHandler.php:942
+msgid "Cyprus"
+msgstr "Chypre"
+
+#: features/register/includes/ShortcodeHandler.php:943
+msgid "Czech Republic"
+msgstr "République tchèque"
+
+#: features/register/includes/ShortcodeHandler.php:944
+msgid "Denmark"
+msgstr "Danemark"
+
+#: features/register/includes/ShortcodeHandler.php:946
+msgid "Dominica"
+msgstr "Dominique"
+
+#: features/register/includes/ShortcodeHandler.php:947
+msgid "Dominican Republic"
+msgstr "République dominicaine"
+
+#: features/register/includes/ShortcodeHandler.php:948
+msgid "Ecuador"
+msgstr "Équateur"
+
+#: features/register/includes/ShortcodeHandler.php:949
+msgid "Egypt"
+msgstr "Égypte"
+
+#: features/register/includes/ShortcodeHandler.php:950
+msgid "El Salvador"
+msgstr "Salvador"
+
+#: features/register/includes/ShortcodeHandler.php:951
+msgid "Equatorial Guinea"
+msgstr "Guinée équatoriale"
+
+#: features/register/includes/ShortcodeHandler.php:952
+msgid "Eritrea"
+msgstr "Érythrée"
+
+#: features/register/includes/ShortcodeHandler.php:953
+msgid "Estonia"
+msgstr "Estonie"
+
+#: features/register/includes/ShortcodeHandler.php:954
+msgid "Ethiopia"
+msgstr "Éthiopie"
+
+#: features/register/includes/ShortcodeHandler.php:955
+msgid "Falkland Islands"
+msgstr "Îles Malouines"
+
+#: features/register/includes/ShortcodeHandler.php:956
+msgid "Faroe Islands"
+msgstr "Îles Féroé"
+
+#: features/register/includes/ShortcodeHandler.php:957
+msgid "Fiji"
+msgstr "Fidji"
+
+#: features/register/includes/ShortcodeHandler.php:958
+msgid "Finland"
+msgstr "Finlande"
+
+#: features/register/includes/ShortcodeHandler.php:960
+msgid "French Guiana"
+msgstr "Guyane française"
+
+#: features/register/includes/ShortcodeHandler.php:961
+msgid "French Polynesia"
+msgstr "Polynésie française"
+
+#: features/register/includes/ShortcodeHandler.php:962
+msgid "French Southern Territories"
+msgstr "Terres australes françaises"
+
+#: features/register/includes/ShortcodeHandler.php:964
+msgid "Gambia"
+msgstr "Gambie"
+
+#: features/register/includes/ShortcodeHandler.php:965
+msgid "Georgia"
+msgstr "Géorgie"
+
+#: features/register/includes/ShortcodeHandler.php:966
+msgid "Germany"
+msgstr "Allemagne"
+
+#: features/register/includes/ShortcodeHandler.php:969
+msgid "Greece"
+msgstr "Grèce"
+
+#: features/register/includes/ShortcodeHandler.php:970
+msgid "Greenland"
+msgstr "Groenland"
+
+#: features/register/includes/ShortcodeHandler.php:971
+msgid "Grenada"
+msgstr "Grenade"
+
+#: features/register/includes/ShortcodeHandler.php:975
+msgid "Guernsey"
+msgstr "Guernesey"
+
+#: features/register/includes/ShortcodeHandler.php:976
+msgid "Guinea"
+msgstr "Guinée"
+
+#: features/register/includes/ShortcodeHandler.php:977
+msgid "Guinea-Bissau"
+msgstr "Guinée-Bissau"
+
+#: features/register/includes/ShortcodeHandler.php:979
+msgid "Haiti"
+msgstr "Haïti"
+
+#: features/register/includes/ShortcodeHandler.php:980
+msgid "Heard Island & Mcdonald Islands"
+msgstr "Îles Heard-et-McDonald"
+
+#: features/register/includes/ShortcodeHandler.php:981
+msgid "Holy See (Vatican City State)"
+msgstr "Saint-Siège (État de la Cité du Vatican)"
+
+#: features/register/includes/ShortcodeHandler.php:984
+msgid "Hungary"
+msgstr "Hongrie"
+
+#: features/register/includes/ShortcodeHandler.php:985
+msgid "Iceland"
+msgstr "Islande"
+
+#: features/register/includes/ShortcodeHandler.php:986
+msgid "India"
+msgstr "Inde"
+
+#: features/register/includes/ShortcodeHandler.php:987
+msgid "Indonesia"
+msgstr "Indonésie"
+
+#: features/register/includes/ShortcodeHandler.php:989
+msgid "Iraq"
+msgstr "Irak"
+
+#: features/register/includes/ShortcodeHandler.php:990
+msgid "Ireland"
+msgstr "Irlande"
+
+#: features/register/includes/ShortcodeHandler.php:991
+msgid "Isle Of Man"
+msgstr "Île de Man"
+
+#: features/register/includes/ShortcodeHandler.php:992
+msgid "Israel"
+msgstr "Israël"
+
+#: features/register/includes/ShortcodeHandler.php:993
+msgid "Italy"
+msgstr "Italie"
+
+#: features/register/includes/ShortcodeHandler.php:994
+msgid "Jamaica"
+msgstr "Jamaïque"
+
+#: features/register/includes/ShortcodeHandler.php:995
+msgid "Japan"
+msgstr "Japon"
+
+#: features/register/includes/ShortcodeHandler.php:997
+msgid "Jordan"
+msgstr "Jordanie"
+
+#: features/register/includes/ShortcodeHandler.php:1001
+msgid "Korea"
+msgstr "Corée"
+
+#: features/register/includes/ShortcodeHandler.php:1002
+msgid "Kuwait"
+msgstr "Koweït"
+
+#: features/register/includes/ShortcodeHandler.php:1003
+msgid "Kyrgyzstan"
+msgstr "Kirghizistan"
+
+#: features/register/includes/ShortcodeHandler.php:1004
+msgid "Lao People's Democratic Republic"
+msgstr "République démocratique populaire lao"
+
+#: features/register/includes/ShortcodeHandler.php:1005
+msgid "Latvia"
+msgstr "Lettonie"
+
+#: features/register/includes/ShortcodeHandler.php:1006
+msgid "Lebanon"
+msgstr "Liban"
+
+#: features/register/includes/ShortcodeHandler.php:1008
+msgid "Liberia"
+msgstr "Libéria"
+
+#: features/register/includes/ShortcodeHandler.php:1009
+msgid "Libyan Arab Jamahiriya"
+msgstr "Libye"
+
+#: features/register/includes/ShortcodeHandler.php:1011
+msgid "Lithuania"
+msgstr "Lituanie"
+
+#: features/register/includes/ShortcodeHandler.php:1014
+msgid "Macedonia"
+msgstr "Macédoine"
+
+#: features/register/includes/ShortcodeHandler.php:1017
+msgid "Malaysia"
+msgstr "Malaisie"
+
+#: features/register/includes/ShortcodeHandler.php:1020
+msgid "Malta"
+msgstr "Malte"
+
+#: features/register/includes/ShortcodeHandler.php:1021
+msgid "Marshall Islands"
+msgstr "Îles Marshall"
+
+#: features/register/includes/ShortcodeHandler.php:1023
+msgid "Mauritania"
+msgstr "Mauritanie"
+
+#: features/register/includes/ShortcodeHandler.php:1024
+msgid "Mauritius"
+msgstr "Maurice"
+
+#: features/register/includes/ShortcodeHandler.php:1026
+msgid "Mexico"
+msgstr "Mexique"
+
+#: features/register/includes/ShortcodeHandler.php:1027
+msgid "Micronesia, Federated States Of"
+msgstr "Micronésie, États fédérés de"
+
+#: features/register/includes/ShortcodeHandler.php:1028
+msgid "Moldova"
+msgstr "Moldavie"
+
+#: features/register/includes/ShortcodeHandler.php:1030
+msgid "Mongolia"
+msgstr "Mongolie"
+
+#: features/register/includes/ShortcodeHandler.php:1031
+msgid "Montenegro"
+msgstr "Monténégro"
+
+#: features/register/includes/ShortcodeHandler.php:1033
+msgid "Morocco"
+msgstr "Maroc"
+
+#: features/register/includes/ShortcodeHandler.php:1036
+msgid "Namibia"
+msgstr "Namibie"
+
+#: features/register/includes/ShortcodeHandler.php:1038
+msgid "Nepal"
+msgstr "Népal"
+
+#: features/register/includes/ShortcodeHandler.php:1039
+msgid "Netherlands"
+msgstr "Pays-Bas"
+
+#: features/register/includes/ShortcodeHandler.php:1040
+msgid "Netherlands Antilles"
+msgstr "Antilles néerlandaises"
+
+#: features/register/includes/ShortcodeHandler.php:1041
+msgid "New Caledonia"
+msgstr "Nouvelle-Calédonie"
+
+#: features/register/includes/ShortcodeHandler.php:1042
+msgid "New Zealand"
+msgstr "Nouvelle-Zélande"
+
+#: features/register/includes/ShortcodeHandler.php:1047
+msgid "Norfolk Island"
+msgstr "Île Norfolk"
+
+#: features/register/includes/ShortcodeHandler.php:1048
+msgid "Northern Mariana Islands"
+msgstr "Îles Mariannes du Nord"
+
+#: features/register/includes/ShortcodeHandler.php:1049
+msgid "Norway"
+msgstr "Norvège"
+
+#: features/register/includes/ShortcodeHandler.php:1052
+msgid "Palau"
+msgstr "Palaos"
+
+#: features/register/includes/ShortcodeHandler.php:1055
+msgid "Papua New Guinea"
+msgstr "Papouasie-Nouvelle-Guinée"
+
+#: features/register/includes/ShortcodeHandler.php:1057
+msgid "Peru"
+msgstr "Pérou"
+
+#: features/register/includes/ShortcodeHandler.php:1060
+msgid "Poland"
+msgstr "Pologne"
+
+#: features/register/includes/ShortcodeHandler.php:1062
+msgid "Puerto Rico"
+msgstr "Porto Rico"
+
+#: features/register/includes/ShortcodeHandler.php:1064
+msgid "Reunion"
+msgstr "La Réunion"
+
+#: features/register/includes/ShortcodeHandler.php:1065
+msgid "Romania"
+msgstr "Roumanie"
+
+#: features/register/includes/ShortcodeHandler.php:1066
+msgid "Russian Federation"
+msgstr "Russie"
+
+#: features/register/includes/ShortcodeHandler.php:1068
+msgid "Saint Barthelemy"
+msgstr "Saint-Barthélemy"
+
+#: features/register/includes/ShortcodeHandler.php:1069
+msgid "Saint Helena"
+msgstr "Sainte-Hélène"
+
+#: features/register/includes/ShortcodeHandler.php:1070
+msgid "Saint Kitts And Nevis"
+msgstr "Saint-Christophe-et-Niévès"
+
+#: features/register/includes/ShortcodeHandler.php:1071
+msgid "Saint Lucia"
+msgstr "Sainte-Lucie"
+
+#: features/register/includes/ShortcodeHandler.php:1072
+msgid "Saint Martin"
+msgstr "Saint-Martin"
+
+#: features/register/includes/ShortcodeHandler.php:1073
+msgid "Saint Pierre And Miquelon"
+msgstr "Saint-Pierre-et-Miquelon"
+
+#: features/register/includes/ShortcodeHandler.php:1074
+msgid "Saint Vincent And Grenadines"
+msgstr "Saint-Vincent-et-les-Grenadines"
+
+#: features/register/includes/ShortcodeHandler.php:1076
+msgid "San Marino"
+msgstr "Saint-Marin"
+
+#: features/register/includes/ShortcodeHandler.php:1077
+msgid "Sao Tome And Principe"
+msgstr "Sao Tomé-et-Principe"
+
+#: features/register/includes/ShortcodeHandler.php:1078
+msgid "Saudi Arabia"
+msgstr "Arabie saoudite"
+
+#: features/register/includes/ShortcodeHandler.php:1079
+msgid "Senegal"
+msgstr "Sénégal"
+
+#: features/register/includes/ShortcodeHandler.php:1080
+msgid "Serbia"
+msgstr "Serbie"
+
+#: features/register/includes/ShortcodeHandler.php:1083
+msgid "Singapore"
+msgstr "Singapour"
+
+#: features/register/includes/ShortcodeHandler.php:1084
+msgid "Slovakia"
+msgstr "Slovaquie"
+
+#: features/register/includes/ShortcodeHandler.php:1085
+msgid "Slovenia"
+msgstr "Slovénie"
+
+#: features/register/includes/ShortcodeHandler.php:1086
+msgid "Solomon Islands"
+msgstr "Îles Salomon"
+
+#: features/register/includes/ShortcodeHandler.php:1087
+msgid "Somalia"
+msgstr "Somalie"
+
+#: features/register/includes/ShortcodeHandler.php:1088
+msgid "South Africa"
+msgstr "Afrique du Sud"
+
+#: features/register/includes/ShortcodeHandler.php:1089
+msgid "South Georgia And Sandwich Isl."
+msgstr "Géorgie du Sud et îles Sandwich du Sud"
+
+#: features/register/includes/ShortcodeHandler.php:1090
+msgid "Spain"
+msgstr "Espagne"
+
+#: features/register/includes/ShortcodeHandler.php:1092
+msgid "Sudan"
+msgstr "Soudan"
+
+#: features/register/includes/ShortcodeHandler.php:1094
+msgid "Svalbard And Jan Mayen"
+msgstr "Svalbard et Jan Mayen"
+
+#: features/register/includes/ShortcodeHandler.php:1095
+msgid "Swaziland"
+msgstr "Eswatini"
+
+#: features/register/includes/ShortcodeHandler.php:1096
+msgid "Sweden"
+msgstr "Suède"
+
+#: features/register/includes/ShortcodeHandler.php:1097
+msgid "Switzerland"
+msgstr "Suisse"
+
+#: features/register/includes/ShortcodeHandler.php:1098
+msgid "Syrian Arab Republic"
+msgstr "Syrie"
+
+#: features/register/includes/ShortcodeHandler.php:1099
+msgid "Taiwan"
+msgstr "Taïwan"
+
+#: features/register/includes/ShortcodeHandler.php:1100
+msgid "Tajikistan"
+msgstr "Tadjikistan"
+
+#: features/register/includes/ShortcodeHandler.php:1101
+msgid "Tanzania"
+msgstr "Tanzanie"
+
+#: features/register/includes/ShortcodeHandler.php:1102
+msgid "Thailand"
+msgstr "Thaïlande"
+
+#: features/register/includes/ShortcodeHandler.php:1107
+msgid "Trinidad And Tobago"
+msgstr "Trinité-et-Tobago"
+
+#: features/register/includes/ShortcodeHandler.php:1108
+msgid "Tunisia"
+msgstr "Tunisie"
+
+#: features/register/includes/ShortcodeHandler.php:1109
+msgid "Turkey"
+msgstr "Turquie"
+
+#: features/register/includes/ShortcodeHandler.php:1110
+msgid "Turkmenistan"
+msgstr "Turkménistan"
+
+#: features/register/includes/ShortcodeHandler.php:1111
+msgid "Turks And Caicos Islands"
+msgstr "Îles Turques-et-Caïques"
+
+#: features/register/includes/ShortcodeHandler.php:1113
+msgid "Uganda"
+msgstr "Ouganda"
+
+#: features/register/includes/ShortcodeHandler.php:1115
+msgid "United Arab Emirates"
+msgstr "Émirats arabes unis"
+
+#: features/register/includes/UserRegistrationHandler.php:246
+msgid "User not found."
+msgstr "Utilisateur introuvable."
+
+#: features/smtp/Feature.php:247
+msgid "Invalid security token"
+msgstr "Jeton de sécurité invalide"
+
+#: features/smtp/Feature.php:254
+msgid "You do not have permission to perform this action"
+msgstr "Vous n'avez pas la permission d'effectuer cette action"
+
+#: features/smtp/Feature.php:268
+msgid "Test email sent successfully to %s"
+msgstr "E-mail de test envoyé avec succès à %s"
+
+#: features/smtp/Feature.php:276
+msgid "Unknown error"
+msgstr "Erreur inconnue"
+
+#: features/smtp/Feature.php:280
+msgid "Failed to send test email: %s"
+msgstr "Échec de l'envoi de l'e-mail de test : %s"
+
+#: features/smtp/Feature.php:300
+msgid "Please enter a valid From Email Address"
+msgstr "Veuillez saisir une adresse e-mail d'expéditeur valide"
+
+#: features/smtp/Feature.php:311
+msgid "SMTP Host is required when SMTP is enabled"
+msgstr "L'hôte SMTP est requis lorsque le SMTP est activé"
+
+#: features/smtp/Feature.php:327
+msgid "POP Host is required when POP is enabled"
+msgstr "L'hôte POP est requis lorsque le POP est activé"
+
+#: features/smtp/views/settings.php:19
+msgid "SMTP Settings"
+msgstr "Paramètres SMTP"
+
+#: features/smtp/views/settings.php:20
+msgid "POP Settings"
+msgstr "Paramètres POP"
+
+#: features/smtp/views/settings.php:62
+msgid "Enable SMTP"
+msgstr "Activer le SMTP"
+
+#: features/smtp/views/settings.php:71
+msgid "Enable custom email settings"
+msgstr "Activer les paramètres e-mail personnalisés"
+
+#: features/smtp/views/settings.php:74
+msgid "When enabled, WordPress will use your custom SMTP settings for sending emails."
+msgstr "Lorsque cette option est activée, WordPress utilisera vos paramètres SMTP personnalisés pour envoyer les e-mails."
+
+#: features/smtp/views/settings.php:79
+msgid "From Email"
+msgstr "E-mail de l'expéditeur"
+
+#: features/smtp/views/settings.php:87
+msgid "The email address that emails are sent from."
+msgstr "L'adresse e-mail depuis laquelle les e-mails sont envoyés."
+
+#: features/smtp/views/settings.php:92
+msgid "From Name"
+msgstr "Nom de l'expéditeur"
+
+#: features/smtp/views/settings.php:100
+msgid "The name that emails are sent from."
+msgstr "Le nom affiché comme expéditeur des e-mails."
+
+#: features/smtp/views/settings.php:120
+msgid "Send emails using SMTP"
+msgstr "Envoyer les e-mails via SMTP"
+
+#: features/smtp/views/settings.php:125
+msgid "SMTP Host"
+msgstr "Hôte SMTP"
+
+#: features/smtp/views/settings.php:133
+msgid "The SMTP server hostname (e.g., smtp.gmail.com)."
+msgstr "Le nom d'hôte du serveur SMTP (p. ex. smtp.gmail.com)."
+
+#: features/smtp/views/settings.php:138
+msgid "SMTP Port"
+msgstr "Port SMTP"
+
+#: features/smtp/views/settings.php:146
+msgid "The SMTP server port (common ports: 25, 465, 587)."
+msgstr "Le port du serveur SMTP (ports courants : 25, 465, 587)."
+
+#: features/smtp/views/settings.php:151
+msgid "Encryption"
+msgstr "Chiffrement"
+
+#: features/smtp/views/settings.php:155
+msgid "None"
+msgstr "Aucun"
+
+#: features/smtp/views/settings.php:165
+msgid "The encryption method used to connect to your SMTP server."
+msgstr "La méthode de chiffrement utilisée pour se connecter à votre serveur SMTP."
+
+#: features/smtp/views/settings.php:179
+msgid "Use SMTP authentication"
+msgstr "Utiliser l'authentification SMTP"
+
+#: features/smtp/views/settings.php:182
+msgid "Most SMTP servers require authentication."
+msgstr "La plupart des serveurs SMTP exigent une authentification."
+
+#: features/smtp/views/settings.php:205
+msgid "Your password is stored securely."
+msgstr "Votre mot de passe est stocké de manière sécurisée."
+
+#: features/smtp/views/settings.php:216
+msgid "Enable POP before SMTP"
+msgstr "Activer POP avant SMTP"
+
+#: features/smtp/views/settings.php:225
+msgid "Use POP before SMTP authentication"
+msgstr "Utiliser l'authentification POP avant SMTP"
+
+#: features/smtp/views/settings.php:228
+msgid "Some servers require POP authentication before sending via SMTP."
+msgstr "Certains serveurs exigent une authentification POP avant l'envoi via SMTP."
+
+#: features/smtp/views/settings.php:233
+msgid "POP Host"
+msgstr "Hôte POP"
+
+#: features/smtp/views/settings.php:241
+msgid "The POP server hostname (e.g., pop.gmail.com)."
+msgstr "Le nom d'hôte du serveur POP (p. ex. pop.gmail.com)."
+
+#: features/smtp/views/settings.php:246
+msgid "POP Port"
+msgstr "Port POP"
+
+#: features/smtp/views/settings.php:254
+msgid "The POP server port (common ports: 110, 995)."
+msgstr "Le port du serveur POP (ports courants : 110, 995)."
+
+#: features/smtp/views/settings.php:284
+msgid "Send Test Email"
+msgstr "Envoyer un e-mail de test"
+
+#: features/smtp/views/settings.php:286
+msgid "Use this form to test your email settings."
+msgstr "Utilisez ce formulaire pour tester vos paramètres e-mail."
+
+#: features/smtp/views/settings.php:291
+msgid "To Email"
+msgstr "E-mail du destinataire"
+
+#: features/stripe/Feature.php:270
+msgid "Live secret key should start with sk_live_"
+msgstr "La clé secrète live doit commencer par sk_live_"
+
+#: features/stripe/Feature.php:276
+msgid "Live publishable key should start with pk_live_"
+msgstr "La clé publiable live doit commencer par pk_live_"
+
+#: features/stripe/Feature.php:283
+msgid "Test secret  key should start with sk_test_"
+msgstr "La clé secrète de test doit commencer par sk_test_"
+
+#: features/stripe/Feature.php:289
+msgid "Test publishable key should start with pk_test_"
+msgstr "La clé publiable de test doit commencer par pk_test_"
+
+#: features/stripe/Feature.php:298
+msgid "Webhook secret should start with whsec_"
+msgstr "Le secret du webhook doit commencer par whsec_"
+
+#: features/stripe/Feature.php:309
+msgid "Log retention days should be a positive number"
+msgstr "Le nombre de jours de conservation des journaux doit être un nombre positif"
+
+#: features/stripe/Feature.php:351
+msgid "System error occurred while validating settings"
+msgstr "Une erreur système est survenue lors de la validation des paramètres"
+
+#: features/stripe/views/settings.php:16
+msgid "API keys are not configured. Please add your Stripe API keys to enable the integration."
+msgstr "Les clés API ne sont pas configurées. Veuillez ajouter vos clés API Stripe pour activer l'intégration."
+
+#: features/stripe/views/settings.php:42
+msgid "Stripe Info"
+msgstr "Infos Stripe"
+
+#: features/stripe/views/settings.php:45
+msgid "Store Name"
+msgstr "Nom de la boutique"
+
+#: features/stripe/views/settings.php:52
+msgid "Your store name as it will appear on the Stripe checkout page."
+msgstr "Le nom de votre boutique tel qu'il apparaîtra sur la page de paiement Stripe."
+
+#: features/stripe/views/settings.php:58
+msgid "App URL"
+msgstr "URL de l'application"
+
+#: features/stripe/views/settings.php:65
+msgid "Your App URL as it will appear on the Stripe checkout page."
+msgstr "L'URL de votre application telle qu'elle apparaîtra sur la page de paiement Stripe."
+
+#: features/stripe/views/settings.php:71
+msgid "Partner ID"
+msgstr "ID partenaire"
+
+#: features/stripe/views/settings.php:78
+msgid "Your Partner ID as it will appear on the Stripe checkout page."
+msgstr "Votre ID partenaire tel qu'il apparaîtra sur la page de paiement Stripe."
+
+#: features/stripe/views/settings.php:86
+msgid "API Mode"
+msgstr "Mode API"
+
+#: features/stripe/views/settings.php:95
+msgid "Test Mode"
+msgstr "Mode test"
+
+#: features/stripe/views/settings.php:101
+msgid "Live Mode"
+msgstr "Mode live"
+
+#: features/stripe/views/settings.php:104
+msgid "Select test mode while testing your integration."
+msgstr "Sélectionnez le mode test pendant les essais de votre intégration."
+
+#: features/stripe/views/settings.php:114
+msgid "Test API Keys"
+msgstr "Clés API de test"
+
+#: features/stripe/views/settings.php:119
+msgid "Test Publishable Key"
+msgstr "Clé publiable de test"
+
+#: features/stripe/views/settings.php:129
+msgid "Your test mode publishable key (starts with pk_test_)."
+msgstr "Votre clé publiable du mode test (commence par pk_test_)."
+
+#: features/stripe/views/settings.php:136
+msgid "Test Secret Key"
+msgstr "Clé secrète de test"
+
+#: features/stripe/views/settings.php:146
+msgid "Your test mode secret key (starts with sk_test_)."
+msgstr "Votre clé secrète du mode test (commence par sk_test_)."
+
+#: features/stripe/views/settings.php:155
+msgid "Live API Keys"
+msgstr "Clés API live"
+
+#: features/stripe/views/settings.php:160
+msgid "Live Publishable Key"
+msgstr "Clé publiable live"
+
+#: features/stripe/views/settings.php:170
+msgid "Your live mode publishable key (starts with pk_live_)."
+msgstr "Votre clé publiable du mode live (commence par pk_live_)."
+
+#: features/stripe/views/settings.php:177
+msgid "Live Secret Key"
+msgstr "Clé secrète live"
+
+#: features/stripe/views/settings.php:187
+msgid "Your live mode secret key (starts with sk_live_)."
+msgstr "Votre clé secrète du mode live (commence par sk_live_)."
+
+#: features/stripe/views/settings.php:196
+msgid "Webhook Settings"
+msgstr "Paramètres du webhook"
+
+#: features/stripe/views/settings.php:201
+msgid "Webhook Secret"
+msgstr "Secret du webhook"
+
+#: features/stripe/views/settings.php:211
+msgid "Your webhook signing secret (starts with whsec_)."
+msgstr "Le secret de signature de votre webhook (commence par whsec_)."
+
+#: features/stripe/views/settings.php:216
+msgid "Webhook URL"
+msgstr "URL du webhook"
+
+#: features/stripe/views/settings.php:220
+msgid "Add this URL to your Stripe webhook settings."
+msgstr "Ajoutez cette URL aux paramètres webhook de votre compte Stripe."
+
+#: features/stripe/views/settings.php:234
+msgid "Debug Mode"
+msgstr "Mode débogage"
+
+#: features/stripe/views/settings.php:245
+msgid "Enable debug logging"
+msgstr "Activer la journalisation de débogage"
+
+#: features/stripe/views/settings.php:248
+msgid "Log detailed information about Stripe interactions."
+msgstr "Journaliser des informations détaillées sur les interactions avec Stripe."
+
+#: features/stripe/views/settings.php:255
+msgid "Log Retention"
+msgstr "Conservation des journaux"
+
+#: features/stripe/views/settings.php:266
+msgid "days"
+msgstr "jours"
+
+#: features/stripe/views/settings.php:268
+msgid "Number of days to keep Stripe logs."
+msgstr "Nombre de jours de conservation des journaux Stripe."
+
+#: features/stripe/views/settings.php:298
+msgid "Please enter an API key first."
+msgstr "Veuillez d'abord saisir une clé API."
+
+#: features/stripe/views/settings.php:303
+msgid "Verifying..."
+msgstr "Vérification..."
+
+#: features/stripe/views/settings.php:316
+msgid "API key verified successfully!"
+msgstr "Clé API vérifiée avec succès !"
+
+#: features/stripe/views/settings.php:318
+msgid "API key verification failed."
+msgstr "La vérification de la clé API a échoué."
+
+#: features/stripe/views/settings.php:322
+msgid "Failed to verify API key. Please try again."
+msgstr "Échec de la vérification de la clé API. Veuillez réessayer."
+
+#: features/stripe/views/settings.php:326
+msgid "Verify API Key"
+msgstr "Vérifier la clé API"
+
+#: features/stripepayments/includes/Emails.php:91
+msgid "<p>A new order has been paid.</p>\n<p><strong>Order:</strong> #%d<br>\n<strong>Customer:</strong> %s (%s)<br>\n<strong>Product:</strong> %s<br>\n<strong>Amount:</strong> %s %s</p>"
+msgstr "<p>Une nouvelle commande a été payée.</p>\n<p><strong>Commande :</strong> #%d<br>\n<strong>Client :</strong> %s (%s)<br>\n<strong>Produit :</strong> %s<br>\n<strong>Montant :</strong> %s %s</p>"
+
+#: features/stripepayments/includes/Emails.php:133
+msgid "<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:0 auto;\">\n<h2 style=\"color:#0c5460;\">Refund processed</h2>\n<p>Hello %1$s,</p>\n<p>Your order <strong>#%2$d</strong> for <strong>%3$s %4$s</strong> has been refunded.</p>\n<p>The amount will be credited to your payment method within a few business days.</p>\n<p>Best regards,<br>%5$s</p>\n</div>"
+msgstr "<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:0 auto;\">\n<h2 style=\"color:#0c5460;\">Remboursement effectué</h2>\n<p>Bonjour %1$s,</p>\n<p>Votre commande <strong>n°%2$d</strong> d'un montant de <strong>%3$s %4$s</strong> a été remboursée.</p>\n<p>Le montant sera crédité sur votre moyen de paiement sous quelques jours ouvrés.</p>\n<p>Cordialement,<br>%5$s</p>\n</div>"
+
+#: features/stripesubscriptions/Feature.php:212
+msgid "My subscription"
+msgstr "Mon abonnement"
+
+#: features/stripesubscriptions/Feature.php:326
+msgid "Are you sure you want to cancel your subscription?"
+msgstr "Voulez-vous vraiment annuler votre abonnement ?"
+
+#: features/stripesubscriptions/Feature.php:327
+msgid "Are you sure you want to resume your subscription?"
+msgstr "Voulez-vous vraiment reprendre votre abonnement ?"
+
+#: features/stripesubscriptions/Feature.php:328
+msgid "Subscription cancelled successfully"
+msgstr "Abonnement annulé avec succès"
+
+#: features/stripesubscriptions/Feature.php:329
+msgid "Subscription resumed successfully"
+msgstr "Abonnement repris avec succès"
+
+#: features/stripesubscriptions/Feature.php:330
+msgid "Payment method updated successfully"
+msgstr "Moyen de paiement mis à jour avec succès"
+
+#: features/stripesubscriptions/Feature.php:524
+msgid "Invalid checkout session."
+msgstr "Session de paiement invalide."
+
+#: features/stripesubscriptions/Feature.php:536
+msgid "Invalid session data."
+msgstr "Données de session invalides."
+
+#: features/stripesubscriptions/Feature.php:541
+msgid "No subscription found."
+msgstr "Aucun abonnement trouvé."
+
+#: features/stripesubscriptions/Feature.php:547
+msgid "Plan not found."
+msgstr "Plan introuvable."
+
+#: features/stripesubscriptions/Feature.php:587
+msgid "Oops! Something went wrong"
+msgstr "Oups ! Une erreur est survenue"
+
+#: features/stripesubscriptions/Feature.php:590
+msgid "Return Home"
+msgstr "Retour à l'accueil"
+
+#: features/stripesubscriptions/Feature.php:636
+msgid "Please"
+msgstr "Veuillez"
+
+#: features/stripesubscriptions/Feature.php:638
+msgid "login to view your subscription"
+msgstr "vous connecter pour voir votre abonnement"
+
+#: features/stripesubscriptions/Feature.php:745
+msgid "per %s"
+msgstr "par %s"
+
+#: features/stripesubscriptions/Feature.php:756
+msgid "%d-day free trial"
+msgstr "Essai gratuit de %d jours"
+
+#: features/stripesubscriptions/Feature.php:769
+msgid "What's Included"
+msgstr "Ce qui est inclus"
+
+#: features/stripesubscriptions/Feature.php:784
+msgid "Login to Subscribe"
+msgstr "Connectez-vous pour vous abonner"
+
+#: features/stripesubscriptions/Feature.php:787
+msgid "Don't have an account?"
+msgstr "Vous n'avez pas de compte ?"
+
+#: features/stripesubscriptions/Feature.php:789
+msgid "Sign up"
+msgstr "S'inscrire"
+
+#: features/stripesubscriptions/Feature.php:795
+msgid "You're currently on this plan"
+msgstr "Vous êtes actuellement sur ce plan"
+
+#: features/stripesubscriptions/Feature.php:798
+msgid "Manage Subscription"
+msgstr "Gérer l'abonnement"
+
+#: features/stripesubscriptions/Feature.php:804
+msgid "Subscribe Now"
+msgstr "S'abonner maintenant"
+
+#: features/stripesubscriptions/Feature.php:809
+msgid "Start your %d-day free trial today"
+msgstr "Commencez dès aujourd'hui votre essai gratuit de %d jours"
+
+#: features/stripesubscriptions/Feature.php:849
+msgid "Failed to process subscription"
+msgstr "Échec du traitement de l'abonnement"
+
+#: features/stripesubscriptions/Feature.php:879
+msgid "Invalid subscription plan."
+msgstr "Plan d'abonnement invalide."
+
+#: features/stripesubscriptions/Feature.php:913
+msgid "You must be logged in to subscribe."
+msgstr "Vous devez être connecté pour vous abonner."
+
+#: features/stripesubscriptions/Feature.php:921
+msgid "Invalid plan data provided."
+msgstr "Données de plan invalides."
+
+#: features/stripesubscriptions/Feature.php:956
+msgid "Success page not configured. Please configure subscription pages in settings."
+msgstr "Page de succès non configurée. Veuillez configurer les pages d'abonnement dans les paramètres."
+
+#: features/stripesubscriptions/Feature.php:1062
+msgid "Please log in to subscribe."
+msgstr "Veuillez vous connecter pour vous abonner."
+
+#: features/stripesubscriptions/Feature.php:1075
+msgid "You must be logged in to cancel a subscription."
+msgstr "Vous devez être connecté pour annuler un abonnement."
+
+#: features/stripesubscriptions/Feature.php:1081
+msgid "Subscription ID is required."
+msgstr "L'ID de l'abonnement est requis."
+
+#: features/stripesubscriptions/Feature.php:1090
+msgid "No active subscription found."
+msgstr "Aucun abonnement actif trouvé."
+
+#: features/stripesubscriptions/Feature.php:1095
+msgid "You do not have permission to cancel this subscription."
+msgstr "Vous n'avez pas la permission d'annuler cet abonnement."
+
+#: features/stripesubscriptions/Feature.php:1103
+msgid "Security check failed."
+msgstr "Échec de la vérification de sécurité."
+
+#: features/stripesubscriptions/Feature.php:1116
+msgid "Subscription cancelled successfully. You will retain access until the end of your billing period."
+msgstr "Abonnement annulé avec succès. Vous conserverez l'accès jusqu'à la fin de votre période de facturation."
+
+#: features/stripesubscriptions/Feature.php:1143
+msgid "You must be logged in to resume a subscription."
+msgstr "Vous devez être connecté pour reprendre un abonnement."
+
+#: features/stripesubscriptions/Feature.php:1167
+msgid "You do not have permission to resume this subscription."
+msgstr "Vous n'avez pas la permission de reprendre cet abonnement."
+
+#: features/stripesubscriptions/Feature.php:1202
+msgid "Subscription resumed successfully. Your subscription will continue as normal."
+msgstr "Abonnement repris avec succès. Votre abonnement se poursuivra normalement."
+
+#: features/stripesubscriptions/Feature.php:1227
+msgid "You must be logged in to update payment methods."
+msgstr "Vous devez être connecté pour mettre à jour les moyens de paiement."
+
+#: features/stripesubscriptions/Feature.php:1239
+msgid "No customer record found."
+msgstr "Aucun dossier client trouvé."
+
+#: features/stripesubscriptions/includes/Admin.php:57
+msgid "Dashboard Subscriptions"
+msgstr "Abonnements (tableau de bord)"
+
+#: features/stripesubscriptions/includes/Admin.php:58
+msgid "Subscriptions"
+msgstr "Abonnements"
+
+#: features/stripesubscriptions/includes/Admin.php:67
+msgid "Plans Subscriptions"
+msgstr "Plans d'abonnement"
+
+#: features/stripesubscriptions/includes/Admin.php:76
+msgid "Payments Subscriptions"
+msgstr "Paiements des abonnements"
+
+#: features/stripesubscriptions/includes/Admin.php:77
+msgid "Payments"
+msgstr "Paiements"
+
+#: features/stripesubscriptions/includes/Admin.php:183
+msgid "No subscription specified"
+msgstr "Aucun abonnement spécifié"
+
+#: features/stripesubscriptions/includes/Admin.php:189
+msgid "Subscription not found"
+msgstr "Abonnement introuvable"
+
+#: features/stripesubscriptions/includes/Admin.php:215
+msgid "No payment specified"
+msgstr "Aucun paiement spécifié"
+
+#: features/stripesubscriptions/includes/Admin.php:235
+msgid "Subscription Plans"
+msgstr "Plans d'abonnement"
+
+#: features/stripesubscriptions/includes/Admin.php:236
+msgid "Subscription Plan"
+msgstr "Plan d'abonnement"
+
+#: features/stripesubscriptions/includes/Admin.php:239
+msgid "Add New Plan"
+msgstr "Ajouter un nouveau plan"
+
+#: features/stripesubscriptions/includes/Admin.php:240
+msgid "Edit Plan"
+msgstr "Modifier le plan"
+
+#: features/stripesubscriptions/includes/Admin.php:241
+msgid "View Plan"
+msgstr "Voir le plan"
+
+#: features/stripesubscriptions/includes/Admin.php:242
+msgid "All Plans"
+msgstr "Tous les plans"
+
+#: features/stripesubscriptions/includes/Admin.php:243
+msgid "Search Plans"
+msgstr "Rechercher des plans"
+
+#: features/stripesubscriptions/includes/Admin.php:244
+msgid "No plans found."
+msgstr "Aucun plan trouvé."
+
+#: features/stripesubscriptions/includes/Admin.php:279
+msgid "Plan Details"
+msgstr "Détails du plan"
+
+#: features/stripesubscriptions/includes/Admin.php:440
+msgid "Billing Interval"
+msgstr "Intervalle de facturation"
+
+#: features/stripesubscriptions/includes/Admin.php:441
+msgid "Active Subscribers"
+msgstr "Abonnés actifs"
+
+#: features/stripesubscriptions/includes/Admin.php:474
+msgid "Every %d %s"
+msgstr "Tous les %d %s"
+
+#: features/stripesubscriptions/includes/Admin.php:500
+msgid "Successfully synced %d plans"
+msgstr "%d plans synchronisés avec succès"
+
+#: features/stripesubscriptions/includes/Admin.php:726
+msgid "Successfully synced %d subscriptions. %d errors occurred."
+msgstr "%d abonnements synchronisés avec succès. %d erreurs sont survenues."
+
+#: features/stripesubscriptions/includes/Utilities.php:26
+msgid "Trial"
+msgstr "Essai"
+
+#: features/stripesubscriptions/includes/Utilities.php:27
+msgid "Past Due"
+msgstr "En retard de paiement"
+
+#: features/stripesubscriptions/includes/Utilities.php:29
+msgid "Incomplete"
+msgstr "Incomplet"
+
+#: features/stripesubscriptions/includes/Utilities.php:30
+msgid "Incomplete Expired"
+msgstr "Incomplet expiré"
+
+#: features/stripesubscriptions/includes/Utilities.php:31
+msgid "Unpaid"
+msgstr "Impayé"
+
+#: features/stripesubscriptions/includes/Utilities.php:32
+msgid "Paused"
+msgstr "En pause"
+
+#: features/stripesubscriptions/includes/Utilities.php:102
+msgid "Cancel Subscription"
+msgstr "Annuler l'abonnement"
+
+#: features/stripesubscriptions/includes/Utilities.php:107
+msgid "Update Payment Method"
+msgstr "Mettre à jour le moyen de paiement"
+
+#: features/stripesubscriptions/includes/Utilities.php:116
+msgid "Resume Subscription"
+msgstr "Reprendre l'abonnement"
+
+#: features/stripesubscriptions/includes/Utilities.php:152
+msgid "Too expensive"
+msgstr "Trop cher"
+
+#: features/stripesubscriptions/includes/Utilities.php:153
+msgid "Not using the service"
+msgstr "Je n'utilise pas le service"
+
+#: features/stripesubscriptions/includes/Utilities.php:154
+msgid "Found a better alternative"
+msgstr "J'ai trouvé une meilleure alternative"
+
+#: features/stripesubscriptions/includes/Utilities.php:155
+msgid "Technical issues"
+msgstr "Problèmes techniques"
+
+#: features/stripesubscriptions/includes/Utilities.php:156
+msgid "Poor customer support"
+msgstr "Support client insuffisant"
+
+#: features/stripesubscriptions/includes/Utilities.php:157
+msgid "Missing features"
+msgstr "Fonctionnalités manquantes"
+
+#: features/stripesubscriptions/includes/Utilities.php:158
+msgid "Billing issues"
+msgstr "Problèmes de facturation"
+
+#: features/stripesubscriptions/includes/Utilities.php:159
+msgid "Temporary pause"
+msgstr "Pause temporaire"
+
+#: features/stripesubscriptions/includes/Utilities.php:160
+msgid "Other"
+msgstr "Autre"
+
+#: features/stripesubscriptions/includes/Utilities.php:241
+msgid "Welcome! Your subscription is active"
+msgstr "Bienvenue ! Votre abonnement est actif"
+
+#: features/stripesubscriptions/includes/Utilities.php:242
+msgid "Subscription cancelled"
+msgstr "Abonnement annulé"
+
+#: features/stripesubscriptions/includes/Utilities.php:243
+msgid "Payment failed - Action required"
+msgstr "Échec du paiement - Action requise"
+
+#: features/stripesubscriptions/includes/Utilities.php:246
+msgid "Subscription notification"
+msgstr "Notification d'abonnement"
+
+#: features/stripesubscriptions/includes/Webhooks.php:486
+msgid "Your subscription has been created"
+msgstr "Votre abonnement a été créé"
+
+#: features/stripesubscriptions/includes/Webhooks.php:487
+msgid "Your subscription has been updated"
+msgstr "Votre abonnement a été mis à jour"
+
+#: features/stripesubscriptions/includes/Webhooks.php:488
+msgid "Your subscription has been canceled"
+msgstr "Votre abonnement a été annulé"
+
+#: features/stripesubscriptions/includes/Webhooks.php:489
+msgid "Your trial period is ending soon"
+msgstr "Votre période d'essai se termine bientôt"
+
+#: features/stripesubscriptions/includes/Webhooks.php:490
+msgid "Payment receipt for your subscription"
+msgstr "Reçu de paiement pour votre abonnement"
+
+#: features/stripesubscriptions/includes/Webhooks.php:491
+msgid "Payment failed for your subscription"
+msgstr "Échec du paiement de votre abonnement"
+
+#: features/stripesubscriptions/includes/Webhooks.php:492
+msgid "Upcoming charge for your subscription"
+msgstr "Prochain prélèvement pour votre abonnement"
+
+#: features/stripesubscriptions/templates/account-info.php:11
+msgid "login to view your account"
+msgstr "vous connecter pour voir votre compte"
+
+#: features/stripesubscriptions/templates/account-info.php:28
+msgid "Account Information"
+msgstr "Informations du compte"
+
+#: features/stripesubscriptions/templates/account-info.php:34
+msgid "Personal Information"
+msgstr "Informations personnelles"
+
+#: features/stripesubscriptions/templates/account-info.php:37
+msgid "Name:"
+msgstr "Nom :"
+
+#: features/stripesubscriptions/templates/account-info.php:41
+msgid "Email:"
+msgstr "E-mail :"
+
+#: features/stripesubscriptions/templates/account-info.php:45
+msgid "Member Since:"
+msgstr "Membre depuis :"
+
+#: features/stripesubscriptions/templates/account-info.php:59
+msgid "Current Subscription"
+msgstr "Abonnement actuel"
+
+#: features/stripesubscriptions/templates/account-info.php:70
+msgid "(Cancels on %s)"
+msgstr "(Annulation le %s)"
+
+#: features/stripesubscriptions/templates/account-info.php:96
+msgid "Next Payment:"
+msgstr "Prochain paiement :"
+
+#: features/stripesubscriptions/templates/account-info.php:99
+msgid "%s on %s"
+msgstr "%s le %s"
+
+#: features/stripesubscriptions/templates/account-info.php:113
+msgid "Payment Method:"
+msgstr "Moyen de paiement :"
+
+#: features/stripesubscriptions/templates/account-info.php:116
+msgid "Card ending in %s (expires %s/%s)"
+msgstr "Carte se terminant par %s (expire le %s/%s)"
+
+#: features/stripesubscriptions/templates/account-info.php:122
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: features/stripesubscriptions/templates/account-info.php:134
+msgid "Usage Summary"
+msgstr "Résumé de l'utilisation"
+
+#: features/stripesubscriptions/templates/account-info.php:137
+msgid "Total Spent:"
+msgstr "Total dépensé :"
+
+#: features/stripesubscriptions/templates/account-info.php:144
+msgid "Active Since:"
+msgstr "Actif depuis :"
+
+#: features/stripesubscriptions/templates/account-info.php:155
+msgid "Total Days:"
+msgstr "Nombre total de jours :"
+
+#: features/stripesubscriptions/templates/account-info.php:158
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s jour"
+msgstr[1] "%s jours"
+
+#: features/stripesubscriptions/templates/account-info.php:187
+msgid "View Available Plans"
+msgstr "Voir les plans disponibles"
+
+#: features/stripesubscriptions/templates/checkout.php:11
+msgid "login to continue"
+msgstr "vous connecter pour continuer"
+
+#: features/stripesubscriptions/templates/checkout.php:18
+msgid "No plan selected."
+msgstr "Aucun plan sélectionné."
+
+#: features/stripesubscriptions/templates/checkout.php:24
+msgid "Selected plan is not available."
+msgstr "Le plan sélectionné n'est pas disponible."
+
+#: features/stripesubscriptions/templates/checkout.php:32
+msgid "You already have an active subscription."
+msgstr "Vous avez déjà un abonnement actif."
+
+#: features/stripesubscriptions/templates/checkout.php:34
+msgid "View your subscription"
+msgstr "Voir votre abonnement"
+
+#: features/stripesubscriptions/templates/checkout.php:47
+msgid "Complete Your Subscription"
+msgstr "Finalisez votre abonnement"
+
+#: features/stripesubscriptions/templates/checkout.php:67
+msgid "Includes %d-day free trial"
+msgstr "Inclut un essai gratuit de %d jours"
+
+#: features/stripesubscriptions/templates/checkout.php:82
+msgid "Credit or debit card"
+msgstr "Carte de crédit ou de débit"
+
+#: features/stripesubscriptions/templates/checkout.php:92
+msgid "Your card will not be charged during the %d-day trial period. You can cancel anytime."
+msgstr "Votre carte ne sera pas débitée pendant la période d'essai de %d jours. Vous pouvez annuler à tout moment."
+
+#: features/stripesubscriptions/templates/checkout.php:106
+msgid "Secure checkout powered by Stripe"
+msgstr "Paiement sécurisé propulsé par Stripe"
+
+#: features/stripesubscriptions/templates/checkout.php:155
+msgid "Subscription creation failed"
+msgstr "Échec de la création de l'abonnement"
+
+#: features/stripesubscriptions/templates/checkout.php:173
+msgid "Try Again"
+msgstr "Réessayer"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:19
+msgid "Payment Failed - %s"
+msgstr "Échec du paiement - %s"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:98
+msgid "We were unable to process your payment."
+msgstr "Nous n'avons pas pu traiter votre paiement."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:99
+msgid "Your subscription is currently past due. Please update your payment method to continue your service."
+msgstr "Votre abonnement est actuellement en retard de paiement. Veuillez mettre à jour votre moyen de paiement pour poursuivre votre service."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:103
+msgid "Subscription Details"
+msgstr "Détails de l'abonnement"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:106
+msgid "Plan:"
+msgstr "Plan :"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:111
+msgid "Amount Due:"
+msgstr "Montant dû :"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:119
+msgid "Due Date:"
+msgstr "Date d'échéance :"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:129
+msgid "To avoid interruption of your service, please update your payment method as soon as possible."
+msgstr "Pour éviter toute interruption de votre service, veuillez mettre à jour votre moyen de paiement dès que possible."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:137
+msgid "What happens next?"
+msgstr "Que se passe-t-il ensuite ?"
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:139
+msgid "We will retry your payment automatically over the next few days."
+msgstr "Nous réessaierons automatiquement votre paiement dans les prochains jours."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:140
+msgid "You can update your payment method in your account settings."
+msgstr "Vous pouvez mettre à jour votre moyen de paiement dans les paramètres de votre compte."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:141
+msgid "If payment is not successful within 7 days, your subscription may be cancelled."
+msgstr "Si le paiement n'aboutit pas sous 7 jours, votre abonnement pourra être annulé."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:144
+msgid "If you have any questions or need assistance, please contact our support team."
+msgstr "Pour toute question ou assistance, veuillez contacter notre équipe d'assistance."
+
+#: features/stripesubscriptions/templates/email/payment-failed.php:148
+msgid "You are receiving this because your payment failed for an active subscription."
+msgstr "Vous recevez cet e-mail car le paiement d'un abonnement actif a échoué."
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:18
+msgid "Subscription Cancelled - %s"
+msgstr "Abonnement annulé - %s"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:96
+msgid "Your subscription has been cancelled."
+msgstr "Votre abonnement a été annulé."
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:100
+msgid "You will continue to have access to %s until %s."
+msgstr "Vous conserverez l'accès à %s jusqu'au %s."
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:105
+msgid "Your access has been terminated immediately."
+msgstr "Votre accès a été révoqué immédiatement."
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:110
+msgid "Cancelled Subscription Details"
+msgstr "Détails de l'abonnement annulé"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:118
+msgid "Cancellation Date:"
+msgstr "Date d'annulation :"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:124
+msgid "Access Until:"
+msgstr "Accès jusqu'au :"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:131
+msgid "Reason:"
+msgstr "Motif :"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:137
+msgid "We're sorry to see you go! If you have any feedback about your experience or if there's anything we could have done better, please let us know."
+msgstr "Nous sommes désolés de vous voir partir ! Si vous avez des remarques sur votre expérience ou si nous aurions pu mieux faire, n'hésitez pas à nous le dire."
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:141
+msgid "View Plans"
+msgstr "Voir les plans"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:145
+msgid "Contact Support"
+msgstr "Contacter le support"
+
+#: features/stripesubscriptions/templates/email/subscription-cancelled.php:149
+msgid "Thank you for being a valued customer. You can resubscribe at any time."
+msgstr "Merci d'avoir été un client précieux. Vous pouvez vous réabonner à tout moment."
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:18
+msgid "Welcome to %s"
+msgstr "Bienvenue sur %s"
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:97
+msgid "Welcome to %s, %s!"
+msgstr "Bienvenue sur %s, %s !"
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:99
+msgid "Thank you for subscribing! Your subscription has been activated and you now have access to all the features included in your plan."
+msgstr "Merci pour votre abonnement ! Votre abonnement est activé et vous avez désormais accès à toutes les fonctionnalités incluses dans votre plan."
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:110
+msgid "Price:"
+msgstr "Prix :"
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:124
+msgid "Next Billing Date:"
+msgstr "Prochaine date de facturation :"
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:130
+msgid "Trial Ends:"
+msgstr "Fin de l'essai :"
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:142
+msgid "If you have any questions about your subscription, please don't hesitate to contact our support team."
+msgstr "Pour toute question concernant votre abonnement, n'hésitez pas à contacter notre équipe d'assistance."
+
+#: features/stripesubscriptions/templates/email/subscription-created.php:146
+msgid "You are receiving this because you subscribed to %s"
+msgstr "Vous recevez cet e-mail car vous vous êtes abonné à %s"
+
+#: features/stripesubscriptions/templates/payment-history.php:11
+msgid "login to view your payment history"
+msgstr "vous connecter pour voir votre historique de paiement"
+
+#: features/stripesubscriptions/templates/payment-history.php:38
+msgid "Payment History"
+msgstr "Historique des paiements"
+
+#: features/stripesubscriptions/templates/payment-history.php:42
+msgid "No payment history available."
+msgstr "Aucun historique de paiement disponible."
+
+#: features/stripesubscriptions/templates/payment-history.php:52
+msgid "Invoice"
+msgstr "Facture"
+
+#: features/stripesubscriptions/templates/payment-history.php:66
+msgid "Refund"
+msgstr "Remboursement"
+
+#: features/stripesubscriptions/templates/payment-history.php:68
+msgid "Subscription Payment"
+msgstr "Paiement d'abonnement"
+
+#: features/stripesubscriptions/templates/payment-history.php:84
+msgid "View Invoice"
+msgstr "Voir la facture"
+
+#: features/stripesubscriptions/templates/payment-history.php:101
+msgid "Previous"
+msgstr "Précédent"
+
+#: features/stripesubscriptions/templates/payment-history.php:102
+msgid "Next"
+msgstr "Suivant"
+
+#: features/stripesubscriptions/templates/payment-history.php:133
+msgid "Failed to retrieve invoice"
+msgstr "Échec de la récupération de la facture"
+
+#: features/stripesubscriptions/templates/shortcodes/checkout.php:21
+msgid "Plan ID is required."
+msgstr "L'ID du plan est requis."
+
+#: features/stripesubscriptions/templates/shortcodes/checkout.php:42
+msgid "You already have an active subscription to this plan."
+msgstr "Vous avez déjà un abonnement actif à ce plan."
+
+#: features/stripesubscriptions/templates/shortcodes/checkout.php:65
+msgid "%d days free trial"
+msgstr "Essai gratuit de %d jours"
+
+#: features/stripesubscriptions/templates/shortcodes/checkout.php:72
+msgid "Payment Method"
+msgstr "Moyen de paiement"
+
+#: features/stripesubscriptions/templates/shortcodes/plan-list.php:28
+msgid "No subscription plans available."
+msgstr "Aucun plan d'abonnement disponible."
+
+#: features/stripesubscriptions/templates/shortcodes/plan-list.php:69
+msgid "Popular"
+msgstr "Populaire"
+
+#: features/stripesubscriptions/templates/shortcodes/plan-list.php:118
+msgid "Current Plan"
+msgstr "Plan actuel"
+
+#: features/stripesubscriptions/templates/shortcodes/plan-list.php:125
+msgid "Get Started"
+msgstr "Commencer"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:66
+msgid "Your subscription will end on %s"
+msgstr "Votre abonnement prendra fin le %s"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:75
+msgid "Billing Information"
+msgstr "Informations de facturation"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:87
+msgid "None (Subscription ending)"
+msgstr "Aucun (abonnement en cours de résiliation)"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:108
+msgid "No payment method on file"
+msgstr "Aucun moyen de paiement enregistré"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:130
+msgid "Your Benefits"
+msgstr "Vos avantages"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:144
+msgid "Manage Your Subscription"
+msgstr "Gérer votre abonnement"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:155
+msgid "You can cancel anytime. Your subscription will remain active until the end of your current billing period."
+msgstr "Vous pouvez annuler à tout moment. Votre abonnement restera actif jusqu'à la fin de votre période de facturation en cours."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:165
+msgid "Resume your subscription to continue enjoying all benefits."
+msgstr "Reprenez votre abonnement pour continuer à profiter de tous les avantages."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:175
+msgid "Update your credit card or payment information."
+msgstr "Mettez à jour votre carte bancaire ou vos informations de paiement."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:184
+msgid "Your payment failed. Please update your payment method to resume service."
+msgstr "Votre paiement a échoué. Veuillez mettre à jour votre moyen de paiement pour rétablir le service."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:250
+msgid "No payments found"
+msgstr "Aucun paiement trouvé"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:273
+msgid "Cancel at the end of billing period"
+msgstr "Annuler à la fin de la période de facturation"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:278
+msgid "Cancel immediately"
+msgstr "Annuler immédiatement"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:279
+msgid "You will lose access right away and no refund will be provided."
+msgstr "Vous perdrez l'accès immédiatement et aucun remboursement ne sera effectué."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:284
+msgid "Reason for cancellation (optional):"
+msgstr "Motif de l'annulation (facultatif) :"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:286
+msgid "Select a reason"
+msgstr "Sélectionnez un motif"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:288
+msgid "Not using enough"
+msgstr "Utilisation insuffisante"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:291
+msgid "Found an alternative"
+msgstr "J'ai trouvé une alternative"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:297
+msgid "Keep Subscription"
+msgstr "Conserver l'abonnement"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:311
+msgid "Access until"
+msgstr "Accès jusqu'au"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:337
+msgid "Failed to resume subscription"
+msgstr "Échec de la reprise de l'abonnement"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:351
+msgid "Opening..."
+msgstr "Ouverture..."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:364
+msgid "Failed to open payment portal"
+msgstr "Échec de l'ouverture du portail de paiement"
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:388
+msgid "Cancelling..."
+msgstr "Annulation..."
+
+#: features/stripesubscriptions/templates/shortcodes/subscription-details.php:405
+msgid "Failed to cancel subscription"
+msgstr "Échec de l'annulation de l'abonnement"
+
+#: features/stripesubscriptions/templates/subscription-details.php:273
+msgid "Your subscription will remain active until the end of the current billing period (%s). You will continue to have access to all features until then."
+msgstr "Votre abonnement restera actif jusqu'à la fin de la période de facturation en cours (%s). Vous conserverez l'accès à toutes les fonctionnalités jusqu'à cette date."
+
+#: features/stripesubscriptions/templates/subscription-details.php:283
+msgid "Yes, Cancel Subscription"
+msgstr "Oui, annuler l'abonnement"
+
+#: features/stripesubscriptions/templates/subscription-details.php:299
+msgid "Do you want to resume your subscription?"
+msgstr "Voulez-vous reprendre votre abonnement ?"
+
+#: features/stripesubscriptions/templates/subscription-details.php:302
+msgid "Your subscription will continue and you will be charged at the end of the current billing period."
+msgstr "Votre abonnement se poursuivra et vous serez facturé à la fin de la période de facturation en cours."
+
+#: features/stripesubscriptions/templates/subscription-details.php:310
+msgid "Yes, Resume Subscription"
+msgstr "Oui, reprendre l'abonnement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-cancel.php:13
+msgid "How would you like to cancel this subscription?"
+msgstr "Comment souhaitez-vous annuler cet abonnement ?"
+
+#: features/stripesubscriptions/views/admin/partials/modal-cancel.php:18
+msgid "At end of billing period"
+msgstr "À la fin de la période de facturation"
+
+#: features/stripesubscriptions/views/admin/partials/modal-cancel.php:23
+msgid "Immediately"
+msgstr "Immédiatement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-cancel.php:28
+msgid "Note: Immediate cancellation will stop all future charges but no refund will be issued."
+msgstr "Remarque : l'annulation immédiate arrêtera tous les prélèvements futurs, mais aucun remboursement ne sera effectué."
+
+#: features/stripesubscriptions/views/admin/partials/modal-cancel.php:33
+msgid "Confirm Cancellation"
+msgstr "Confirmer l'annulation"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:9
+msgid "Refund Payment"
+msgstr "Rembourser le paiement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:13
+msgid "Please specify the refund amount and reason:"
+msgstr "Veuillez indiquer le montant et le motif du remboursement :"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:17
+msgid "Refund Amount"
+msgstr "Montant du remboursement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:27
+msgid "Refund full amount"
+msgstr "Rembourser la totalité"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:34
+msgid "Reason"
+msgstr "Motif"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:38
+msgid "Requested by customer"
+msgstr "Demandé par le client"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:41
+msgid "Duplicate charge"
+msgstr "Double prélèvement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:44
+msgid "Fraudulent"
+msgstr "Frauduleux"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:54
+msgid "Additional Details"
+msgstr "Détails supplémentaires"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:62
+msgid "Note: This action cannot be undone."
+msgstr "Remarque : cette action est irréversible."
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:67
+msgid "Process Refund"
+msgstr "Effectuer le remboursement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:118
+msgid "Please enter a valid refund amount"
+msgstr "Veuillez saisir un montant de remboursement valide"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:146
+msgid "Failed to process refund"
+msgstr "Échec du remboursement"
+
+#: features/stripesubscriptions/views/admin/partials/modal-refund.php:152
+msgid "Failed to process request"
+msgstr "Échec du traitement de la requête"
+
+#: features/stripesubscriptions/views/admin/payments.php:11
+msgid "Payment Management"
+msgstr "Gestion des paiements"
+
+#: features/stripesubscriptions/views/admin/payments.php:16
+msgid "Total Revenue"
+msgstr "Chiffre d'affaires total"
+
+#: features/stripesubscriptions/views/admin/payments.php:23
+msgid "Successful Payments"
+msgstr "Paiements réussis"
+
+#: features/stripesubscriptions/views/admin/payments.php:30
+msgid "Failed Payments"
+msgstr "Paiements échoués"
+
+#: features/stripesubscriptions/views/admin/payments.php:37
+msgid "Refunded Amount"
+msgstr "Montant remboursé"
+
+#: features/stripesubscriptions/views/admin/payments.php:53
+msgid "Last 7 Days"
+msgstr "7 derniers jours"
+
+#: features/stripesubscriptions/views/admin/payments.php:56
+msgid "Last 30 Days"
+msgstr "30 derniers jours"
+
+#: features/stripesubscriptions/views/admin/payments.php:59
+msgid "Last 90 Days"
+msgstr "90 derniers jours"
+
+#: features/stripesubscriptions/views/admin/payments.php:62
+msgid "Custom Range"
+msgstr "Période personnalisée"
+
+#: features/stripesubscriptions/views/admin/payments.php:72
+msgid "Apply"
+msgstr "Appliquer"
+
+#: features/stripesubscriptions/views/admin/payments.php:80
+msgid "Payment ID"
+msgstr "ID du paiement"
+
+#: features/stripesubscriptions/views/admin/payments.php:141
+msgid "%s items"
+msgstr "%s éléments"
+
+#: features/stripesubscriptions/views/admin/payments.php:175
+msgid "Are you sure you want to refund this payment?"
+msgstr "Voulez-vous vraiment rembourser ce paiement ?"
+
+#: features/stripesubscriptions/views/admin/payments.php:194
+msgid "Refund failed"
+msgstr "Échec du remboursement"
+
+#: features/stripesubscriptions/views/admin/payments.php:199
+msgid "Request failed"
+msgstr "Échec de la requête"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:31
+msgid "Price Information"
+msgstr "Informations sur le prix"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:68
+msgid "Monthly"
+msgstr "Mensuel"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:71
+msgid "Yearly"
+msgstr "Annuel"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:74
+msgid "Weekly"
+msgstr "Hebdomadaire"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:77
+msgid "Daily"
+msgstr "Quotidien"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:84
+msgid "Interval Count"
+msgstr "Nombre d'intervalles"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:93
+msgid "For example, interval 3 with months means bill every 3 months."
+msgstr "Par exemple, un intervalle de 3 avec « mois » signifie une facturation tous les 3 mois."
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:100
+msgid "Trial Period"
+msgstr "Période d'essai"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:103
+msgid "Trial Days"
+msgstr "Jours d'essai"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:112
+msgid "Number of trial days (0 for no trial)."
+msgstr "Nombre de jours d'essai (0 pour aucun essai)."
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:185
+msgid "Features"
+msgstr "Fonctionnalités"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:193
+msgid "Add a feature..."
+msgstr "Ajouter une fonctionnalité..."
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:205
+msgid "Add Feature"
+msgstr "Ajouter la fonctionnalité"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:212
+msgid "Plan Status"
+msgstr "Statut du plan"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:236
+msgid "Show in public plan list"
+msgstr "Afficher dans la liste publique des plans"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:244
+msgid "Stripe Information"
+msgstr "Informations Stripe"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:247
+msgid "Stripe Price ID:"
+msgstr "ID de prix Stripe :"
+
+#: features/stripesubscriptions/views/admin/plan-meta-box.php:253
+msgid "Stripe Product ID:"
+msgstr "ID de produit Stripe :"
+
+#: features/stripesubscriptions/views/admin/plans.php:16
+msgid "Sync with Stripe"
+msgstr "Synchroniser avec Stripe"
+
+#: features/stripesubscriptions/views/admin/plans.php:40
+msgid "Search plans..."
+msgstr "Rechercher des plans..."
+
+#: features/stripesubscriptions/views/admin/plans.php:47
+msgid "Clear"
+msgstr "Effacer"
+
+#: features/stripesubscriptions/views/admin/plans.php:59
+msgid "Interval"
+msgstr "Intervalle"
+
+#: features/stripesubscriptions/views/admin/plans.php:130
+msgid "Archive"
+msgstr "Archiver"
+
+#: features/stripesubscriptions/views/admin/plans.php:167
+msgid "Saving..."
+msgstr "Enregistrement..."
+
+#: features/stripesubscriptions/views/admin/plans.php:202
+msgid "Failed to save plan"
+msgstr "Échec de l'enregistrement du plan"
+
+#: features/stripesubscriptions/views/admin/plans.php:204
+msgid "Save Plan"
+msgstr "Enregistrer le plan"
+
+#: features/stripesubscriptions/views/admin/plans.php:221
+msgid "Are you sure you want to archive this plan? Existing subscriptions will not be affected."
+msgstr "Voulez-vous vraiment archiver ce plan ? Les abonnements existants ne seront pas affectés."
+
+#: features/stripesubscriptions/views/admin/plans.php:237
+msgid "Failed to archive plan"
+msgstr "Échec de l'archivage du plan"
+
+#: features/stripesubscriptions/views/admin/plans.php:251
+msgid "Syncing..."
+msgstr "Synchronisation..."
+
+#: features/stripesubscriptions/views/admin/plans.php:264
+msgid "Failed to sync plans"
+msgstr "Échec de la synchronisation des plans"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:11
+msgid "Back to Subscriptions"
+msgstr "Retour aux abonnements"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:23
+msgid "(Cancels at period end)"
+msgstr "(Annulation à la fin de la période)"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:37
+msgid "Current Period"
+msgstr "Période actuelle"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:41
+msgid "%s to %s"
+msgstr "Du %s au %s"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:50
+msgid "Created"
+msgstr "Créé"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:66
+msgid "Details"
+msgstr "Détails"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:73
+msgid "Customer"
+msgstr "Client"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:111
+msgid "Plan not found"
+msgstr "Plan introuvable"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:118
+msgid "Billing Details"
+msgstr "Détails de facturation"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:129
+msgid "Period Start"
+msgstr "Début de la période"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:140
+msgid "Period End"
+msgstr "Fin de la période"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:152
+msgid "Cancellation"
+msgstr "Annulation"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:154
+msgid "Will cancel at period end"
+msgstr "S'annulera à la fin de la période"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:247
+msgid "Customer Information"
+msgstr "Informations client"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:262
+msgid "Member Since"
+msgstr "Membre depuis"
+
+#: features/stripesubscriptions/views/admin/subscription-details.php:276
+msgid "Customer not found"
+msgstr "Client introuvable"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:34
+msgid "Manage Plans"
+msgstr "Gérer les plans"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:38
+msgid "Sync from Stripe"
+msgstr "Synchroniser depuis Stripe"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:52
+msgid "Are you sure you want to sync subscriptions from Stripe?"
+msgstr "Voulez-vous vraiment synchroniser les abonnements depuis Stripe ?"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:73
+msgid "Sync failed"
+msgstr "Échec de la synchronisation"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:77
+msgid "Ajax request failed"
+msgstr "Échec de la requête Ajax"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:92
+msgid "Active Subscriptions"
+msgstr "Abonnements actifs"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:99
+msgid "Monthly Revenue"
+msgstr "Revenu mensuel"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:108
+msgid "Trial Subscriptions"
+msgstr "Abonnements d'essai"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:142
+msgid "Search subscriptions..."
+msgstr "Rechercher des abonnements..."
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:160
+msgid "Export CSV"
+msgstr "Exporter en CSV"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:175
+msgid "Next Payment"
+msgstr "Prochain paiement"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:219
+msgid "Cancels at period end"
+msgstr "S'annule à la fin de la période"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:242
+msgid "N/A"
+msgstr "N/D"
+
+#: features/stripesubscriptions/views/admin/subscriptions.php:272
+msgid "No subscriptions found."
+msgstr "Aucun abonnement trouvé."
+
+#: features/stripesubscriptions/views/public/account.php:21
+msgid "My Subscription"
+msgstr "Mon abonnement"
+
+#: features/stripesubscriptions/views/public/account.php:52
+msgid "Your Benefits:"
+msgstr "Vos avantages :"
+
+#: features/stripesubscriptions/views/public/account.php:89
+msgid "Expires %s/%s"
+msgstr "Expire le %s/%s"
+
+#: features/stripesubscriptions/views/public/account.php:195
+msgid "New Card Details"
+msgstr "Détails de la nouvelle carte"
+
+#: features/stripesubscriptions/views/public/account.php:203
+msgid "Update Card"
+msgstr "Mettre à jour la carte"
+
+#: features/stripesubscriptions/views/public/account.php:227
+msgid "Your subscription will remain active until the end of the current billing period (%s)."
+msgstr "Votre abonnement restera actif jusqu'à la fin de la période de facturation en cours (%s)."
+
+#: features/stripesubscriptions/views/public/account.php:233
+msgid "Your subscription will be cancelled immediately. No refunds will be issued for the current period."
+msgstr "Votre abonnement sera annulé immédiatement. Aucun remboursement ne sera effectué pour la période en cours."
+
+#: features/stripesubscriptions/views/public/account.php:242
+msgid "No, Keep Subscription"
+msgstr "Non, conserver l'abonnement"
+
+#: features/stripesubscriptions/views/public/account.php:300
+msgid "Failed to update payment method"
+msgstr "Échec de la mise à jour du moyen de paiement"
+
+#: features/stripesubscriptions/views/public/cancel.php:18
+msgid "Unable to Cancel Subscription"
+msgstr "Impossible d'annuler l'abonnement"
+
+#: features/stripesubscriptions/views/public/cancel.php:19
+msgid "There was a problem processing your cancellation request. Please make sure you are logged in and trying to cancel a valid subscription."
+msgstr "Un problème est survenu lors du traitement de votre demande d'annulation. Veuillez vérifier que vous êtes connecté et que vous essayez d'annuler un abonnement valide."
+
+#: features/stripesubscriptions/views/public/cancel.php:21
+msgid "Back to Plans"
+msgstr "Retour aux plans"
+
+#: features/stripesubscriptions/views/public/cancel.php:39
+msgid "Subscription Cancelled"
+msgstr "Abonnement annulé"
+
+#: features/stripesubscriptions/views/public/cancel.php:45
+msgid "Your subscription will remain active until %s."
+msgstr "Votre abonnement restera actif jusqu'au %s."
+
+#: features/stripesubscriptions/views/public/cancel.php:50
+msgid "You will continue to have access to all features until then."
+msgstr "Vous conserverez l'accès à toutes les fonctionnalités jusqu'à cette date."
+
+#: features/stripesubscriptions/views/public/cancel.php:54
+msgid "Your subscription has been cancelled immediately."
+msgstr "Votre abonnement a été annulé immédiatement."
+
+#: features/stripesubscriptions/views/public/cancel.php:57
+msgid "Your access has been revoked."
+msgstr "Votre accès a été révoqué."
+
+#: features/stripesubscriptions/views/public/cancel.php:72
+msgid "Resubscribe"
+msgstr "Se réabonner"
+
+#: features/stripesubscriptions/views/public/cancel.php:78
+msgid "View Other Plans"
+msgstr "Voir les autres plans"
+
+#: features/stripesubscriptions/views/public/cancel.php:83
+msgid "Help Us Improve"
+msgstr "Aidez-nous à nous améliorer"
+
+#: features/stripesubscriptions/views/public/cancel.php:84
+msgid "Would you mind telling us why you cancelled?"
+msgstr "Pouvez-vous nous dire pourquoi vous avez annulé ?"
+
+#: features/stripesubscriptions/views/public/cancel.php:97
+msgid "Bugs or technical issues"
+msgstr "Bugs ou problèmes techniques"
+
+#: features/stripesubscriptions/views/public/cancel.php:98
+msgid "Other reason"
+msgstr "Autre raison"
+
+#: features/stripesubscriptions/views/public/cancel.php:112
+msgid "Would you like to tell us more?"
+msgstr "Souhaitez-vous nous en dire plus ?"
+
+#: features/stripesubscriptions/views/public/cancel.php:117
+msgid "Your feedback helps us improve our service..."
+msgstr "Vos retours nous aident à améliorer notre service..."
+
+#: features/stripesubscriptions/views/public/cancel.php:121
+msgid "Submit Feedback"
+msgstr "Envoyer mon avis"
+
+#: features/stripesubscriptions/views/public/cancel.php:128
+msgid "Need Help?"
+msgstr "Besoin d'aide ?"
+
+#: features/stripesubscriptions/views/public/cancel.php:131
+msgid "If you have any questions or need assistance, please contact our support team at %s"
+msgstr "Pour toute question ou assistance, veuillez contacter notre équipe d'assistance à l'adresse %s"
+
+#: features/stripesubscriptions/views/public/cancel.php:156
+msgid "Please select a reason for cancellation."
+msgstr "Veuillez sélectionner un motif d'annulation."
+
+#: features/stripesubscriptions/views/public/cancel.php:161
+msgid "Submitting..."
+msgstr "Envoi..."
+
+#: features/stripesubscriptions/views/public/cancel.php:177
+msgid "Failed to submit feedback"
+msgstr "Échec de l'envoi de l'avis"
+
+#: features/stripesubscriptions/views/public/checkout.php:36
+msgid "Included Features:"
+msgstr "Fonctionnalités incluses :"
+
+#: features/stripesubscriptions/views/public/checkout.php:65
+msgid "Your subscription will start with a %d-day free trial."
+msgstr "Votre abonnement commencera par un essai gratuit de %d jours."
+
+#: features/stripesubscriptions/views/public/checkout.php:74
+msgid "Subscribe for %s"
+msgstr "S'abonner pour %s"
+
+#: features/stripesubscriptions/views/public/single-plan.php:55
+msgid "%d day free trial"
+msgstr "Essai gratuit de %d jour(s)"
+
+#: features/stripesubscriptions/views/public/subscription-action.php:70
+msgid "Checkout failed"
+msgstr "Échec de la validation de la commande"
+
+#: features/stripesubscriptions/views/public/success.php:28
+msgid "Subscription Activated!"
+msgstr "Abonnement activé !"
+
+#: features/stripesubscriptions/views/public/success.php:30
+msgid "Thank you! Your subscription has been successfully activated."
+msgstr "Merci ! Votre abonnement a été activé avec succès."
+
+#: features/stripesubscriptions/views/public/success.php:55
+msgid "Trial Ends"
+msgstr "Fin de l'essai"
+
+#: features/stripesubscriptions/views/public/success.php:63
+msgid "Your %d-day free trial has started. You can cancel anytime during this period."
+msgstr "Votre essai gratuit de %d jours a commencé. Vous pouvez annuler à tout moment pendant cette période."
+
+#: features/stripesubscriptions/views/public/success.php:72
+msgid "Your Plan Includes"
+msgstr "Votre plan inclut"
+
+#: features/stripesubscriptions/views/public/success.php:92
+msgid "View My Subscription"
+msgstr "Voir mon abonnement"
+
+#: features/stripesubscriptions/views/public/success.php:98
+msgid "Return to Homepage"
+msgstr "Retour à la page d'accueil"
+
+#: features/stripesubscriptions/views/public/success.php:106
+msgid "A confirmation email has been sent to %s"
+msgstr "Un e-mail de confirmation a été envoyé à %s"
+
+#: features/stripesubscriptions/views/settings.php:37
+msgid "Trial Settings"
+msgstr "Paramètres de l'essai"
+
+#: features/stripesubscriptions/views/settings.php:54
+msgid "General Settings"
+msgstr "Paramètres généraux"
+
+#: features/stripesubscriptions/views/settings.php:60
+msgid "Enable Stripe Subscriptions"
+msgstr "Activer les abonnements Stripe"
+
+#: features/stripesubscriptions/views/settings.php:71
+msgid "Enable subscription functionality on your site."
+msgstr "Activer la fonctionnalité d'abonnement sur votre site."
+
+#: features/stripesubscriptions/views/settings.php:79
+msgid "Default Currency"
+msgstr "Devise par défaut"
+
+#: features/stripesubscriptions/views/settings.php:103
+msgid "Default currency for new subscription plans."
+msgstr "Devise par défaut des nouveaux plans d'abonnement."
+
+#: features/stripesubscriptions/views/settings.php:111
+msgid "Enable Email Notifications"
+msgstr "Activer les notifications par e-mail"
+
+#: features/stripesubscriptions/views/settings.php:122
+msgid "Send email notifications for subscription events."
+msgstr "Envoyer des notifications par e-mail pour les événements d'abonnement."
+
+#: features/stripesubscriptions/views/settings.php:132
+msgid "Page Management"
+msgstr "Gestion des pages"
+
+#: features/stripesubscriptions/views/settings.php:133
+msgid "Configure pages for your subscription system. You can create new pages automatically or select existing ones."
+msgstr "Configurez les pages de votre système d'abonnement. Vous pouvez créer de nouvelles pages automatiquement ou sélectionner des pages existantes."
+
+#: features/stripesubscriptions/views/settings.php:146
+msgid "Checkout Page"
+msgstr "Page de paiement"
+
+#: features/stripesubscriptions/views/settings.php:147
+msgid "Page containing the checkout form for subscriptions."
+msgstr "Page contenant le formulaire de paiement des abonnements."
+
+#: features/stripesubscriptions/views/settings.php:156
+msgid "Success Page"
+msgstr "Page de succès"
+
+#: features/stripesubscriptions/views/settings.php:157
+msgid "Page users see after successful subscription."
+msgstr "Page affichée aux utilisateurs après un abonnement réussi."
+
+#: features/stripesubscriptions/views/settings.php:167
+msgid "Cancel Page"
+msgstr "Page d'annulation"
+
+#: features/stripesubscriptions/views/settings.php:168
+msgid "Page users see when they cancel their subscription."
+msgstr "Page affichée aux utilisateurs lorsqu'ils annulent leur abonnement."
+
+#: features/stripesubscriptions/views/settings.php:179
+msgid "Plans Page"
+msgstr "Page des plans"
+
+#: features/stripesubscriptions/views/settings.php:180
+msgid "Page displaying all available subscription plans."
+msgstr "Page affichant tous les plans d'abonnement disponibles."
+
+#: features/stripesubscriptions/views/settings.php:234
+msgid "Suggested shortcode: %s"
+msgstr "Shortcode suggéré : %s"
+
+#: features/stripesubscriptions/views/settings.php:260
+msgid "Selected page doesn't contain the required shortcode."
+msgstr "La page sélectionnée ne contient pas le shortcode requis."
+
+#: features/stripesubscriptions/views/settings.php:288
+msgid "Enable Trial Period"
+msgstr "Activer la période d'essai"
+
+#: features/stripesubscriptions/views/settings.php:299
+msgid "Allow trial periods for subscription plans."
+msgstr "Autoriser les périodes d'essai pour les plans d'abonnement."
+
+#: features/stripesubscriptions/views/settings.php:307
+msgid "Default Trial Days"
+msgstr "Jours d'essai par défaut"
+
+#: features/stripesubscriptions/views/settings.php:319
+msgid "Default number of trial days for new plans."
+msgstr "Nombre de jours d'essai par défaut pour les nouveaux plans."
+
+#: features/stripesubscriptions/views/settings.php:329
+msgid "Webhook Configuration"
+msgstr "Configuration du webhook"
+
+#: features/stripesubscriptions/views/settings.php:330
+msgid "Webhook settings are managed by the main Stripe feature. These values are read-only for reference."
+msgstr "Les paramètres du webhook sont gérés par la fonctionnalité Stripe principale. Ces valeurs sont en lecture seule, à titre indicatif."
+
+#: features/stripesubscriptions/views/settings.php:342
+msgid "Webhook Endpoint URL"
+msgstr "URL du point de terminaison du webhook"
+
+#: features/stripesubscriptions/views/settings.php:353
+msgid "This is the webhook URL configured in your Stripe dashboard."
+msgstr "Il s'agit de l'URL du webhook configurée dans votre tableau de bord Stripe."
+
+#: features/stripesubscriptions/views/settings.php:358
+msgid "Manage in Stripe Settings"
+msgstr "Gérer dans les paramètres Stripe"
+
+#: features/stripesubscriptions/views/settings.php:368
+msgid "Webhook Secret Status"
+msgstr "Statut du secret du webhook"
+
+#: features/stripesubscriptions/views/settings.php:380
+msgid "Webhook secret is configured"
+msgstr "Le secret du webhook est configuré"
+
+#: features/stripesubscriptions/views/settings.php:383
+msgid "Webhook secret not configured"
+msgstr "Le secret du webhook n'est pas configuré"
+
+#: features/stripesubscriptions/views/settings.php:390
+msgid "Your webhook secret is properly configured in the Stripe feature settings."
+msgstr "Votre secret de webhook est correctement configuré dans les paramètres de la fonctionnalité Stripe."
+
+#: features/stripesubscriptions/views/settings.php:392
+msgid "Please configure your webhook secret in the Stripe feature settings for secure webhook processing."
+msgstr "Veuillez configurer votre secret de webhook dans les paramètres de la fonctionnalité Stripe pour un traitement sécurisé des webhooks."
+
+#: features/stripesubscriptions/views/settings.php:398
+msgid "Configure Webhook Secret"
+msgstr "Configurer le secret du webhook"
+
+#: features/stripesubscriptions/views/settings.php:407
+msgid "Webhook Events"
+msgstr "Événements du webhook"
+
+#: features/stripesubscriptions/views/settings.php:411
+msgid "Required Webhook Events for Subscriptions:"
+msgstr "Événements de webhook requis pour les abonnements :"
+
+#: features/stripesubscriptions/views/settings.php:413
+msgid "New subscription created"
+msgstr "Nouvel abonnement créé"
+
+#: features/stripesubscriptions/views/settings.php:414
+msgid "Subscription updated"
+msgstr "Abonnement mis à jour"
+
+#: features/stripesubscriptions/views/settings.php:416
+msgid "Trial ending notification"
+msgstr "Notification de fin d'essai"
+
+#: features/stripesubscriptions/views/settings.php:418
+msgid "Payment failed"
+msgstr "Paiement échoué"
+
+#: features/stripesubscriptions/views/settings.php:419
+msgid "Upcoming invoice notification"
+msgstr "Notification de prochaine facture"
+
+#: features/stripesubscriptions/views/settings.php:422
+msgid "Make sure these events are configured in your Stripe Dashboard webhook settings."
+msgstr "Assurez-vous que ces événements sont configurés dans les paramètres webhook de votre tableau de bord Stripe."
+
+#: features/stripesubscriptions/views/settings.php:431
+msgid "Test Mode Status"
+msgstr "Statut du mode test"
+
+#: features/stripesubscriptions/views/settings.php:442
+msgid "Test Mode (Safe for development)"
+msgstr "Mode test (sans risque pour le développement)"
+
+#: features/stripesubscriptions/views/settings.php:443
+msgid "Live Mode (Processing real payments)"
+msgstr "Mode live (paiements réels)"
+
+#: features/stripesubscriptions/views/settings.php:450
+msgid "All transactions are in test mode. No real charges will be made."
+msgstr "Toutes les transactions sont en mode test. Aucun prélèvement réel ne sera effectué."
+
+#: features/stripesubscriptions/views/settings.php:451
+msgid "Live mode is active. Real payments will be processed."
+msgstr "Le mode live est actif. Les paiements réels seront traités."
+
+#: includes/APIManager.php:133
+msgid "API key cannot be empty"
+msgstr "La clé API ne peut pas être vide"
+
+#: includes/APIManager.php:142
+msgid "No test endpoint configured"
+msgstr "Aucun point de terminaison de test configuré"
+
+#: includes/APIManager.php:373
+msgid "Connection successful"
+msgstr "Connexion réussie"
+
+#: includes/Admin.php:110
+msgid "You do not have sufficient permissions to access this page."
+msgstr "Vous n'avez pas les permissions suffisantes pour accéder à cette page."
+
+#: includes/Admin.php:116
+msgid "No feature specified."
+msgstr "Aucune fonctionnalité spécifiée."
+
+#: includes/Admin.php:213
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: includes/Admin.php:498
+msgid "Insufficient permissions"
+msgstr "Permissions insuffisantes"
+
+#: includes/Admin.php:514
+msgid "Feature enabled successfully"
+msgstr "Fonctionnalité activée avec succès"
+
+#: includes/Admin.php:515
+msgid "Feature disabled successfully"
+msgstr "Fonctionnalité désactivée avec succès"
+
+#: includes/Admin.php:537
+msgid "Settings saved successfully"
+msgstr "Paramètres enregistrés avec succès"
+
+#: includes/Admin.php:539
+msgid "Failed to save settings"
+msgstr "Échec de l'enregistrement des paramètres"
+
+#: includes/Admin.php:559
+msgid "API key verified successfully"
+msgstr "Clé API vérifiée avec succès"
+
+#: includes/Admin.php:563
+msgid "API key verification failed"
+msgstr "La vérification de la clé API a échoué"
+
+#: includes/Admin.php:585
+msgid "Feature not found"
+msgstr "Fonctionnalité introuvable"
+
+#: includes/Admin.php:591
+msgid "Help content not found"
+msgstr "Contenu d'aide introuvable"
+
+#: includes/Admin.php:598
+msgid "%s Documentation"
+msgstr "Documentation %s"
+
+#: includes/Admin.php:616
+msgid "Feature dependencies not met"
+msgstr "Dépendances de la fonctionnalité non satisfaites"
+
+#: includes/Admin.php:637
+msgid "Failed to update active features list"
+msgstr "Échec de la mise à jour de la liste des fonctionnalités actives"
+
+#: includes/Admin.php:644
+msgid "Feature activation failed"
+msgstr "Échec de l'activation de la fonctionnalité"
+
+#: includes/Admin.php:676
+msgid "Feature deactivation failed"
+msgstr "Échec de la désactivation de la fonctionnalité"
+
+#: includes/Admin.php:749
+msgid "Are you sure you want to deactivate this feature?"
+msgstr "Voulez-vous vraiment désactiver cette fonctionnalité ?"
+
+#: includes/Admin.php:751
+msgid "Saved successfully"
+msgstr "Enregistré avec succès"
+
+#: includes/Admin.php:753
+msgid "Verifying API key..."
+msgstr "Vérification de la clé API..."
+
+#: includes/Admin.php:754
+msgid "API key is valid"
+msgstr "La clé API est valide"
+
+#: includes/Admin.php:755
+msgid "API key is invalid"
+msgstr "La clé API est invalide"
+
+#: includes/Admin.php:820
+msgid "System requirements not met. Please check the system status page."
+msgstr "Les prérequis système ne sont pas remplis. Veuillez consulter la page d'état du système."
+
+#: includes/Admin.php:830
+msgid "Please complete the initial setup on the %1$ssettings page%2$s."
+msgstr "Veuillez terminer la configuration initiale sur la %1$spage des paramètres%2$s."
+
+#: includes/Admin.php:853
+msgid "Cobra AI has been updated to version %s. Please review the changelog for important updates."
+msgstr "Cobra AI a été mis à jour vers la version %s. Veuillez consulter le journal des modifications pour les mises à jour importantes."
+
+#: includes/Admin.php:903
+msgid "Feature \"%s\" has been activated successfully."
+msgstr "La fonctionnalité « %s » a été activée avec succès."
+
+#: includes/Admin.php:917
+msgid "Failed to activate feature: %s"
+msgstr "Échec de l'activation de la fonctionnalité : %s"
+
+#: includes/Admin.php:940
+msgid "Feature \"%s\" has been deactivated successfully."
+msgstr "La fonctionnalité « %s » a été désactivée avec succès."
+
+#: includes/Admin.php:954
+msgid "Failed to deactivate feature: %s"
+msgstr "Échec de la désactivation de la fonctionnalité : %s"
+
+#: includes/Admin.php:975
+msgid "Required feature \"%s\" is not active."
+msgstr "La fonctionnalité requise « %s » n'est pas active."
+
+#: includes/Admin.php:1000
+msgid "Cannot deactivate: The following features depend on this feature: %s"
+msgstr "Désactivation impossible : les fonctionnalités suivantes dépendent de celle-ci : %s"
+
+#: includes/Admin.php:1074
+msgid "Security"
+msgstr "Sécurité"
+
+#: includes/Admin.php:1076
+msgid "Logging"
+msgstr "Journalisation"
+
+#: includes/Admin.php:1077
+msgid "Access Control"
+msgstr "Contrôle d'accès"
+
+#: includes/Admin.php:1078
+msgid "Integrations"
+msgstr "Intégrations"
+
+#: includes/Admin.php:1079
+msgid "Database"
+msgstr "Base de données"
+
+#: includes/Admin.php:1081
+msgid "Debugging"
+msgstr "Débogage"
+
+#: includes/Admin.php:1084
+msgid "System"
+msgstr "Système"
+
+#: includes/Admin.php:1139
+msgid "You do not have sufficient permissions."
+msgstr "Vous n'avez pas les permissions suffisantes."
+
+#: includes/Admin.php:1238
+msgid "%d old backups cleaned up."
+msgstr "%d anciennes sauvegardes nettoyées."
+
+#: includes/Admin.php:1277
+msgid "Cobra AI Test Email"
+msgstr "E-mail de test Cobra AI"
+
+#: includes/Admin.php:1278
+msgid "This is a test email from Cobra AI plugin. If you received this, email configuration is working correctly."
+msgstr "Ceci est un e-mail de test du plugin Cobra AI. Si vous l'avez reçu, la configuration e-mail fonctionne correctement."
+
+#: includes/Admin.php:1284
+msgid "Failed to send test email."
+msgstr "Échec de l'envoi de l'e-mail de test."
+
+#: includes/Admin.php:1300
+msgid "Settings reset successfully."
+msgstr "Paramètres réinitialisés avec succès."
+
+#: includes/Admin.php:1345
+msgid "No Cobra AI tables found to backup."
+msgstr "Aucune table Cobra AI à sauvegarder."
+
+#: includes/Admin.php:1375
+msgid "Failed to create backup file."
+msgstr "Échec de la création du fichier de sauvegarde."
+
+#: includes/Admin.php:1463
+msgid "No backups found."
+msgstr "Aucune sauvegarde trouvée."
+
+#: includes/FeatureBase.php:318
+msgid "The %1$s feature requires the %2$s feature to be active."
+msgstr "La fonctionnalité %1$s nécessite que la fonctionnalité %2$s soit active."
+
+#: includes/FeatureBase.php:339
+msgid "The %1$s feature requires PHP version %2$s or higher."
+msgstr "La fonctionnalité %1$s nécessite PHP %2$s ou supérieur."
+
+#: includes/FeatureBase.php:351
+msgid "The %1$s feature requires WordPress version %2$s or higher."
+msgstr "La fonctionnalité %1$s nécessite WordPress %2$s ou supérieur."
+
+#: includes/FeatureBase.php:686
+msgid "Operation completed successfully"
+msgstr "Opération réussie"
+
+#: includes/FeatureBase.php:687
+msgid "Are you sure?"
+msgstr "Êtes-vous sûr ?"
+
+#: includes/FeatureBase.php:779
+msgid "One or more required features are not active"
+msgstr "Une ou plusieurs fonctionnalités requises ne sont pas actives"
+
+#: includes/FeatureBase.php:791
+msgid "Missing dependencies: %s"
+msgstr "Dépendances manquantes : %s"
+
+#: includes/FeatureBase.php:801
+msgid "System requirements not met"
+msgstr "Prérequis système non remplis"
+
+#: includes/FeatureBase.php:810
+msgid "Missing database tables: %s"
+msgstr "Tables de base de données manquantes : %s"
+
+#: includes/FeatureBase.php:821
+msgid "Missing required files: %s"
+msgstr "Fichiers requis manquants : %s"
+
+#: includes/FeatureBase.php:829
+msgid "Feature has warnings that need attention"
+msgstr "La fonctionnalité présente des avertissements à examiner"
+
+#: includes/FeatureBase.php:831
+msgid "Feature is working properly"
+msgstr "La fonctionnalité fonctionne correctement"
+
+#: includes/FeatureBase.php:925
+msgid "Please correct the following:"
+msgstr "Veuillez corriger les éléments suivants :"
+
+#: includes/Updater.php:169
+msgid "Check for updates"
+msgstr "Rechercher des mises à jour"
+
+# --- Strings added with the i18n fixes (time ago + billing intervals) ---
+
+#: features/ai/views/profile/trackings-tab.php:139
+msgid "%s ago"
+msgstr "il y a %s"
+
+#: features/stripesubscriptions/Feature.php:739
+msgid "every %d %s"
+msgstr "tous les %d %s"
+
+#: includes/utilities/functions.php:337
+msgid "day"
+msgid_plural "days"
+msgstr[0] "jour"
+msgstr[1] "jours"
+
+#: includes/utilities/functions.php:339
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "semaine"
+msgstr[1] "semaines"
+
+#: includes/utilities/functions.php:341
+msgid "month"
+msgid_plural "months"
+msgstr[0] "mois"
+msgstr[1] "mois"
+
+#: includes/utilities/functions.php:343
+msgid "year"
+msgid_plural "years"
+msgstr[0] "an"
+msgstr[1] "ans"

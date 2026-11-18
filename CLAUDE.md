@@ -158,20 +158,38 @@ Tables created via `dbDelta()`. Always use `$wpdb->prefix` when referencing tabl
 - **Text domain:** `cobra-ai`
 - **Languages dir:** `/languages/`
 - **Supported locale:** `fr_FR` (French)
-- **Compile:** Run `compile-translations.ps1` (PowerShell) after editing `.po` files
+- **Compile:** Run `compile-translations.ps1` (or `php languages/compile.php`) after editing `.po` files. It writes `languages/cobra-ai-fr_FR.mo` (the file the plugin loads first) using WordPress' PO/MO classes. Do not compile with another tool.
+- **Check coverage:** `php tools/i18n-check.php` (add `--list` to see each missing string). Strings already written in French in the code (Email Marketing, parts of Contact/Register) or identical in French (country names like "Canada", "Date", "Stripe") legitimately show as "missing".
+- **Rules for new strings:**
+  - Wrap every UI text in `__()`/`_e()`/`esc_html__()` with the `cobra-ai` domain, source language **English**.
+  - Never build a sentence by concatenating translated pieces (`__('ago')` after a time, or `'%ss'` to pluralize): use a single string with placeholders (`__('%s ago')`) or `_n()`.
+  - Don't put line breaks of the source file inside a translatable string (they become CRLF on Windows): join lines with `"\n"`.
+  - Billing intervals: use `\CobraAI\cobra_ai_billing_interval_label($interval, $count)`.
 
 ---
 
 ## Development Conventions
 
 - **PHP strict types:** All files use `declare(strict_types=1)`
-- **Singletons:** Core classes (`CobraAI`, `Database`, `APIManager`) use `::instance()`
+- **Singletons:** `CobraAI::instance()`, but `Database::get_instance()` (check each class: there is no `Database::instance()`)
 - **Settings sanitization:** Always implement `sanitize_settings()` in each feature
 - **Nonces:** All AJAX and form submissions must verify nonce with `check_ajax_referer()` or `wp_verify_nonce()`
 - **Capability checks:** Use `current_user_can('manage_options')` for admin actions
 - **Database queries:** Always use `$wpdb->prepare()` for user-supplied values
 - **Assets:** Enqueue via `wp_enqueue_scripts` / `admin_enqueue_scripts` — never inline
-- **Logging:** Use `Database::instance()->log($level, $source, $message)` — do not use `error_log()` directly
+- **Logging:** Use `Database::get_instance()->log($level, $message, $context)` — do not use `error_log()` directly
+
+---
+
+## Releasing / Updates (not on wordpress.org)
+
+Sites update through `includes/Updater.php`, which reads `info.json` from `COBRA_AI_UPDATE_URL`
+(default `https://onlevelup.com/updates/cobra-ai-features/info.json`, override in `wp-config.php`).
+
+1. Bump the version in **3 places** (plugin header `Version:`, `const VERSION`, `composer.json`) — the build fails if they differ
+2. `.\tools\build-release.ps1 -Changelog "change 1","change 2"` → creates `dist/cobra-ai-features-X.Y.Z.zip` + `dist/info.json`
+   (the zip includes a production `vendor/`, which is git-ignored)
+3. Upload both files to the update folder on the server. Sites see it within 12h, or at once via Dashboard > Updates > Check again
 
 ---
 

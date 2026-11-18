@@ -94,7 +94,7 @@ defined('ABSPATH') || exit;
                                         sprintf(
                                             __('%s / %s', 'cobra-ai'),
                                             $this->feature->format_price($plan['amount']),
-                                            $plan['billing_interval']
+                                            \CobraAI\cobra_ai_billing_interval_label((string) $plan['billing_interval'])
                                         )
                                     ); ?>
                                 </td>

@@ -26,7 +26,7 @@ while (have_posts()) :
                                     '%s %s/%s',
                                     $plan_data['currency'],
                                     number_format($plan_data['price'], 2),
-                                    $plan_data['billing_interval'] ?? 'month'
+                                    \CobraAI\cobra_ai_billing_interval_label((string) ($plan_data['billing_interval'] ?? 'month'))
                                 )
                             ); 
                             ?>

@@ -736,14 +736,14 @@ class Feature extends FeatureBase
                         <?php
                         if ($interval_count > 1) {
                             printf(
-                                esc_html__('every %d %ss', 'cobra-ai'),
-                                $interval_count,
-                                $billing_interval
+                                esc_html__('every %d %s', 'cobra-ai'),
+                                (int) $interval_count,
+                                esc_html(\CobraAI\cobra_ai_billing_interval_label((string) $billing_interval, (int) $interval_count))
                             );
                         } else {
                             printf(
                                 esc_html__('per %s', 'cobra-ai'),
-                                $billing_interval
+                                esc_html(\CobraAI\cobra_ai_billing_interval_label((string) $billing_interval))
                             );
                         }
                         ?>

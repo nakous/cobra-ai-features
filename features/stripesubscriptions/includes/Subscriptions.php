@@ -273,13 +273,13 @@ class Subscriptions
             // Add formatted interval
             $subscription->formatted_interval = $subscription->interval_count > 1
                 ? sprintf(
-                    __('every %d %ss', 'cobra-ai'),
+                    __('every %d %s', 'cobra-ai'),
                     $subscription->interval_count,
-                    $subscription->billing_interval
+                    \CobraAI\cobra_ai_billing_interval_label((string) $subscription->billing_interval, (int) $subscription->interval_count)
                 )
                 : sprintf(
                     __('per %s', 'cobra-ai'),
-                    $subscription->billing_interval
+                    \CobraAI\cobra_ai_billing_interval_label((string) $subscription->billing_interval)
                 );
 
             // Format dates

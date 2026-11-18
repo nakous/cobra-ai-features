@@ -97,7 +97,7 @@ defined('ABSPATH') || exit;
                                 sprintf(
                                     __('Every %d %s', 'cobra-ai'),
                                     $plan_meta['interval_count'],
-                                    $plan_meta['billing_interval']
+                                    \CobraAI\cobra_ai_billing_interval_label((string) $plan_meta['billing_interval'], (int) $plan_meta['interval_count'])
                                 )
                             ); ?>
                         </td>

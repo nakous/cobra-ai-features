@@ -151,7 +151,7 @@ class Feature extends FeatureBase
             echo '<a href="' . esc_url($view_url) . '">';
             echo '<span class="submission-name">' . esc_html($submission->name) . '</span>';
             echo '<span class="submission-subject">' . esc_html($submission->subject) . '</span>';
-            echo '<span class="submission-date">' . esc_html(human_time_diff(strtotime($submission->created_at), current_time('timestamp'))) . ' ' . __('ago', 'cobra-ai') . '</span>';
+            echo '<span class="submission-date">' . esc_html(sprintf(__('%s ago', 'cobra-ai'), human_time_diff(strtotime($submission->created_at), current_time('timestamp')))) . '</span>';
             echo '</a>';
             echo '</li>';
         }

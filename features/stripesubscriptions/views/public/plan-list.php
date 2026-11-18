@@ -31,7 +31,7 @@ $current_subscription = is_user_logged_in() ? $this->get_subscriptions()->get_us
                     <h3><?php echo esc_html($plan->post_title); ?></h3>
                     <div class="plan-price">
                         <span class="amount"><?php echo esc_html($currency . $price); ?></span>
-                        <span class="interval">/ <?php echo esc_html($interval); ?></span>
+                        <span class="interval">/ <?php echo esc_html(\CobraAI\cobra_ai_billing_interval_label((string) $interval)); ?></span>
                     </div>
                     <?php echo wp_kses_post($plan->post_content); ?>
                 </div>

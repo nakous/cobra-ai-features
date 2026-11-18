@@ -88,11 +88,11 @@ class Emails
             $currency
         );
         $admin_body = sprintf(
-            __("<p>A new order has been paid.</p>
-<p><strong>Order:</strong> #%d<br>
-<strong>Customer:</strong> %s (%s)<br>
-<strong>Product:</strong> %s<br>
-<strong>Amount:</strong> %s %s</p>", 'cobra-ai'),
+            __('<p>A new order has been paid.</p>' . "\n"
+                . '<p><strong>Order:</strong> #%d<br>' . "\n"
+                . '<strong>Customer:</strong> %s (%s)<br>' . "\n"
+                . '<strong>Product:</strong> %s<br>' . "\n"
+                . '<strong>Amount:</strong> %s %s</p>', 'cobra-ai'),
             $order_id,
             esc_html($user->display_name),
             esc_html($user->user_email),
@@ -130,13 +130,13 @@ class Emails
         );
 
         $body = sprintf(
-            __('<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
-<h2 style="color:#0c5460;">Refund processed</h2>
-<p>Hello %1$s,</p>
-<p>Your order <strong>#%2$d</strong> for <strong>%3$s %4$s</strong> has been refunded.</p>
-<p>The amount will be credited to your payment method within a few business days.</p>
-<p>Best regards,<br>%5$s</p>
-</div>', 'cobra-ai'),
+            __('<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">' . "\n"
+                . '<h2 style="color:#0c5460;">Refund processed</h2>' . "\n"
+                . '<p>Hello %1$s,</p>' . "\n"
+                . '<p>Your order <strong>#%2$d</strong> for <strong>%3$s %4$s</strong> has been refunded.</p>' . "\n"
+                . '<p>The amount will be credited to your payment method within a few business days.</p>' . "\n"
+                . '<p>Best regards,<br>%5$s</p>' . "\n"
+                . '</div>', 'cobra-ai'),
             esc_html($user->display_name),
             $order_id,
             $amount,

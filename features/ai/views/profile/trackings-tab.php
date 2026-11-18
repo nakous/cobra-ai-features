@@ -136,8 +136,7 @@ $trackings = $this->feature->tracking->get_user_trackings($user->ID, [
                                     <?php echo esc_html(ucfirst($tracking->status)); ?>
                                 </span>
                                 <span class="request-date">
-                                    <?php echo human_time_diff(strtotime($tracking->created_at), current_time('timestamp')); ?>
-                                    <?php _e('ago', 'cobra-ai'); ?>
+                                    <?php echo esc_html(sprintf(__('%s ago', 'cobra-ai'), human_time_diff(strtotime($tracking->created_at), current_time('timestamp')))); ?>
                                 </span>
                             </div>
                             <button type="button" class="toggle-details" data-tracking="<?php echo esc_attr($tracking->id); ?>">

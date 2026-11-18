@@ -223,7 +223,7 @@ $status_counts = $this->get_subscription_status_counts();
                         <td>
                             <?php if ($plan): ?>
                                 <?php echo esc_html($this->feature->format_price($plan['amount'], $plan['currency'])); ?>
-                                <small><?php echo esc_html('/' . $plan['billing_interval']); ?></small>
+                                <small><?php echo esc_html('/' . \CobraAI\cobra_ai_billing_interval_label((string) $plan['billing_interval'])); ?></small>
                             <?php endif; ?>
                         </td>
                         <td>

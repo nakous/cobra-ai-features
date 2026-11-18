@@ -66,7 +66,7 @@ class Submissions_Table extends \WP_List_Table {
             case 'status':
                 return $this->get_status_label($item[$column_name]);
             case 'created_at':
-                return human_time_diff(strtotime($item[$column_name]), current_time('timestamp')) . ' ' . __('ago', 'cobra-ai');
+                return sprintf(__('%s ago', 'cobra-ai'), human_time_diff(strtotime($item[$column_name]), current_time('timestamp')));
             default:
                 return esc_html((string) ($item[$column_name] ?? ''));
         }

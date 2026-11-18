@@ -473,7 +473,7 @@ class Admin
                     printf(
                         __('Every %d %s', 'cobra-ai'),
                         $interval_count,
-                        $interval
+                        \CobraAI\cobra_ai_billing_interval_label((string) $interval, (int) $interval_count)
                     );
                 }
                 break;

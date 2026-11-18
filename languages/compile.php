@@ -1,119 +1,93 @@
 <?php
 /**
- * Script de recompilation rapide du .mo
- * À exécuter après chaque modification du .po
+ * Compile the .po translation files into .mo files (same result as msgfmt).
+ *
+ * Usage (from anywhere):
+ *   php languages/compile.php                 compile every languages/*.po
+ *   php languages/compile.php fr_FR.po        compile one file
+ *
+ * fr_FR.po  ->  cobra-ai-fr_FR.mo  (the name the plugin loads first, see CobraAI::load_translations)
+ *
+ * Uses WordPress' own PO/MO classes (wp-includes/pomo), so plurals, escaped characters
+ * (\n, \", \\) and the header are handled exactly like WordPress does when it reads the file.
  */
 
-$po_file = __DIR__ . '/fr_FR.po';
-$mo_file = __DIR__ . '/cobra-ai-fr_FR.mo';
+if (PHP_SAPI !== 'cli') {
+    exit('CLI only.');
+}
 
-// Parser le .po
-$entries = [];
-$current = null;
-$in_msgid = false;
-$in_msgstr = false;
+// Find wp-includes/pomo: .../wp-content/plugins/<plugin>/languages -> WordPress root is 4 levels up
+$pomo_dir = null;
+foreach ([dirname(__DIR__, 4), dirname(__DIR__, 5)] as $root) {
+    if (is_file($root . '/wp-includes/pomo/po.php')) {
+        $pomo_dir = $root . '/wp-includes/pomo/';
+        break;
+    }
+}
+if ($pomo_dir === null) {
+    fwrite(STDERR, "wp-includes/pomo not found: run this script from a plugin inside a WordPress install.\n");
+    exit(1);
+}
 
-$lines = file($po_file, FILE_IGNORE_NEW_LINES);
-foreach ($lines as $line) {
-    if (empty($line) || $line[0] === '#') {
-        if ($current && !empty($current['msgid']) && !empty($current['msgstr'])) {
-            $entries[] = $current;
-            $current = null;
-        }
+// pomo only needs these two WordPress functions when it is loaded outside of WordPress
+if (!function_exists('__')) {
+    function __($text, $domain = 'default') { return $text; }
+}
+if (!function_exists('apply_filters')) {
+    function apply_filters($hook, $value) { return $value; }
+}
+// ... and these two helpers that WordPress polyfills in wp-includes/compat.php (missing before PHP 8.5)
+if (!function_exists('array_first')) {
+    function array_first(array $array) { return $array ? $array[array_key_first($array)] : null; }
+}
+if (!function_exists('array_last')) {
+    function array_last(array $array) { return $array ? $array[array_key_last($array)] : null; }
+}
+foreach (['entry', 'translations', 'streams', 'po', 'mo'] as $file) {
+    require_once $pomo_dir . $file . '.php';
+}
+
+$only = $argv[1] ?? null;
+$files = $only ? [__DIR__ . '/' . basename($only)] : glob(__DIR__ . '/*.po');
+$failed = 0;
+
+foreach ($files as $po_file) {
+    if (!is_file($po_file)) {
+        fwrite(STDERR, "Not found: $po_file\n");
+        $failed++;
         continue;
     }
-    
-    if (preg_match('/^msgid\s+"(.*)"\s*$/', $line, $matches)) {
-        if ($current && !empty($current['msgid']) && !empty($current['msgstr'])) {
-            $entries[] = $current;
-        }
-        $current = ['msgid' => $matches[1], 'msgstr' => ''];
-        $in_msgid = true;
-        $in_msgstr = false;
+
+    $po = new PO();
+    if (!$po->import_from_file($po_file)) {
+        fwrite(STDERR, "Cannot parse " . basename($po_file) . " (syntax error in the .po)\n");
+        $failed++;
+        continue;
     }
-    elseif (preg_match('/^msgstr\s+"(.*)"\s*$/', $line, $matches)) {
-        if ($current) {
-            $current['msgstr'] = $matches[1];
-        }
-        $in_msgid = false;
-        $in_msgstr = true;
+
+    $mo = new MO();
+    $mo->headers = $po->headers;
+    $mo->entries = $po->entries;
+
+    $mo_file = __DIR__ . '/cobra-ai-' . basename($po_file, '.po') . '.mo';
+    $tmp = $mo_file . '.tmp';
+    if (!$mo->export_to_file($tmp)) {
+        fwrite(STDERR, "Cannot write $tmp\n");
+        $failed++;
+        continue;
     }
-    elseif (preg_match('/^"(.*)"\s*$/', $line, $matches)) {
-        if ($in_msgid && $current) {
-            $current['msgid'] .= $matches[1];
-        } elseif ($in_msgstr && $current) {
-            $current['msgstr'] .= $matches[1];
-        }
+
+    // Read it back before replacing the real file
+    $check = new MO();
+    if (!$check->import_from_file($tmp) || count($check->entries) !== count($po->entries)) {
+        @unlink($tmp);
+        fwrite(STDERR, "Verification failed for " . basename($mo_file) . ", file left untouched.\n");
+        $failed++;
+        continue;
     }
+    rename($tmp, $mo_file);
+
+    echo basename($po_file) . ' -> ' . basename($mo_file) . ': ' . count($po->entries) . ' entries, ' . filesize($mo_file) . " bytes\n";
 }
 
-if ($current && !empty($current['msgid']) && !empty($current['msgstr'])) {
-    $entries[] = $current;
-}
-
-// Générer le .mo
-function write_mo_file($entries, $output_file) {
-    $offsets = [];
-    $ids = '';
-    $strings = '';
-    
-    usort($entries, function($a, $b) {
-        return strcmp($a['msgid'], $b['msgid']);
-    });
-    
-    foreach ($entries as $entry) {
-        $id = $entry['msgid'];
-        $str = $entry['msgstr'];
-        
-        $offsets[] = [strlen($ids), strlen($id)];
-        $ids .= $id . "\0";
-        
-        $offsets[] = [strlen($strings), strlen($str)];
-        $strings .= $str . "\0";
-    }
-    
-    $keyoffsets = [];
-    $valueoffsets = [];
-    for ($i = 0; $i < count($offsets); $i += 2) {
-        $keyoffsets[] = $offsets[$i];
-        $valueoffsets[] = $offsets[$i + 1];
-    }
-    
-    $count = count($keyoffsets);
-    $magic = 0x950412de;
-    $revision = 0;
-    
-    $idsoffset = 28;
-    $stringsoffset = $idsoffset + ($count * 8);
-    $idsindex = $stringsoffset + ($count * 8);
-    $stringsindex = $idsindex + strlen($ids);
-    
-    $fp = fopen($output_file, 'wb');
-    
-    fwrite($fp, pack('V', $magic));
-    fwrite($fp, pack('V', $revision));
-    fwrite($fp, pack('V', $count));
-    fwrite($fp, pack('V', $idsoffset));
-    fwrite($fp, pack('V', $stringsoffset));
-    fwrite($fp, pack('V', 0));
-    fwrite($fp, pack('V', 0));
-    
-    foreach ($keyoffsets as $offset) {
-        fwrite($fp, pack('V', $offset[1]));
-        fwrite($fp, pack('V', $idsindex + $offset[0]));
-    }
-    
-    foreach ($valueoffsets as $offset) {
-        fwrite($fp, pack('V', $offset[1]));
-        fwrite($fp, pack('V', $stringsindex + $offset[0]));
-    }
-    
-    fwrite($fp, $ids);
-    fwrite($fp, $strings);
-    
-    fclose($fp);
-}
-
-write_mo_file($entries, $mo_file);
-
-echo "✅ Compilé : " . count($entries) . " entrées → " . filesize($mo_file) . " octets\n";
+exit($failed ? 1 : 0);
