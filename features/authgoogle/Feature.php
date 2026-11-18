@@ -81,6 +81,11 @@ class Feature extends FeatureBase
         }
         
         echo '<div class="cobra-google-auth-wrapper">';
+        if (!empty($_GET['cobra_google_error'])) {
+            echo '<div class="cobra-google-error">'
+                . esc_html($this->get_google_error_message(sanitize_key(wp_unslash($_GET['cobra_google_error']))))
+                . '</div>';
+        }
         echo do_shortcode('[cobra_google_login]');
         echo '</div>';
     }
@@ -308,63 +313,51 @@ class Feature extends FeatureBase
         $code = $request->get_param('code');
         $state = $request->get_param('state');
         $error = $request->get_param('error');
-  
-        // Verify state to prevent CSRF
-        if (!wp_verify_nonce($state, 'google-login-state')) {
-            return new \WP_Error(
-                'invalid_state',
-                __('Invalid state parameter', 'cobra-ai'),
-                ['status' => 400]
-            );
+
+        // User cancelled / denied access on Google's consent screen:
+        // go back to the login page instead of showing raw JSON.
+        // (Checked first: Google sends error=... without any code.)
+        if (!empty($error)) {
+            $this->redirect_with_google_error($error === 'access_denied' ? 'cancelled' : 'failed');
         }
 
-        // Check for error
-        if (!empty($error)) {
-            return new \WP_Error(
-                'google_auth_error',
-                $error,
-                ['status' => 400]
-            );
+        // Verify state to prevent CSRF
+        if (!wp_verify_nonce((string) $state, 'google-login-state')) {
+            $this->redirect_with_google_error('invalid_state');
         }
 
         // Verify code
         if (empty($code)) {
-            return new \WP_Error(
-                'missing_code',
-                __('Authorization code is missing', 'cobra-ai'),
-                ['status' => 400]
-            );
+            $this->redirect_with_google_error('failed');
         }
 
         try {
             // Exchange code for tokens
             $tokens = $this->exchange_code_for_tokens($code);
-            
+
             if (is_wp_error($tokens)) {
-                return $tokens;
+                $this->redirect_with_google_error('failed');
             }
 
             // Get user info
             $user_info = $this->get_google_user_info($tokens['access_token']);
-            
+
             if (is_wp_error($user_info)) {
-                return $user_info;
+                $this->redirect_with_google_error('failed');
             }
 
             // Process user login/registration
             $user_id = $this->process_google_user($user_info);
-            
+
             if (is_wp_error($user_id)) {
-                return $user_id;
+                $this->redirect_with_google_error(
+                    $user_id->get_error_code() === 'registration_disabled' ? 'registration_disabled' : 'failed'
+                );
             }
 
             // Log the user in
-            if (!$this->login_user($user_id)) {
-                return new \WP_Error(
-                    'login_failed',
-                    __('Unable to log you in. Please try again.', 'cobra-ai'),
-                    ['status' => 500]
-                );
+            if (!$user_id || !$this->login_user((int) $user_id)) {
+                $this->redirect_with_google_error('failed');
             }
 
             // Redirect to the appropriate page (respect Register feature settings)
@@ -372,12 +365,46 @@ class Feature extends FeatureBase
             exit;
 
         } catch (\Exception $e) {
-            return new \WP_Error(
-                'google_auth_failed',
-                $e->getMessage(),
-                ['status' => 500]
-            );
+            $this->redirect_with_google_error('failed');
         }
+    }
+
+    /**
+     * Redirect to the login page with a Google error code (shown by render_google_login_for_cobra_forms)
+     */
+    private function redirect_with_google_error(string $code): void
+    {
+        $login_url = '';
+
+        $register_feature = $this->get_register_feature();
+        if ($register_feature) {
+            $page_id = $register_feature->get_settings()['pages']['login'] ?? '';
+            if (!empty($page_id)) {
+                $login_url = (string) get_permalink((int) $page_id);
+            }
+        }
+
+        if (empty($login_url)) {
+            $login_url = wp_login_url();
+        }
+
+        wp_safe_redirect(add_query_arg('cobra_google_error', $code, $login_url));
+        exit;
+    }
+
+    /**
+     * Human-readable message for a Google error code
+     */
+    private function get_google_error_message(string $code): string
+    {
+        $messages = [
+            'cancelled' => __('Google sign-in was cancelled.', 'cobra-ai'),
+            'invalid_state' => __('Your sign-in session expired. Please try again.', 'cobra-ai'),
+            'registration_disabled' => __('No account matches this Google account and registration is disabled.', 'cobra-ai'),
+            'failed' => __('Google sign-in failed. Please try again.', 'cobra-ai'),
+        ];
+
+        return $messages[$code] ?? $messages['failed'];
     }
 
     /**
