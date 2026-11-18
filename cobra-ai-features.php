@@ -139,6 +139,7 @@ final class CobraAI
             'Admin.php',
             'APIManager.php',
             'SharedEmailLayout.php',
+            'Updater.php',
             'utilities/functions.php',
             'utilities/Validator.php'
         ];
@@ -159,6 +160,19 @@ final class CobraAI
         // WordPress hooks
         add_action('plugins_loaded', [$this, 'init_plugin']);
         add_action('init', [$this, 'init_features'],0);
+
+        // Self-hosted updates (not on wordpress.org). Override the URL with
+        // define('COBRA_AI_UPDATE_URL', '...') in wp-config.php, or '' to disable.
+        if (is_admin() || wp_doing_cron()) {
+            $update_url = defined('COBRA_AI_UPDATE_URL')
+                ? COBRA_AI_UPDATE_URL
+                : 'https://onlevelup.com/updates/cobra-ai-features/info.json';
+            (new Updater(
+                plugin_basename(__FILE__),
+                self::VERSION,
+                (string) apply_filters('cobra_ai_update_info_url', $update_url)
+            ))->init();
+        }
     }
 
     /**
