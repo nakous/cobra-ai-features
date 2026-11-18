@@ -75,7 +75,7 @@ class RecaptchaVerifier {
                     throw new \Exception($this->get_error_message('invalid_action'));
                 }
 
-                if (empty($result['score']) || $result['score'] < ($settings['score_threshold'] ?? 0.5)) {
+                if (!isset($result['score']) || (float) $result['score'] < (float) ($settings['score_threshold'] ?? 0.5)) {
                     throw new \Exception($this->get_error_message('low_score'));
                 }
             }

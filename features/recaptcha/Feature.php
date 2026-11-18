@@ -322,7 +322,12 @@ class Feature extends FeatureBase
      */
     public function validate_login($user, $username, $password)
     {
-        
+        // Another feature (e.g. Register) already verified this token and is calling wp_signon():
+        // a reCAPTCHA token is single-use, verifying it twice would always fail.
+        if (apply_filters('cobra_recaptcha_skip_native_login', false)) {
+            return $user;
+        }
+
         if (!$this->is_ready() || !isset($this->get_settings('enabled_forms')['login']) || !$this->get_settings('enabled_forms')['login']) {
             return $user;
         }
@@ -646,7 +651,7 @@ class Feature extends FeatureBase
         
         $html_templates = [
             'v2' => '<div class="cobra-recaptcha" data-form="%s" data-sitekey="%s" data-theme="%s" data-size="%s"></div>',
-            'v3' => '<div class="cobra-recaptcha" data-form="%s" data-sitekey="%s" data-version="%s" data-threshold="%s"></div>',
+            'v3' => '<div class="cobra-recaptcha" data-form="%s" data-action="%s" data-sitekey="%s" data-version="%s" data-threshold="%s"></div>',
             'invisible' => '<button class="g-recaptcha cobra-recaptcha" data-form="%s" data-sitekey="%s" data-size="%s" data-badge="%s" data-callback="onCobraRecaptchaSubmit"></button>'
         ];
         
@@ -662,9 +667,13 @@ class Feature extends FeatureBase
                 break;
                 
             case 'v3':
+                // v3 action must match the one checked server-side (WP core forms use
+                // "comments"/"protected_posts" as form ids but "comment"/"protected_post" as actions)
+                $v3_actions = ['comments' => 'comment', 'protected_posts' => 'protected_post'];
                 printf(
                     $html_templates['v3'],
                     $form_type_attr,
+                    esc_attr($v3_actions[$form_type] ?? $form_type),
                     $site_key,
                     esc_attr($version),
                     esc_attr($settings['score_threshold'])

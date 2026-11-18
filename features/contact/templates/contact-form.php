@@ -252,9 +252,11 @@ if ($settings['styling']['include_default_css'] ?? true) {
                         $form[0].reset();
                         
                         // Reset reCAPTCHA if present
-                        if (typeof grecaptcha !== 'undefined' && typeof grecaptcha.reset === 'function') {
-                            grecaptcha.reset();
-                        }
+                        try {
+                            if (typeof grecaptcha !== 'undefined' && typeof grecaptcha.reset === 'function') {
+                                grecaptcha.reset();
+                            }
+                        } catch (err) { /* reCAPTCHA v3 has no widget to reset */ }
                         
                         <?php if (!empty($atts['redirect_url'])): ?>
                         // Redirect if URL provided

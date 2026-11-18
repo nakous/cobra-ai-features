@@ -183,6 +183,9 @@ class ShortcodeHandler
         // ];
 
         // $user = wp_signon($credentials, is_ssl());
+        // reCAPTCHA was already verified above (single-use token): tell the reCAPTCHA
+        // feature not to verify it again on the 'authenticate' hook.
+        add_filter('cobra_recaptcha_skip_native_login', '__return_true');
         $user = wp_signon($credentials);
 
         if (is_wp_error($user)) {
