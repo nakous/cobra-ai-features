@@ -10,7 +10,18 @@ class ShortcodeHandler
      * Parent feature instance
      */
     private $feature;
-    private $session_started = false;
+
+    /**
+     * Cookie linking a visitor to the messages of the form they just submitted.
+     * It is only set after a submission, so other pages stay cacheable.
+     */
+    private const FLASH_COOKIE = 'cobra_form_flash';
+    private const FLASH_TTL = 300;
+
+    /**
+     * Messages and field values kept between a form submission and the next page
+     */
+    private $flash = null;
     /**
      * Constructor
      */
@@ -21,10 +32,8 @@ class ShortcodeHandler
 
     public function short_add_action()
     {
-        // Start session now — this method is called from init_hooks() which runs on the
-        // WordPress 'init' hook, so 'plugins_loaded' has already fired. Call directly.
-        $this->init_session();
         add_action('init', [$this, 'register_form_actions'], 10);
+        add_action('template_redirect', [$this, 'prevent_caching_of_form_messages'], 1);
         // Handle form submission
         add_action('admin_post_nopriv_cobra_login_action', [$this, 'handle_login_submission']);
         add_action('admin_post_cobra_login_action', [$this, 'handle_login_submission']);
@@ -36,11 +45,81 @@ class ShortcodeHandler
         add_action('admin_post_nopriv_cobra_register_action', [$this, 'handle_registration_submission']);
         add_action('admin_post_cobra_register_action', [$this, 'handle_registration_submission']);
     }
-    public function init_session(): void
+    /**
+     * A page that shows the messages of a submitted form must not be cached
+     */
+    public function prevent_caching_of_form_messages(): void
     {
-        if (PHP_SESSION_NONE === session_status() && !$this->session_started) {
-            $this->session_started = true;
-            @session_start();
+        if (!$this->get_flash()) {
+            return;
+        }
+        if (!defined('DONOTCACHEPAGE')) {
+            define('DONOTCACHEPAGE', true);
+        }
+        nocache_headers();
+        do_action('litespeed_control_set_nocache', 'cobra form messages');
+    }
+
+    /**
+     * Transient name for the current visitor, or an empty string without a valid cookie
+     */
+    private function flash_key(): string
+    {
+        $id = isset($_COOKIE[self::FLASH_COOKIE]) ? (string) $_COOKIE[self::FLASH_COOKIE] : '';
+        return preg_match('/^[A-Za-z0-9]{32}$/', $id) ? 'cobra_flash_' . md5($id) : '';
+    }
+
+    private function get_flash(): array
+    {
+        if ($this->flash === null) {
+            $key = $this->flash_key();
+            $data = $key ? get_transient($key) : false;
+            $this->flash = is_array($data) ? $data : [];
+        }
+        return $this->flash;
+    }
+
+    private function save_flash(array $data): void
+    {
+        $this->flash = $data;
+        $key = $this->flash_key();
+
+        if (empty($data)) {
+            if ($key) {
+                delete_transient($key);
+            }
+            return;
+        }
+
+        if (!$key) {
+            if (headers_sent()) {
+                return;
+            }
+            $id = wp_generate_password(32, false);
+            setcookie(self::FLASH_COOKIE, $id, [
+                'expires'  => time() + self::FLASH_TTL,
+                'path'     => COOKIEPATH ?: '/',
+                'domain'   => COOKIE_DOMAIN ?: '',
+                'secure'   => is_ssl(),
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+            $_COOKIE[self::FLASH_COOKIE] = $id;
+            $key = $this->flash_key();
+        }
+
+        set_transient($key, $data, self::FLASH_TTL);
+    }
+
+    private function forget_form_data(string $form_type): void
+    {
+        $flash = $this->get_flash();
+        if (isset($flash['form_data'][$form_type])) {
+            unset($flash['form_data'][$form_type]);
+            if (empty($flash['form_data'])) {
+                unset($flash['form_data']);
+            }
+            $this->save_flash($flash);
         }
     }
     /**
@@ -218,7 +297,7 @@ class ShortcodeHandler
         // Include the form template with action URL
         $form_action = admin_url('admin-post.php');
         include $this->feature->get_path() . 'views/forms/login.php';
-        unset($_SESSION['cobra_form_data_login']);
+        $this->forget_form_data('login');
         return ob_get_clean();
     }
 
@@ -320,7 +399,7 @@ class ShortcodeHandler
         ob_start();
         $form_action = admin_url('admin-post.php');
         include $this->feature->get_path() . 'views/forms/register.php';
-        unset($_SESSION['cobra_form_data_register']);
+        $this->forget_form_data('register');
         return ob_get_clean();
     }
 
@@ -1147,30 +1226,28 @@ class ShortcodeHandler
      */
     private function set_error_message($message, string $type = 'general'): void
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            return;
-        }
-
-        if (!isset($_SESSION['cobra_login_errors'])) {
-            $_SESSION['cobra_login_errors'] = [];
-        }
+        $flash = $this->get_flash();
+        $errors = $flash['errors'] ?? [];
 
         // Handle different types of error inputs
         if ($message instanceof \WP_Error) {
             foreach ($message->get_error_codes() as $code) {
                 $error_messages = $message->get_error_messages($code);
                 foreach ($error_messages as $error_message) {
-                    $_SESSION['cobra_login_errors'][$code][] = $error_message;
+                    $errors[$code][] = $error_message;
                 }
             }
         } elseif (is_array($message)) {
             foreach ($message as $key => $msg) {
                 $error_key = is_string($key) ? $key : $type;
-                $_SESSION['cobra_login_errors'][$error_key][] = $msg;
+                $errors[$error_key][] = $msg;
             }
         } else {
-            $_SESSION['cobra_login_errors'][$type][] = $message;
+            $errors[$type][] = $message;
         }
+
+        $flash['errors'] = $errors;
+        $this->save_flash($flash);
     }
 
     /**
@@ -1181,12 +1258,14 @@ class ShortcodeHandler
      */
     private function get_error_messages(?string $type = null): array
     {
-        if (session_status() !== PHP_SESSION_ACTIVE || !isset($_SESSION['cobra_login_errors'])) {
+        $flash = $this->get_flash();
+        if (empty($flash['errors'])) {
             return [];
         }
 
-        $errors = $_SESSION['cobra_login_errors'];
-        unset($_SESSION['cobra_login_errors']);
+        $errors = $flash['errors'];
+        unset($flash['errors']);
+        $this->save_flash($flash);
 
         if ($type !== null) {
             return $errors[$type] ?? [];
@@ -1211,15 +1290,13 @@ class ShortcodeHandler
      */
     private function has_errors(?string $type = null): bool
     {
-        if (session_status() !== PHP_SESSION_ACTIVE || !isset($_SESSION['cobra_login_errors'])) {
-            return false;
-        }
+        $errors = $this->get_flash()['errors'] ?? [];
 
         if ($type !== null) {
-            return !empty($_SESSION['cobra_login_errors'][$type]);
+            return !empty($errors[$type]);
         }
 
-        return !empty($_SESSION['cobra_login_errors']);
+        return !empty($errors);
     }
 
     /**
@@ -1276,14 +1353,16 @@ class ShortcodeHandler
     }
     private function store_form_data(string $form_type, array $data): void
     {
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            // Remove sensitive data
-            unset($data['password']);
-            unset($data['_wpnonce']);
-            unset($data['_wp_http_referer']);
-
-            $_SESSION['cobra_form_data_' . $form_type] = $data;
+        // Remove sensitive and useless data before storing it
+        foreach (array_keys($data) as $field) {
+            if (preg_match('/pass|pwd|nonce|recaptcha|_wp_http_referer/i', (string) $field)) {
+                unset($data[$field]);
+            }
         }
+
+        $flash = $this->get_flash();
+        $flash['form_data'][$form_type] = wp_unslash($data);
+        $this->save_flash($flash);
     }
     private function get_field_value(string $field, string $form_type): string
     {
@@ -1292,12 +1371,7 @@ class ShortcodeHandler
     }
     private function get_stored_form_data(string $form_type): array
     {
-        if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['cobra_form_data_' . $form_type])) {
-            $data = $_SESSION['cobra_form_data_' . $form_type];
-            // unset($_SESSION['cobra_form_data_' . $form_type]);
-            return $data;
-        }
-        return [];
+        return $this->get_flash()['form_data'][$form_type] ?? [];
     }
     
     /**
