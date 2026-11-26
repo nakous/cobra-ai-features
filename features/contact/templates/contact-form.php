@@ -135,6 +135,7 @@ if ($settings['styling']['include_default_css'] ?? true) {
     <h3 class="cobra-contact-form-title"><?php echo esc_html($atts['title']); ?></h3>
 <?php endif; ?>
 
+<?php cobra_ai_icon_styles(); ?>
 <div class="cobra-contact-form-container">
     <div id="<?php echo esc_attr($form_id); ?>-messages" class="cobra-contact-form-messages" style="display: none;"></div>
     
@@ -205,7 +206,7 @@ if ($settings['styling']['include_default_css'] ?? true) {
             <input type="hidden" name="action" value="cobra_contact_submit">
             <button type="submit" class="btn cobra-contact-submit">
                 <?php echo esc_html($submit_button_text); ?>
-                <i class="fas fa-paper-plane"></i>
+                <?php echo cobra_ai_icon('send'); ?>
             </button>
         </div>
     </form>
@@ -228,7 +229,7 @@ if ($settings['styling']['include_default_css'] ?? true) {
             // Disable submit button
             const $submitBtn = $form.find('.cobra-contact-submit');
             const submitBtnText = $submitBtn.html();
-            $submitBtn.html('<i class="fas fa-circle-notch fa-spin"></i> <?php echo esc_js(__('Sending...', 'cobra-ai')); ?>').prop('disabled', true);
+            $submitBtn.html(<?php echo wp_json_encode(cobra_ai_icon('spinner', 'cobra-ai-spin') . ' ' . esc_html__('Sending...', 'cobra-ai')); ?>).prop('disabled', true);
             
             // Collect form data
             const formData = new FormData($form[0]);

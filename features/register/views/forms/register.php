@@ -7,6 +7,7 @@ defined('ABSPATH') || exit;
 // Hook for third-party authentication integrations (e.g., Google Auth)
 do_action('cobra_before_register_form');
 ?>
+<?php cobra_ai_icon_styles(); ?>
 <div class="cobra-register-wrapper">
     <?php
     // Show success message
@@ -66,7 +67,7 @@ do_action('cobra_before_register_form');
                                 minlength="8"
                                 <?php endif; ?>>
                             <button type="button" class="toggle-password" aria-label="<?php esc_attr_e('Toggle password visibility', 'cobra-ai'); ?>">
-                                <i class="eye-icon fas fa-eye"></i>
+                                <?php echo cobra_ai_password_toggle_icon(); ?>
                             </button>
                         </div>
                         <?php if ($field_id === 'password'): ?>

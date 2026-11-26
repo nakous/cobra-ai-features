@@ -343,18 +343,18 @@ jQuery(document).ready(function($) {
     $('.toggle-password').on('click', function() {
         const $button = $(this);
         const $input = $button.parent().find('input');
-        const $icon = $button.find('.eye-icon');
+        const $icon = $button.find('.cobra-ai-eye');
         
        
         
         if ($input.attr('type') === 'password') {
             $input.attr('type', 'text');
-            $icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            $icon.addClass('is-visible');
             $button.attr('aria-label', 'Hide password');
            
         } else {
             $input.attr('type', 'password');
-            $icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            $icon.removeClass('is-visible');
             $button.attr('aria-label', 'Show password');
             
         }

@@ -9,6 +9,7 @@ do_action('cobra_before_login_form');
 ?>
 
  
+<?php cobra_ai_icon_styles(); ?>
 <div class="cobra-login-wrapper">
     <?php
     // Show message if account just verified
@@ -54,7 +55,7 @@ do_action('cobra_before_login_form');
                     required
                     autocomplete="current-password">
                 <button type="button" class="toggle-password" aria-label="<?php esc_attr_e('Toggle password visibility', 'cobra-ai'); ?>">
-                    <i class="eye-icon fas fa-eye"></i>
+                    <?php echo cobra_ai_password_toggle_icon(); ?>
                 </button>
             </div>
         </div>

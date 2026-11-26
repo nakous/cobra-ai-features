@@ -784,6 +784,7 @@ class Feature extends FeatureBase
 
         error_log('COBRA DEBUG: Generating tab content');
 
+        cobra_ai_icon_styles();
         ?>
         <div class="cobra-tab-content" id="contact-messages-content">
             <div class="contact-messages-header">
@@ -1213,7 +1214,7 @@ class Feature extends FeatureBase
                 <div class="message-meta">
                     <span><?php _e('Envoyé le', 'cobra-ai'); ?> <?php echo esc_html(mysql2date('d/m/Y à H:i', $message->created_at)); ?></span>
                     <?php if ($has_response): ?>
-                        <span class="has-response"><?php _e('✓ Réponse reçue', 'cobra-ai'); ?></span>
+                        <span class="has-response"><?php echo cobra_ai_icon('check'); ?> <?php _e('Réponse reçue', 'cobra-ai'); ?></span>
                     <?php endif; ?>
                 </div>
             </div>

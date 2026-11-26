@@ -10,6 +10,7 @@ $user_id = isset($_GET['user_id']) ? absint($_GET['user_id']) : 0;
 $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
 ?>
 
+<?php cobra_ai_icon_styles(); ?>
 <div class="cobra-reset-password-wrapper">
     <?php 
     // Show errors if any
@@ -72,7 +73,7 @@ $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
                     <button type="button" 
                             class="toggle-password" 
                             aria-label="<?php esc_attr_e('Toggle password visibility', 'cobra-ai'); ?>">
-                        <span class="dashicons dashicons-visibility"></span>
+                        <?php echo cobra_ai_password_toggle_icon(); ?>
                     </button>
                 </div>
                 <div class="password-strength-meter">
@@ -98,7 +99,7 @@ $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
                     <button type="button" 
                             class="toggle-password" 
                             aria-label="<?php esc_attr_e('Toggle password visibility', 'cobra-ai'); ?>">
-                        <span class="dashicons dashicons-visibility"></span>
+                        <?php echo cobra_ai_password_toggle_icon(); ?>
                     </button>
                 </div>
             </div>
@@ -128,23 +129,23 @@ $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
             <h3><?php _e('Password Requirements', 'cobra-ai'); ?></h3>
             <ul>
                 <li class="requirement" data-requirement="length">
-                    <span class="dashicons"></span>
+                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('At least 8 characters long', 'cobra-ai'); ?>
                 </li>
                 <li class="requirement" data-requirement="uppercase">
-                    <span class="dashicons"></span>
+                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('Contains uppercase letter', 'cobra-ai'); ?>
                 </li>
                 <li class="requirement" data-requirement="lowercase">
-                    <span class="dashicons"></span>
+                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('Contains lowercase letter', 'cobra-ai'); ?>
                 </li>
                 <li class="requirement" data-requirement="number">
-                    <span class="dashicons"></span>
+                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('Contains number', 'cobra-ai'); ?>
                 </li>
                 <li class="requirement" data-requirement="special">
-                    <span class="dashicons"></span>
+                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('Contains special character', 'cobra-ai'); ?>
                 </li>
             </ul>
@@ -250,23 +251,22 @@ $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
     font-size: 13px;
 }
 
-.requirement .dashicons {
+.requirement .requirement-icon {
+    display: inline-flex;
     margin-right: 8px;
     font-size: 16px;
-    width: 16px;
-    height: 16px;
 }
 
 .requirement.met {
     color: #00a32a;
 }
 
-.requirement.met .dashicons:before {
-    content: "\f147"; /* Checkmark */
+.requirement.met .requirement-icon__no,
+.requirement:not(.met) .requirement-icon__yes {
+    display: none;
 }
 
-.requirement:not(.met) .dashicons:before {
-    content: "\f335"; /* Cross */
+.requirement .requirement-icon__no {
     color: #cc1818;
 }
 
@@ -361,19 +361,7 @@ jQuery(document).ready(function($) {
         $(this).toggleClass('error', !passwordMatch && $(this).val().length > 0);
     });
 
-    // Password visibility toggle
-    $('.toggle-password').on('click', function() {
-        const input = $(this).siblings('input');
-        const icon = $(this).find('.dashicons');
-        
-        if (input.attr('type') === 'password') {
-            input.attr('type', 'text');
-            icon.removeClass('dashicons-visibility').addClass('dashicons-hidden');
-        } else {
-            input.attr('type', 'password');
-            icon.removeClass('dashicons-hidden').addClass('dashicons-visibility');
-        }
-    });
+    // The password visibility toggle is handled by assets/js/public.js.
 
     // Form submission
     form.on('submit', function(e) {

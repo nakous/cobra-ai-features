@@ -141,6 +141,7 @@ final class CobraAI
             'SharedEmailLayout.php',
             'Updater.php',
             'utilities/functions.php',
+            'utilities/icons.php',
             'utilities/Validator.php'
         ];
 
