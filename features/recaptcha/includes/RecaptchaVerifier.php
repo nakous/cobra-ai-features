@@ -85,7 +85,6 @@ class RecaptchaVerifier {
         } catch (\Exception $e) {
             // Log error
             $this->log_error('Verification failed: ' . $e->getMessage(), [
-                'response' => $response,
                 'action' => $action,
                 'ip' => $this->get_client_ip()
             ]);
@@ -108,7 +107,7 @@ class RecaptchaVerifier {
         // Make request
         $response = wp_remote_post(self::VERIFY_URL, [
             'body' => $query,
-            'timeout' => 100,
+            'timeout' => 10,
             'sslverify' => true
         ]);
 
