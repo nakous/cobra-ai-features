@@ -79,8 +79,8 @@ class Feature extends FeatureBase
         add_action('login_enqueue_scripts', [$this, 'enqueue_recaptcha']);
 
         // AJAX handlers for verification
-        add_action('wp_ajax_verify_recaptcha', [$this, 'verify_recaptcha']);
-        add_action('wp_ajax_nopriv_verify_recaptcha', [$this, 'verify_recaptcha']);
+        add_action('wp_ajax_verify_recaptcha', [$this->handler, 'ajax_verify_recaptcha']);
+        add_action('wp_ajax_nopriv_verify_recaptcha', [$this->handler, 'ajax_verify_recaptcha']);
 
   
         // Add AJAX handlers
