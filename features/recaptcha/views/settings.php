@@ -147,6 +147,44 @@ $current_version = $settings['version'] ?? 'v2';
                         </p>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row"><?php echo esc_html__('Minimum score per action', 'cobra-ai'); ?></th>
+                    <td>
+                        <?php foreach ((array) ($settings['action_thresholds'] ?? []) as $action => $minimum): ?>
+                            <label style="display:block;margin-bottom:6px;">
+                                <input type="number" name="settings[action_thresholds][<?php echo esc_attr($action); ?>]"
+                                    value="<?php echo esc_attr($minimum); ?>" class="small-text" step="0.1" min="0" max="1">
+                                <code><?php echo esc_html($action); ?></code>
+                            </label>
+                        <?php endforeach; ?>
+                        <p class="description">
+                            <?php echo esc_html__('The score threshold above applies to the actions not listed here.', 'cobra-ai'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="allowed_hostnames"><?php echo esc_html__('Allowed domains', 'cobra-ai'); ?></label>
+                    </th>
+                    <td>
+                        <textarea id="allowed_hostnames" name="settings[allowed_hostnames]" class="large-text code" rows="3"><?php
+                            echo esc_textarea(implode("\n", (array) ($settings['allowed_hostnames'] ?? [])));
+                        ?></textarea>
+                        <p class="description">
+                            <?php echo esc_html__('One domain per line. Empty: the domain of this site.', 'cobra-ai'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php echo esc_html__('Badge', 'cobra-ai'); ?></th>
+                    <td>
+                        <label>
+                            <input type="hidden" name="settings[hide_badge]" value="0">
+                            <input type="checkbox" name="settings[hide_badge]" value="1" <?php checked($settings['hide_badge'] ?? true); ?>>
+                            <?php echo esc_html__('Hide the reCAPTCHA badge and show the required notice under each protected form', 'cobra-ai'); ?>
+                        </label>
+                    </td>
+                </tr>
             </table>
         </div>
 

@@ -119,7 +119,18 @@ class Feature extends FeatureBase
             'theme' => 'light', // light, dark
             'size' => 'normal', // normal, compact
             'badge_position' => 'bottomright', // bottomright, bottomleft, inline
-            'score_threshold' => 0.5, // for v3
+            'score_threshold' => 0.5, // for v3, actions without their own minimum
+            // v3 minimum score per action (a wrong refusal blocks a real visitor)
+            'action_thresholds' => [
+                'login' => 0.3,
+                'register' => 0.5,
+                'forgot_password' => 0.5,
+                'reset_password' => 0.3,
+                'contact' => 0.5,
+                'comment' => 0.5
+            ],
+            'allowed_hostnames' => [], // v3, empty: the domain of this site
+            'hide_badge' => true, // v3, the required notice is then shown under each form
             'language' => 'en',
             'disable_submit' => true,
             'allowlisted_ips' => [],
@@ -245,6 +256,26 @@ class Feature extends FeatureBase
                 $settings['enabled_forms'][$form] = (bool) $enabled;
             }
         }
+        // v3 minimum scores, allowed domains and badge
+        if (isset($settings['action_thresholds'])) {
+            $thresholds = [];
+            foreach ((array) $settings['action_thresholds'] as $action => $minimum) {
+                $thresholds[sanitize_key($action)] = min(1, max(0, (float) $minimum));
+            }
+            $settings['action_thresholds'] = $thresholds;
+        }
+        if (isset($settings['allowed_hostnames'])) {
+            $hosts = $settings['allowed_hostnames'];
+            $hosts = is_array($hosts) ? $hosts : preg_split('/[\s,]+/', (string) $hosts);
+            $settings['allowed_hostnames'] = array_values(array_filter(array_map(function ($host) {
+                $host = strtolower(trim((string) $host));
+                return preg_match('/^[a-z0-9.-]+$/', $host) ? $host : '';
+            }, $hosts)));
+        }
+        if (isset($settings['hide_badge'])) {
+            $settings['hide_badge'] = !empty($settings['hide_badge']);
+        }
+
         // Keep only real error messages (older saves stored unrelated settings here)
         if (isset($settings['error_messages']) && is_array($settings['error_messages'])) {
             $settings['error_messages'] = array_intersect_key($settings['error_messages'], array_flip(self::ERROR_MESSAGE_KEYS));
@@ -357,8 +388,9 @@ class Feature extends FeatureBase
         }
 
         try {
-            // Skip verification for already authenticated users
-            if ($user instanceof \WP_User) {
+            // Skip verification for already authenticated users, except for the WordPress login
+            // form: it carries a token, and a correct password must not bypass the check.
+            if ($user instanceof \WP_User && !$this->is_core_login_form()) {
                 return $user;
             }
 
@@ -373,6 +405,14 @@ class Feature extends FeatureBase
         } catch (\Exception $e) {
             return new \WP_Error('recaptcha_error', $e->getMessage());
         }
+    }
+
+    /**
+     * Was the form of wp-login.php posted? Other login forms may not carry a token.
+     */
+    private function is_core_login_form(): bool
+    {
+        return ($GLOBALS['pagenow'] ?? '') === 'wp-login.php' && isset($_POST['log']);
     }
 
     /**
@@ -714,6 +754,9 @@ class Feature extends FeatureBase
                     esc_attr($version),
                     esc_attr($settings['score_threshold'])
                 );
+                if (!empty($settings['hide_badge'])) {
+                    $this->render_notice();
+                }
                 break;
                 
             case 'invisible':
@@ -728,6 +771,29 @@ class Feature extends FeatureBase
         }
     }
 
+
+    /**
+     * Google allows hiding the badge when this notice is shown next to the protected form
+     */
+    private function render_notice(): void
+    {
+        static $style_printed = false;
+
+        if (!$style_printed) {
+            $style_printed = true;
+            echo '<style>.grecaptcha-badge{visibility:hidden}.cobra-recaptcha-notice{font-size:12px;line-height:1.4;opacity:.75;margin:8px 0}</style>';
+        }
+
+        $link = '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>';
+        echo '<p class="cobra-recaptcha-notice">';
+        printf(
+            /* translators: 1: Privacy Policy link, 2: Terms of Service link */
+            esc_html__('This site is protected by reCAPTCHA; the Google %1$s and %2$s apply.', 'cobra-ai'),
+            sprintf($link, 'https://policies.google.com/privacy', esc_html_x('Privacy Policy', 'reCAPTCHA notice', 'cobra-ai')),
+            sprintf($link, 'https://policies.google.com/terms', esc_html_x('Terms of Service', 'reCAPTCHA notice', 'cobra-ai'))
+        );
+        echo '</p>';
+    }
 
     /**
      * Add these methods to your Feature class

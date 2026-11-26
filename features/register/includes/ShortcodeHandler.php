@@ -231,7 +231,7 @@ class ShortcodeHandler
         if ($this->should_verify_recaptcha()) {
             $recaptcha_response = $this->verify_recaptcha('cobra_login');
             if (is_wp_error($recaptcha_response)) {
-                $this->set_error_message(__('reCAPTCHA verification failed.', 'cobra-ai'));
+                $this->set_error_message($recaptcha_response->get_error_message());
                 $this->redirect_back();
             }
         }
@@ -318,7 +318,7 @@ class ShortcodeHandler
         if ($this->should_verify_recaptcha()) {
             $recaptcha_response = $this->verify_recaptcha('register');
             if (is_wp_error($recaptcha_response)) {
-                $this->set_error_message(__('reCAPTCHA verification failed.', 'cobra-ai'));
+                $this->set_error_message($recaptcha_response->get_error_message());
                 $this->redirect_back();
             }
         }

@@ -18,6 +18,21 @@ class RecaptchaVerifier {
      * Verification endpoint
      */
     private const VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
+
+    /** Same form, different action names */
+    private const ACTION_ALIASES = [
+        'cobra_login' => 'login',
+        'lostpassword' => 'forgot_password',
+        'cobra_contact_form_submit' => 'contact',
+        'contact_form' => 'contact',
+        'comments' => 'comment'
+    ];
+
+    /** Errors that come from the site configuration, not from the visitor */
+    private const CONFIGURATION_ERRORS = ['missing-input-secret', 'invalid-input-secret', 'bad-request'];
+
+    /** Google refuses tokens after 2 minutes; the margin covers server clock differences */
+    private const MAX_TOKEN_AGE = 150;
     
     /**
      * Outcome of the tokens already checked in this request: true, or the refusal message.
@@ -71,22 +86,46 @@ class RecaptchaVerifier {
             ];
 
             // Make API request
-            $result = $this->make_verification_request($verify_data);
+            $name = self::ACTION_ALIASES[$action] ?? $action;
+            $v3 = $settings['version'] === 'v3';
 
-           
-            // Check if verification was successful
-            if (empty($result['success'])) {
-                throw new \Exception($this->get_error_from_codes($result['error-codes'] ?? []));
+            try {
+                $result = $this->make_verification_request($verify_data);
+            } catch (\Exception $e) {
+                $this->let_through_or_refuse($name, $e->getMessage());
+                $result = null;
             }
 
-            // For v3, verify score
-            if ($settings['version'] === 'v3') {
-                if (empty($result['action']) || $result['action'] !== $action) {
-                    throw new \Exception($this->get_error_message('invalid_action'));
+            if ($result !== null && empty($result['success'])) {
+                $codes = (array) ($result['error-codes'] ?? []);
+
+                if (array_intersect($codes, self::CONFIGURATION_ERRORS)) {
+                    // A wrong key must not lock everybody out of the login forms
+                    $this->let_through_or_refuse($name, implode(', ', $codes));
+                } else {
+                    $this->record($name, null, 'refused: ' . implode(', ', $codes));
+                    throw new \Exception($v3 ? $this->get_error_message('security_check_failed') : $this->get_error_from_codes($codes));
+                }
+            } elseif ($result !== null && $v3) {
+                // For v3: action, domain, age and score
+                $score = isset($result['score']) ? (float) $result['score'] : null;
+                $reason = '';
+
+                if (($result['action'] ?? '') !== $action) {
+                    $reason = 'action';
+                } elseif (!in_array(strtolower((string) ($result['hostname'] ?? '')), $this->allowed_hostnames($settings), true)) {
+                    $reason = 'hostname';
+                } elseif (empty($result['challenge_ts']) || time() - (int) strtotime((string) $result['challenge_ts']) > self::MAX_TOKEN_AGE) {
+                    $reason = 'expired';
+                } elseif ($score === null || $score < $this->minimum_score($settings, $name)) {
+                    $reason = 'score';
                 }
 
-                if (!isset($result['score']) || (float) $result['score'] < (float) ($settings['score_threshold'] ?? 0.5)) {
-                    throw new \Exception($this->get_error_message('low_score'));
+                // Scores are recorded (never the token) so the minimums can be adjusted
+                $this->record($name, $score, $reason === '' ? 'accepted' : 'refused: ' . $reason);
+
+                if ($reason !== '') {
+                    throw new \Exception($this->get_error_message('security_check_failed'));
                 }
             }
 
@@ -107,6 +146,61 @@ class RecaptchaVerifier {
             ]);
 
             throw $e;
+        }
+    }
+
+    /**
+     * Google cannot answer: the login and password reset forms stay usable (login attempts
+     * are limited elsewhere and a reset link is already secret), the others are refused.
+     *
+     * @throws \Exception when the action is not allowed through
+     */
+    private function let_through_or_refuse(string $action, string $cause): void
+    {
+        $open = (array) apply_filters('cobra_recaptcha_fail_open_actions', ['login', 'reset_password']);
+        $allowed = in_array($action, $open, true);
+
+        if (method_exists($this->feature, 'log')) {
+            $this->feature->log('warning', 'reCAPTCHA unavailable', [
+                'action' => $action,
+                'allowed' => $allowed,
+                'cause' => $cause
+            ]);
+        }
+
+        if (!$allowed) {
+            throw new \Exception($this->get_error_message('unavailable'));
+        }
+    }
+
+    private function allowed_hostnames(array $settings): array
+    {
+        $hosts = array_filter((array) ($settings['allowed_hostnames'] ?? []));
+
+        if (!$hosts) {
+            foreach ([home_url(), site_url()] as $url) {
+                $host = (string) wp_parse_url($url, PHP_URL_HOST);
+                $bare = preg_replace('/^www\./', '', $host);
+                array_push($hosts, $host, $bare, 'www.' . $bare);
+            }
+        }
+
+        return array_map('strtolower', (array) apply_filters('cobra_recaptcha_allowed_hostnames', array_values(array_unique($hosts))));
+    }
+
+    private function minimum_score(array $settings, string $action): float
+    {
+        return (float) ($settings['action_thresholds'][$action] ?? $settings['score_threshold'] ?? 0.5);
+    }
+
+    private function record(string $action, ?float $score, string $outcome): void
+    {
+        if (method_exists($this->feature, 'log')) {
+            $this->feature->log('info', 'reCAPTCHA check', [
+                'action' => $action,
+                'score' => $score,
+                'outcome' => $outcome
+            ]);
         }
     }
 
@@ -133,13 +227,17 @@ class RecaptchaVerifier {
             throw new \Exception($response->get_error_message());
         }
 
+        if ((int) wp_remote_retrieve_response_code($response) >= 500) {
+            throw new \Exception('Verification server error');
+        }
+
         // Get response body
         $body = wp_remote_retrieve_body($response);
 
         // Decode JSON response
         $result = json_decode($body, true);
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($result)) {
             throw new \Exception('Invalid response from verification server');
         }
 
@@ -215,7 +313,9 @@ class RecaptchaVerifier {
             'timeout_or_duplicate' => __('The response is no longer valid: either is too old or has been used previously.', 'cobra-ai'),
             'invalid_action' => __('The action name does not match.', 'cobra-ai'),
             'low_score' => __('The verification score is too low.', 'cobra-ai'),
-            'unknown_error' => __('An unknown error occurred.', 'cobra-ai')
+            'unknown_error' => __('An unknown error occurred.', 'cobra-ai'),
+            'security_check_failed' => __('Security check failed. Please try again or contact us.', 'cobra-ai'),
+            'unavailable' => __('Security check unavailable. Please try again in a moment.', 'cobra-ai')
         ];
 
         return $defaults[$code] ?? $defaults['unknown_error'];

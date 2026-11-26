@@ -7208,3 +7208,38 @@ msgid "year"
 msgid_plural "years"
 msgstr[0] "an"
 msgstr[1] "ans"
+
+msgid "Security check failed. Please try again or contact us."
+msgstr "Vérification de sécurité échouée. Réessayez ou contactez-nous."
+
+msgid "Security check unavailable. Please try again in a moment."
+msgstr "Vérification de sécurité indisponible. Réessayez dans un instant."
+
+msgid "This site is protected by reCAPTCHA; the Google %1$s and %2$s apply."
+msgstr "Ce site est protégé par reCAPTCHA ; les %1$s et %2$s de Google s’appliquent."
+
+msgctxt "reCAPTCHA notice"
+msgid "Privacy Policy"
+msgstr "Règles de confidentialité"
+
+msgctxt "reCAPTCHA notice"
+msgid "Terms of Service"
+msgstr "Conditions d’utilisation"
+
+msgid "Minimum score per action"
+msgstr "Score minimum par action"
+
+msgid "The score threshold above applies to the actions not listed here."
+msgstr "Le seuil ci-dessus s’applique aux actions non listées ici."
+
+msgid "Allowed domains"
+msgstr "Domaines autorisés"
+
+msgid "One domain per line. Empty: the domain of this site."
+msgstr "Un domaine par ligne. Vide : le domaine de ce site."
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Hide the reCAPTCHA badge and show the required notice under each protected form"
+msgstr "Masquer le badge reCAPTCHA et afficher la mention obligatoire sous chaque formulaire protégé"
