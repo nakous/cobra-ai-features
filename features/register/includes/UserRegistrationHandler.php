@@ -17,12 +17,26 @@ class UserRegistrationHandler
     private $email_handler;
 
     /**
+     * True while an account coming from a web registration form (this feature's forms
+     * or wp-login.php) is being created.
+     */
+    private static $from_web_form = false;
+
+    /**
      * Constructor
      */
     public function __construct($feature)
     {
         $this->feature = $feature;
         $this->email_handler = new EmailHandler($feature);
+    }
+
+    /**
+     * Mark the account about to be created as coming from a web registration form
+     */
+    public static function mark_web_registration(): void
+    {
+        self::$from_web_form = true;
     }
 
     /**
@@ -38,6 +52,15 @@ class UserRegistrationHandler
             $user = get_user_by('id', $user_id);
             // checl meta cobra_google_registered if === 1 and exist
             $cobra_google_registered = get_user_meta($user_id, 'cobra_google_registered', true);
+
+            // Accounts created by an API, a mobile app, an import or an administrator keep
+            // their role and receive no verification e-mail from this feature.
+            $should_handle = self::$from_web_form || $cobra_google_registered === "1";
+            self::$from_web_form = false; // the mark is valid for one account only
+            if (!apply_filters('cobra_register_should_handle', $should_handle, $user_id)) {
+                return;
+            }
+
             if ($cobra_google_registered === "1") {
                 $user->set_role('subscriber');
                 update_user_meta($user_id, '_email_verified', true);
@@ -210,11 +233,16 @@ class UserRegistrationHandler
         }
 
         // Create user
-        $user_id = wp_create_user(
-            $data['username'],
-            $data['password'],
-            $data['email']
-        );
+        self::$from_web_form = true;
+        try {
+            $user_id = wp_create_user(
+                $data['username'],
+                $data['password'],
+                $data['email']
+            );
+        } finally {
+            self::$from_web_form = false;
+        }
 
         // update option user 
         // not Show Toolbar when viewing site fpr user

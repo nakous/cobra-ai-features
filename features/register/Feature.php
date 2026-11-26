@@ -190,6 +190,7 @@ class Feature extends FeatureBase
         // Add admin scripts for users page
         add_action('admin_enqueue_scripts', [$this, 'enqueue_users_admin_scripts']);
         // User management
+        add_action('register_post', [UserRegistrationHandler::class, 'mark_web_registration']);
         add_action('user_register', [$this->registration, 'handle_registration']);
         add_action('wp_logout', [$this->registration, 'handle_logout']);
 
