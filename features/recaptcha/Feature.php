@@ -7,6 +7,12 @@ use CobraAI\Features\Recaptcha\Includes\RecaptchaHandler;
 
 class Feature extends FeatureBase
 {
+    private const ERROR_MESSAGE_KEYS = [
+        'missing_input_secret', 'invalid_input_secret', 'missing_input_response', 'invalid_input_response',
+        'bad_request', 'timeout_or_duplicate', 'invalid_action', 'low_score', 'unknown_error',
+        'security_check_failed', 'unavailable'
+    ];
+
     protected string $feature_id = 'recaptcha';
     protected string $name = 'Google reCAPTCHA';
     protected string $description = 'Add Google reCAPTCHA protection to various WordPress forms';
@@ -231,6 +237,11 @@ class Feature extends FeatureBase
                 $settings['enabled_forms'][$form] = (bool) $enabled;
             }
         }
+        // Keep only real error messages (older saves stored unrelated settings here)
+        if (isset($settings['error_messages']) && is_array($settings['error_messages'])) {
+            $settings['error_messages'] = array_intersect_key($settings['error_messages'], array_flip(self::ERROR_MESSAGE_KEYS));
+        }
+
         // Store validation errors
         if (!empty($errors)) {
            
