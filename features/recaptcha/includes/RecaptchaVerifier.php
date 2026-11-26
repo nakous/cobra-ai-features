@@ -20,6 +20,12 @@ class RecaptchaVerifier {
     private const VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
     
     /**
+     * Outcome of the tokens already checked in this request: true, or the refusal message.
+     * A token is single-use, so checking it a second time would always fail.
+     */
+    private static array $checked = [];
+
+    /**
      * Constructor
      */
     public function __construct($feature) {
@@ -35,6 +41,15 @@ class RecaptchaVerifier {
      * @throws \Exception If verification fails
      */
     public function verify_response(string $response, string $action = ''): bool {
+        $key = $response === '' ? '' : md5($response . '|' . $action);
+
+        if ($key !== '' && isset(self::$checked[$key])) {
+            if (self::$checked[$key] !== true) {
+                throw new \Exception(self::$checked[$key]);
+            }
+            return true;
+        }
+
         try {
             // Get settings
             $settings = $this->feature->get_settings();
@@ -75,9 +90,16 @@ class RecaptchaVerifier {
                 }
             }
 
+            if ($key !== '') {
+                self::$checked[$key] = true;
+            }
             return true;
 
         } catch (\Exception $e) {
+            if ($key !== '') {
+                self::$checked[$key] = $e->getMessage();
+            }
+
             // Log error
             $this->log_error('Verification failed: ' . $e->getMessage(), [
                 'action' => $action,

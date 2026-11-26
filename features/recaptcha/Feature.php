@@ -13,6 +13,9 @@ class Feature extends FeatureBase
         'security_check_failed', 'unavailable'
     ];
 
+    /** The feature can be built twice in a request (admin feature list): hook it once. */
+    private static bool $hooks_registered = false;
+
     protected string $feature_id = 'recaptcha';
     protected string $name = 'Google reCAPTCHA';
     protected string $description = 'Add Google reCAPTCHA protection to various WordPress forms';
@@ -66,6 +69,12 @@ class Feature extends FeatureBase
         require_once __DIR__ . '/includes/RecaptchaVerifier.php';
         // Initialize handler
         $this->handler = new RecaptchaHandler($this);
+
+        if (self::$hooks_registered) {
+            return;
+        }
+        self::$hooks_registered = true;
+
         // Register actions for different forms
         add_action('login_form', [$this, 'add_to_login_form']);
         add_action('register_form', [$this, 'add_to_register_form']);
