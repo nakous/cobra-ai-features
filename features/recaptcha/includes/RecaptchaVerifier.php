@@ -20,11 +20,6 @@ class RecaptchaVerifier {
     private const VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
     
     /**
-     * Performance optimization - cached client IP
-     */
-    private ?string $cached_client_ip = null;
-
-    /**
      * Constructor
      */
     public function __construct($feature) {
@@ -57,7 +52,7 @@ class RecaptchaVerifier {
             $verify_data = [
                 'secret' => $settings['secret_key'],
                 'response' => $response,
-                'remoteip' => $this->get_client_ip()
+                'remoteip' => ClientIp::get()
             ];
 
             // Make API request
@@ -86,7 +81,7 @@ class RecaptchaVerifier {
             // Log error
             $this->log_error('Verification failed: ' . $e->getMessage(), [
                 'action' => $action,
-                'ip' => $this->get_client_ip()
+                'ip' => ClientIp::get()
             ]);
 
             throw $e;
@@ -146,7 +141,7 @@ class RecaptchaVerifier {
                 $logs_table,
                 [
                     'form_type' => $action,
-                    'ip_address' => $this->get_client_ip(),
+                    'ip_address' => ClientIp::get(),
                     'verification_status' => !empty($result['success']),
                     'error_code' => isset($result['error-codes']) ? implode(',', $result['error-codes']) : null,
                     'created_at' => current_time('mysql')
@@ -205,36 +200,6 @@ class RecaptchaVerifier {
     }
 
     /**
-     * Get client IP address (cached)
-     */
-    private function get_client_ip(): string {
-        if ($this->cached_client_ip !== null) {
-            return $this->cached_client_ip;
-        }
-        
-        static $ip_headers = [
-            'HTTP_CLIENT_IP',
-            'HTTP_X_FORWARDED_FOR',
-            'HTTP_X_FORWARDED',
-            'HTTP_X_CLUSTER_CLIENT_IP',
-            'HTTP_FORWARDED_FOR',
-            'HTTP_FORWARDED',
-            'REMOTE_ADDR'
-        ];
-
-        foreach ($ip_headers as $header) {
-            if (!empty($_SERVER[$header])) {
-                $ip = trim(explode(',', $_SERVER[$header])[0]);
-                if (filter_var($ip, FILTER_VALIDATE_IP)) {
-                    return $this->cached_client_ip = $ip;
-                }
-            }
-        }
-
-        return $this->cached_client_ip = '';
-    }
-
-    /**
      * Log error
      */
     private function log_error(string $message, array $context = []): void {
@@ -287,7 +252,7 @@ class RecaptchaVerifier {
             $result = $this->make_verification_request([
                 'secret' => $secret_key,
                 'response' => 'test',
-                'remoteip' => $this->get_client_ip()
+                'remoteip' => ClientIp::get()
             ]);
 
             // Expected to fail but should get valid error codes

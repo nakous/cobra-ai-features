@@ -24,7 +24,6 @@ class Feature extends FeatureBase
      * Performance optimizations - cached values
      */
     private ?array $cached_settings = null;
-    private ?string $cached_client_ip = null;
     private ?bool $cached_ip_allowlisted = null;
     private ?bool $cached_ready_status = null;
     /**
@@ -56,6 +55,7 @@ class Feature extends FeatureBase
         ];
        
         // Initialize components
+        require_once __DIR__ . '/includes/ClientIp.php';
         require_once __DIR__ . '/includes/RecaptchaHandler.php';
         require_once __DIR__ . '/includes/RecaptchaVerifier.php';
         // Initialize handler
@@ -558,14 +558,7 @@ class Feature extends FeatureBase
             return $this->cached_ip_allowlisted = false;
         }
 
-        $client_ip = $this->get_client_ip();
-
-        // Convert string to array if necessary
-        if (is_string($allowlisted_ips)) {
-            $allowlisted_ips = array_filter(array_map('trim', explode("\n", $allowlisted_ips)));
-        }
-
-        return $this->cached_ip_allowlisted = in_array($client_ip, $allowlisted_ips);
+        return $this->cached_ip_allowlisted = Includes\ClientIp::is_allowlisted($allowlisted_ips);
     }
 
     /**
@@ -573,30 +566,7 @@ class Feature extends FeatureBase
      */
     protected function get_client_ip(): string
     {
-        if ($this->cached_client_ip !== null) {
-            return $this->cached_client_ip;
-        }
-
-        static $ip_headers = [
-            'HTTP_CLIENT_IP',
-            'HTTP_X_FORWARDED_FOR',
-            'HTTP_X_FORWARDED',
-            'HTTP_X_CLUSTER_CLIENT_IP',
-            'HTTP_FORWARDED_FOR',
-            'HTTP_FORWARDED',
-            'REMOTE_ADDR'
-        ];
-
-        foreach ($ip_headers as $header) {
-            if (!empty($_SERVER[$header])) {
-                $ip = trim(explode(',', $_SERVER[$header])[0]);
-                if (filter_var($ip, FILTER_VALIDATE_IP)) {
-                    return $this->cached_client_ip = $ip;
-                }
-            }
-        }
-
-        return $this->cached_client_ip = '';
+        return Includes\ClientIp::get();
     }
 
     /**
@@ -921,7 +891,6 @@ class Feature extends FeatureBase
     public function clear_cache(): void
     {
         $this->cached_settings = null;
-        $this->cached_client_ip = null;
         $this->cached_ip_allowlisted = null;
         $this->cached_ready_status = null;
     }

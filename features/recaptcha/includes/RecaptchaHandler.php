@@ -233,36 +233,8 @@ class RecaptchaHandler {
      */
     private function is_ip_allowlisted(): bool {
         $settings = $this->feature->get_settings();
-        $client_ip = $this->get_client_ip();
 
-        return !empty($settings['allowlisted_ips']) && 
-               in_array($client_ip, $settings['allowlisted_ips']);
-    }
-
-    /**
-     * Get client IP address
-     */
-    private function get_client_ip(): string {
-        $ip_headers = [
-            'HTTP_CLIENT_IP',
-            'HTTP_X_FORWARDED_FOR',
-            'HTTP_X_FORWARDED',
-            'HTTP_X_CLUSTER_CLIENT_IP',
-            'HTTP_FORWARDED_FOR',
-            'HTTP_FORWARDED',
-            'REMOTE_ADDR'
-        ];
-
-        foreach ($ip_headers as $header) {
-            if (!empty($_SERVER[$header])) {
-                $ip = trim(explode(',', $_SERVER[$header])[0]);
-                if (filter_var($ip, FILTER_VALIDATE_IP)) {
-                    return $ip;
-                }
-            }
-        }
-
-        return '';
+        return !empty($settings['allowlisted_ips']) && ClientIp::is_allowlisted($settings['allowlisted_ips']);
     }
 
     /**
