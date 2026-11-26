@@ -299,7 +299,7 @@ class Feature extends FeatureBase
      */
     public function validate_registration($errors, $sanitized_user_login, $user_email): \WP_Error
     {
-        if (!$this->is_ready() || empty($this->get_settings('enabled_forms')['register'])) {
+        if (!$this->is_ready() || empty($this->get_settings('enabled_forms')['register']) || !$this->is_web_form_request()) {
             return $errors;
         }
 
@@ -332,6 +332,11 @@ class Feature extends FeatureBase
             return $user;
         }
 
+        // No form was submitted (API client, empty credentials): there is no token to check.
+        if (!$this->is_web_form_request() || (empty($username) && empty($password))) {
+            return $user;
+        }
+
         try {
             // Skip verification for already authenticated users
             if ($user instanceof \WP_User) {
@@ -357,6 +362,11 @@ class Feature extends FeatureBase
     public function validate_lostpassword($errors)
     {
         if (!$this->is_ready() || empty($this->get_settings('enabled_forms')['lostpassword'])) {
+            return;
+        }
+
+        // API calls, WP-CLI, and reset links sent by an administrator from the users screen.
+        if (!$this->is_web_form_request() || current_user_can('edit_users')) {
             return;
         }
 
@@ -439,6 +449,22 @@ class Feature extends FeatureBase
                 ['response' => 403, 'back_link' => true]
             );
         }
+    }
+
+    /**
+     * reCAPTCHA only protects web forms. REST and XML-RPC calls, WP-CLI, cron and requests
+     * that did not post a form cannot carry a token and must not be blocked.
+     * A site can change the answer with the cobra_recaptcha_is_web_form_request filter.
+     */
+    private function is_web_form_request(): bool
+    {
+        $is_web_form = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+            && !(defined('REST_REQUEST') && REST_REQUEST)
+            && !(defined('XMLRPC_REQUEST') && XMLRPC_REQUEST)
+            && !(defined('WP_CLI') && WP_CLI)
+            && !wp_doing_cron();
+
+        return (bool) apply_filters('cobra_recaptcha_is_web_form_request', $is_web_form);
     }
 
     /**
