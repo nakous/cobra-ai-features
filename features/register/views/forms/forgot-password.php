@@ -16,7 +16,7 @@ defined('ABSPATH') || exit;
 
     <?php if ($success): ?>
         <div class="cobra-message success">
-            <p><?php _e('Password reset instructions have been sent to your email address.', 'cobra-ai'); ?></p>
+            <p><?php _e('If an account exists for these details, password reset instructions have been sent by email.', 'cobra-ai'); ?></p>
             <?php if ($this->get_page_url('login')): ?>
                 <p>
                     <a href="<?php echo esc_url($this->get_page_url('login')); ?>">

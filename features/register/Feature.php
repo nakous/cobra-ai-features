@@ -63,6 +63,7 @@ class Feature extends FeatureBase
         require_once __DIR__ . '/includes/UserRegistrationHandler.php';
         require_once __DIR__ . '/includes/EmailHandler.php';
         require_once __DIR__ . '/includes/ShortcodeHandler.php';
+        require_once __DIR__ . '/includes/LoginProtection.php';
 
         // Initialize components
         $this->init_components();
@@ -227,6 +228,8 @@ class Feature extends FeatureBase
         // Add admin scripts for users page
         add_action('admin_enqueue_scripts', [$this, 'enqueue_users_admin_scripts']);
         // User management
+        (new LoginProtection())->hooks(); // web login forms only
+
         add_action('register_post', [UserRegistrationHandler::class, 'mark_web_registration']);
         add_action('user_register', [$this->registration, 'handle_registration']);
         add_action('wp_logout', [$this->registration, 'handle_logout']);

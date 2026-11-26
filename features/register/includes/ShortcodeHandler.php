@@ -265,10 +265,12 @@ class ShortcodeHandler
         // reCAPTCHA was already verified above (single-use token): tell the reCAPTCHA
         // feature not to verify it again on the 'authenticate' hook.
         add_filter('cobra_recaptcha_skip_native_login', '__return_true');
+        LoginProtection::mark_own_form();
         $user = wp_signon($credentials);
 
         if (is_wp_error($user)) {
-            $this->set_error_message($user->get_error_message());
+            // Same message for an unknown account and a wrong password
+            $this->set_error_message(LoginProtection::public_message($user));
             $this->redirect_back();
         }
 
@@ -602,9 +604,9 @@ class ShortcodeHandler
             $user = get_user_by('login', $user_login);
         }
 
+        // Same answer whether the account exists or not
         if (!$user) {
-            $errors->add('invalid_email', __('There is no user registered with that email address.', 'cobra-ai'));
-            return [$errors, false];
+            return [new \WP_Error(), true];
         }
 
         // Generate reset key and send email

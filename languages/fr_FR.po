@@ -7243,3 +7243,12 @@ msgstr "Badge"
 
 msgid "Hide the reCAPTCHA badge and show the required notice under each protected form"
 msgstr "Masquer le badge reCAPTCHA et afficher la mention obligatoire sous chaque formulaire protégé"
+
+msgid "Too many attempts. Please try again in %d minutes."
+msgstr "Trop de tentatives. Réessayez dans %d minutes."
+
+msgid "Incorrect username or password."
+msgstr "Identifiant ou mot de passe incorrect."
+
+msgid "If an account exists for these details, password reset instructions have been sent by email."
+msgstr "Si un compte correspond, les instructions de réinitialisation ont été envoyées par e-mail."
