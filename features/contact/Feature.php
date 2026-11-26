@@ -90,6 +90,15 @@ class Feature extends FeatureBase
 
     }
 
+    /**
+     * The public.css / public.js files of this feature are empty: only jQuery, used by the
+     * inline script of the form, has to be there before the form runs.
+     */
+    public function enqueue_assets(): void
+    {
+        wp_enqueue_script('jquery');
+    }
+
     protected function register_shortcodes(): void
     {
         add_shortcode('cobra_contact_form', [$this, 'render_contact_form_shortcode']);

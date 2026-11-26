@@ -287,6 +287,7 @@ class ShortcodeHandler
      */
     public function login_form($atts = []): string
     {
+        $this->feature->load_assets();
 
         if (is_user_logged_in()) {
             return $this->get_logged_in_message();
@@ -363,6 +364,7 @@ class ShortcodeHandler
      */
     public function register_form($atts = []): string
     {
+        $this->feature->load_assets();
         // Get current user
         $current_user = wp_get_current_user();
 
@@ -408,6 +410,7 @@ class ShortcodeHandler
      */
     public function forgot_password_form($atts = []): string
     {
+        $this->feature->load_assets();
         // If user is logged in, show message
         if (is_user_logged_in()) {
             if (current_user_can('edit_users')) {
@@ -442,6 +445,7 @@ class ShortcodeHandler
      */
     public function reset_password_form($atts = []): string
     {
+        $this->feature->load_assets();
         // if (is_user_logged_in()) {
         //     wp_redirect($this->get_page_url('account'));
         //     exit;
@@ -472,6 +476,7 @@ class ShortcodeHandler
      */
     public function account_form($atts = []): string
     {
+        $this->feature->load_assets();
         // If user is not logged in, show login message
         if (!is_user_logged_in()) {
             return sprintf(
@@ -526,6 +531,7 @@ class ShortcodeHandler
      */
     public function logout_link($atts = []): string
     {
+        $this->feature->load_assets();
         if (!is_user_logged_in()) {
             return '';
         }
@@ -548,6 +554,7 @@ class ShortcodeHandler
      */
     public function confirm_registration($atts = []): string
     {
+        $this->feature->load_assets();
         $message = '';
 
         if (isset($_GET['verified']) && $_GET['verified'] === '1') {

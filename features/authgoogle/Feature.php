@@ -135,6 +135,17 @@ class Feature extends FeatureBase
             return;
         }
 
+        // Pages with a login form only (a button printed elsewhere loads them when rendered)
+        if (current_filter() === 'wp_enqueue_scripts' && !$this->page_shows_google_button()) {
+            return;
+        }
+
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+
         // Enqueue Google API client
         wp_enqueue_script(
             'google-api-client',
@@ -181,6 +192,30 @@ class Feature extends FeatureBase
         ]);
     }
 
+    private function page_shows_google_button(): bool
+    {
+        $found = false;
+        $post = is_singular() ? get_queried_object() : null;
+
+        if ($post instanceof \WP_Post) {
+            foreach (['cobra_google_login', 'cobra_login', 'cobra_register'] as $tag) {
+                if (has_shortcode($post->post_content, $tag)) {
+                    $found = true;
+                    break;
+                }
+            }
+        }
+
+        return (bool) apply_filters('cobra_google_load_assets', $found);
+    }
+
+    /**
+     * The generic public.css / public.js loading of the base class is not used here.
+     */
+    public function enqueue_assets(): void
+    {
+    }
+
     /**
      * Register REST API routes
      */
@@ -217,6 +252,8 @@ class Feature extends FeatureBase
      */
     public function get_google_login_button_html(): string
     {
+        $this->enqueue_google_assets();
+
         $button_text = $this->get_settings('login.button_text', __('Login with Google', 'cobra-ai'));
         
         ob_start();

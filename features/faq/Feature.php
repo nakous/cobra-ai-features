@@ -90,7 +90,6 @@ class Feature extends FeatureBase
         // $this->log('info', 'Initializing Stripe Subscription feature');
         
         parent::init_hooks();
-        add_action('wp_enqueue_scripts', [$this, 'enqueue_assets_param']);
         add_action('init', [$this, 'register_post_type']);
         add_action('init', [$this, 'register_taxonomy']);
         add_action('init', [$this, 'add_rewrite_rules']);
@@ -360,6 +359,8 @@ class Feature extends FeatureBase
 
     public function render_faq_shortcode($atts): string
     {
+        $this->load_assets();
+
         // Merge attributes with defaults
         $atts = shortcode_atts([
             // 'category' => '',
@@ -671,6 +672,31 @@ class Feature extends FeatureBase
     {
         $columns['views'] = 'views';
         return $columns;
+    }
+
+    public function enqueue_assets(): void
+    {
+        $post = is_singular() ? get_queried_object() : null;
+        $found = is_singular($this->post_type)
+            || is_post_type_archive($this->post_type)
+            || is_tax($this->taxonomy)
+            || ($post instanceof \WP_Post && has_shortcode($post->post_content, 'cobra_faq'));
+
+        // FAQ pages and pages with the shortcode only
+        if (apply_filters('cobra_faq_load_assets', $found)) {
+            $this->load_assets();
+        }
+    }
+
+    public function load_assets(): void
+    {
+        static $loaded = false;
+
+        if (!$loaded) {
+            $loaded = true;
+            parent::enqueue_assets();
+            $this->enqueue_assets_param();
+        }
     }
 
     public function enqueue_assets_param(): void

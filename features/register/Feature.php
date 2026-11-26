@@ -146,6 +146,43 @@ class Feature extends FeatureBase
     }
 
     /**
+     * Load the form assets only on pages that show one of the forms. A form printed
+     * somewhere else (theme, widget) loads them when it is rendered.
+     */
+    public function enqueue_assets(): void
+    {
+        // The inline scripts of the forms need jQuery before they run, wherever the form is printed
+        wp_enqueue_script('jquery');
+
+        $found = false;
+        $post = is_singular() ? get_queried_object() : null;
+
+        if ($post instanceof \WP_Post) {
+            foreach (['cobra_login', 'cobra_register', 'cobra_forgot_password', 'cobra_reset_password',
+                'cobra_account', 'cobra_logout', 'cobra_confirm_registration'] as $tag) {
+                if (has_shortcode($post->post_content, $tag)) {
+                    $found = true;
+                    break;
+                }
+            }
+        }
+
+        if (apply_filters('cobra_register_load_assets', $found)) {
+            $this->load_assets();
+        }
+    }
+
+    public function load_assets(): void
+    {
+        static $loaded = false;
+
+        if (!$loaded) {
+            $loaded = true;
+            parent::enqueue_assets();
+        }
+    }
+
+    /**
      * Register shortcodes
      */
     public function register_shortcodes(): void

@@ -89,9 +89,8 @@ class Feature extends FeatureBase
         add_filter('preprocess_comment', [$this, 'validate_comment']);
         add_filter('password_protected_auth', [$this, 'validate_protected_post']);
 
-        // Enqueue scripts
-        add_action('wp_enqueue_scripts', [$this, 'enqueue_recaptcha']);
-        add_action('login_enqueue_scripts', [$this, 'enqueue_recaptcha']);
+        // Scripts are loaded when a protected form is printed (see render_recaptcha)
+        add_action('wp_enqueue_scripts', [$this, 'maybe_enqueue_everywhere']);
 
         // AJAX handlers for verification
         add_action('wp_ajax_verify_recaptcha', [$this->handler, 'ajax_verify_recaptcha']);
@@ -590,6 +589,24 @@ class Feature extends FeatureBase
     }
 
     /**
+     * Custom forms are not printed by this plugin: they need the scripts on every page.
+     * A site can force it with the cobra_recaptcha_load_everywhere filter.
+     */
+    public function maybe_enqueue_everywhere(): void
+    {
+        if (apply_filters('cobra_recaptcha_load_everywhere', $this->is_form_enabled('custom_form'))) {
+            $this->enqueue_recaptcha();
+        }
+    }
+
+    /**
+     * The public.css / public.js files of this feature are empty: nothing to load.
+     */
+    public function enqueue_assets(): void
+    {
+    }
+
+    /**
      * Enqueue reCAPTCHA scripts (optimized)
      */
     public function enqueue_recaptcha(): void
@@ -660,6 +677,9 @@ class Feature extends FeatureBase
      */
     public function render_recaptcha(string $form_type): void
     {
+        // Printed in the page body: the scripts go to the footer of this page only
+        $this->enqueue_recaptcha();
+
         $settings = $this->get_cached_settings();
         $version = $settings['version'] ?? 'v2';
         $site_key = esc_attr($settings['site_key']);
