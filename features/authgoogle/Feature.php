@@ -492,6 +492,15 @@ class Feature extends FeatureBase
             );
         }
 
+        // Only an address verified by Google may create or open an account
+        if (!filter_var($user_info['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            return new \WP_Error(
+                'email_not_verified',
+                __('Required user information is missing', 'cobra-ai'),
+                ['status' => 403]
+            );
+        }
+
         // Get Google ID and email
         $google_id = sanitize_text_field($user_info['sub']);
         $google_email = sanitize_email($user_info['email']);
@@ -514,6 +523,15 @@ class Feature extends FeatureBase
         $user = get_user_by('email', $google_email);
         
         if ($user) {
+            // Privileged accounts are never linked by e-mail alone: their owner must be signed in
+            if ((user_can($user, 'edit_posts') || user_can($user, 'manage_options')) && get_current_user_id() !== $user->ID) {
+                return new \WP_Error(
+                    'link_forbidden',
+                    __('Required user information is missing', 'cobra-ai'),
+                    ['status' => 403]
+                );
+            }
+
             // User exists by email, link their Google account
             $this->link_google_account($user->ID, $user_info);
             return $user->ID;
