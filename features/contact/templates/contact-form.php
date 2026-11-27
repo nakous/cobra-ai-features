@@ -145,7 +145,7 @@ if ($settings['styling']['include_default_css'] ?? true) {
                 <select name="subject" class="form-control" required>
                     <option value=""><?php echo esc_html($subject_label); ?></option>
                     <?php foreach ($subject_options as $option): ?>
-                        <option value="<?php echo esc_attr(strtolower(str_replace(' ', '-', $option))); ?>">
+                        <option value="<?php echo esc_attr($option); ?>">
                             <?php echo esc_html($option); ?>
                         </option>
                     <?php endforeach; ?>

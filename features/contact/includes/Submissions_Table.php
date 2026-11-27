@@ -59,8 +59,10 @@ class Submissions_Table extends \WP_List_Table {
         switch ($column_name) {
             case 'name':
             case 'email':
-            case 'subject':
                 return esc_html($item[$column_name]);
+            case 'subject':
+                $contact = \CobraAI\cobra_ai()->get_feature('contact');
+                return esc_html($contact ? $contact->subject_label($item[$column_name]) : $item[$column_name]);
             case 'message':
                 return wp_trim_words(esc_html($item[$column_name]), 10);
             case 'status':

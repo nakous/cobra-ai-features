@@ -63,6 +63,11 @@ class Feature extends FeatureBase
         // Admin hooks
         add_action('admin_menu', [$this, 'add_admin_menu']);
         
+        // Account page of the register module: where to write about personal data.
+        add_filter('cobra_register_privacy_contact_url', function ($url) {
+            return $url ?: $this->contact_page_url();
+        });
+
         // AJAX handlers for form submission
         add_action('wp_ajax_cobra_contact_submit', [$this, 'handle_form_submission']);
         add_action('wp_ajax_nopriv_cobra_contact_submit', [$this, 'handle_form_submission']);
@@ -163,7 +168,7 @@ class Feature extends FeatureBase
             echo '<li class="' . esc_attr($status_class) . '">';
             echo '<a href="' . esc_url($view_url) . '">';
             echo '<span class="submission-name">' . esc_html($submission->name) . '</span>';
-            echo '<span class="submission-subject">' . esc_html($submission->subject) . '</span>';
+            echo '<span class="submission-subject">' . esc_html($this->subject_label($submission->subject)) . '</span>';
             echo '<span class="submission-date">' . esc_html(sprintf(__('%s ago', 'cobra-ai'), human_time_diff(strtotime($submission->created_at), current_time('timestamp')))) . '</span>';
             echo '</a>';
             echo '</li>';
@@ -265,7 +270,9 @@ class Feature extends FeatureBase
         if (!$response) {
             return new \WP_Error(
                 'recaptcha_required',
-                __('Please complete the reCAPTCHA verification.', 'cobra-ai')
+                method_exists($recaptcha, 'missing_response_message')
+                    ? $recaptcha->missing_response_message()
+                    : __('Please complete the reCAPTCHA verification.', 'cobra-ai')
             );
         }
 
@@ -291,7 +298,7 @@ class Feature extends FeatureBase
     {
         $atts = shortcode_atts([
             'title' => '',
-            'subject_options' => 'General Inquiry,Technical Support,Billing Question,Feedback',
+            'subject_options' => '',
             'show_subject' => 'yes',
             'submit_button_text' => __('Send Message', 'cobra-ai'),
             'success_message' => __('Thank you! Your message has been sent successfully.', 'cobra-ai'),
@@ -306,8 +313,7 @@ class Feature extends FeatureBase
         $settings = $this->get_settings();
         
         // Convert subject options to array
-        $subject_options = explode(',', $atts['subject_options']);
-        $subject_options = array_map('trim', $subject_options);
+        $subject_options = $this->form_subjects((string) $atts['subject_options']);
         
         // Determine which fields to show
         $show_name = $settings['fields']['show_name'] ?? true;
@@ -330,10 +336,10 @@ class Feature extends FeatureBase
         }
         
         // Get form data
-        $name = isset($_POST['name']) ? sanitize_text_field($_POST['name']) : '';
-        $email = isset($_POST['email']) ? sanitize_email($_POST['email']) : '';
-        $subject = isset($_POST['subject']) ? sanitize_text_field($_POST['subject']) : '';
-        $message = isset($_POST['message']) ? sanitize_textarea_field($_POST['message']) : '';
+        $name = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
+        $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+        $subject = isset($_POST['subject']) ? sanitize_text_field(wp_unslash($_POST['subject'])) : '';
+        $message = isset($_POST['message']) ? sanitize_textarea_field(wp_unslash($_POST['message'])) : '';
         
         // Validate required fields
         $settings = $this->get_settings();
@@ -512,7 +518,7 @@ class Feature extends FeatureBase
         }
         
         $submission_id = isset($_POST['submission_id']) ? absint($_POST['submission_id']) : 0;
-        $response = isset($_POST['response']) ? wp_kses_post($_POST['response']) : '';
+        $response = isset($_POST['response']) ? wp_kses_post(wp_unslash($_POST['response'])) : '';
         
         if ($submission_id <= 0 || empty($response)) {
             wp_send_json_error(['message' => __('Invalid submission ID or empty response.', 'cobra-ai')]);
@@ -550,7 +556,7 @@ class Feature extends FeatureBase
         
         // Send email to the contact
         $to = $submission->email;
-        $subject = sprintf(__('Re: %s', 'cobra-ai'), $submission->subject);
+        $subject = sprintf(__('Re: %s', 'cobra-ai'), $this->subject_label($submission->subject));
         
         $headers = ['Content-Type: text/html; charset=UTF-8'];
         
@@ -563,7 +569,12 @@ class Feature extends FeatureBase
         // Replace variables in template
         $email_body = str_replace(
             ['{{name}}', '{{subject}}', '{{message}}', '{{response}}'],
-            [$submission->name, $submission->subject, $submission->message, $response],
+            [
+                esc_html($submission->name),
+                esc_html($this->subject_label($submission->subject)),
+                nl2br(esc_html($submission->message)),
+                nl2br($response),
+            ],
             $email_template
         );
         
@@ -571,6 +582,10 @@ class Feature extends FeatureBase
         $email_body = $this->apply_email_context($email_body, 'reply', $to);
         $mail_sent = \CobraAI\SharedEmailLayout::send($to, $subject, $email_body, $headers);
         
+        if (!$mail_sent) {
+            wp_send_json_error(['message' => __('Your response is saved, but the email could not be sent. Check the email settings and try again.', 'cobra-ai')]);
+        }
+
         wp_send_json_success([
             'message' => __('Response sent successfully.', 'cobra-ai'),
             'mail_sent' => $mail_sent
@@ -639,11 +654,24 @@ class Feature extends FeatureBase
         // Replace variables in template
         $email_body = str_replace(
             ['{{site_name}}', '{{name}}', '{{email}}', '{{subject}}', '{{message}}', '{{submission_link}}'],
-            [$site_name, $data['name'], $data['email'], $data['subject'], $data['message'], $admin_url],
+            [
+                esc_html($site_name),
+                esc_html($data['name']),
+                esc_html($data['email']),
+                esc_html($this->subject_label($data['subject'])),
+                nl2br(esc_html($data['message'])),
+                esc_url($admin_url),
+            ],
             $notification_template
         );
         
         // Send to each recipient
+        // « Reply » in the mailbox writes to the person who sent the message.
+        if (is_email($data['email'])) {
+            $from = trim(str_replace(['<', '>', '"', ',', "\r", "\n"], ' ', (string) $data['name']));
+            $headers[] = 'Reply-To: ' . ($from !== '' ? '"' . $from . '" <' . $data['email'] . '>' : $data['email']);
+        }
+
         foreach ($recipients as $recipient) {
             \CobraAI\SharedEmailLayout::send($recipient, $subject, $this->apply_email_context($email_body, 'notification', $recipient), $headers);
         }
@@ -724,7 +752,7 @@ class Feature extends FeatureBase
         $list = '';
         foreach ($rows as $row) {
             $url = admin_url('admin.php?page=cobra-contact-view-submission&id=' . (int) $row->id);
-            $list .= '<li><a href="' . esc_url($url) . '">#' . (int) $row->id . ' — ' . esc_html($row->subject) . '</a> (' . esc_html($row->name . ', ' . $row->email) . ', ' . esc_html(mysql2date(get_option('date_format') . ' H:i', $row->created_at)) . ')</li>';
+            $list .= '<li><a href="' . esc_url($url) . '">#' . (int) $row->id . ' — ' . esc_html($this->subject_label($row->subject)) . '</a> (' . esc_html($row->name . ', ' . $row->email) . ', ' . esc_html(mysql2date(get_option('date_format') . ' H:i', $row->created_at)) . ')</li>';
         }
         $body = str_replace(
             ['{{site_name}}', '{{count}}', '{{list}}'],
@@ -763,6 +791,71 @@ class Feature extends FeatureBase
             . '<p>' . __('These messages received on {{site_name}} have had no answer for more than 48 hours ({{count}}):', 'cobra-ai') . '</p>{{list}}</div>';
     }
 
+    /** Subjects offered when the site configures none. */
+    private static function default_subjects(): array
+    {
+        return [
+            'General Inquiry'   => __('General Inquiry', 'cobra-ai'),
+            'Technical Support' => __('Technical Support', 'cobra-ai'),
+            'Billing Question'  => __('Billing Question', 'cobra-ai'),
+            'Feedback'          => __('Feedback', 'cobra-ai'),
+        ];
+    }
+
+    /**
+     * Subject as it must be read. Older messages stored an identifier (« general-inquiry »); the default
+     * subjects are translated.
+     */
+    public function subject_label($value): string
+    {
+        $value = (string) $value;
+        $slug = function ($text) {
+            return strtolower(str_replace(' ', '-', (string) $text));
+        };
+
+        foreach (self::default_subjects() as $source => $label) {
+            if ($value === $source || $value === $slug($source)) {
+                return $label;
+            }
+        }
+        $configured = $this->get_settings('subjects', []);
+        foreach ((array) $configured as $subject) {
+            if ($value === $slug($subject)) {
+                return (string) $subject;
+            }
+        }
+
+        return $value;
+    }
+
+    /** Subjects of the form: those of the shortcode, else those of the settings. */
+    private function form_subjects(string $from_shortcode): array
+    {
+        $list = $from_shortcode !== '' ? explode(',', $from_shortcode) : (array) $this->get_settings('subjects', []);
+        $list = array_filter(array_map('trim', $list));
+        if (!$list) {
+            $list = array_keys(self::default_subjects());
+        }
+
+        return array_values(array_unique(array_map([$this, 'subject_label'], $list)));
+    }
+
+    /** Address of the published page holding the contact form, or an empty string. */
+    public function contact_page_url(): string
+    {
+        global $wpdb;
+        static $url = null;
+
+        if ($url === null) {
+            $id = (int) $wpdb->get_var(
+                "SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type = 'page' AND post_content LIKE '%[cobra_contact_form%' ORDER BY ID ASC LIMIT 1"
+            );
+            $url = $id ? (string) get_permalink($id) : '';
+        }
+
+        return $url;
+    }
+
     /**
      * Applies the site context (brand colour, filter cobra_ai_email_context) to a contact message.
      */
@@ -771,85 +864,35 @@ class Feature extends FeatureBase
         $context = \CobraAI\SharedEmailLayout::context(0, 'contact_' . $type, $email);
         $color = sanitize_hex_color($context['brand_color']) ?: \CobraAI\SharedEmailLayout::DEFAULT_COLOR;
 
+        // A template saved as plain text keeps its lines, inside the common layout of the site.
+        if (!preg_match('/<(?:html|body|div|p|br|table|h[1-6]|ul|ol)\b/i', $html)) {
+            $html = \CobraAI\SharedEmailLayout::render(wpautop(make_clickable(trim($html))), $context);
+        }
+
         return str_replace('{{brand_color}}', $color, $html);
     }
 
     public function get_default_notification_template(): string
     {
-        return '<!DOCTYPE html>
-                <html>
-                <head>
-                    <style>
-                        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-                        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-                        .header { background-color: #f8f9fa; padding: 15px; text-align: center; }
-                        .content { padding: 20px; background-color: #fff; }
-                        .footer { padding: 15px; text-align: center; font-size: 0.8em; color: #777; }
-                        .btn { display: inline-block; padding: 10px 20px; background-color: {{brand_color}}; color: #fff; text-decoration: none; border-radius: 4px; }
-                    </style>
-                </head>
-                <body>
-                    <div class="container">
-                        <div class="header">
-                            <h2>New Contact Form Submission</h2>
-                        </div>
-                        <div class="content">
-                            <p>A new message has been submitted on {{site_name}}:</p>
-                            <p><strong>Name:</strong> {{name}}</p>
-                            <p><strong>Email:</strong> {{email}}</p>
-                            <p><strong>Subject:</strong> {{subject}}</p>
-                            <p><strong>Message:</strong></p>
-                            <p>{{message}}</p>
-                            <p>
-                                <a href="{{submission_link}}" class="btn">View Submission</a>
-                            </p>
-                        </div>
-                        <div class="footer">
-                            <p>This is an automated notification from your website.</p>
-                        </div>
-                    </div>
-                </body>
-                </html>';
+        return '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333333;">'
+            . '<h2 style="margin:0 0 16px;font-size:20px;">' . __('New message from the contact form', 'cobra-ai') . '</h2>'
+            . '<p>' . __('A new message has been submitted on {{site_name}}:', 'cobra-ai') . '</p>'
+            . '<p><strong>' . __('Name:', 'cobra-ai') . '</strong> {{name}}<br>'
+            . '<strong>' . __('Email:', 'cobra-ai') . '</strong> <a href="mailto:{{email}}">{{email}}</a><br>'
+            . '<strong>' . __('Subject:', 'cobra-ai') . '</strong> {{subject}}</p>'
+            . '<div style="padding:12px 16px;border-left:4px solid {{brand_color}};background:#f8f9fa;">{{message}}</div>'
+            . '<p><a href="{{submission_link}}" style="display:inline-block;padding:10px 20px;background:{{brand_color}};color:#ffffff;text-decoration:none;border-radius:4px;">' . __('View in the admin', 'cobra-ai') . '</a></p></div>';
     }
 
     public function get_default_reply_template(): string
     {
-        return '<!DOCTYPE html>
-                <html>
-                <head>
-                    <style>
-                        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-                        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-                        .header { background-color: #f8f9fa; padding: 15px; text-align: center; }
-                        .content { padding: 20px; background-color: #fff; }
-                        .message { padding: 15px; background-color: #f8f9fa; border-left: 4px solid {{brand_color}}; margin: 20px 0; }
-                        .footer { padding: 15px; text-align: center; font-size: 0.8em; color: #777; }
-                    </style>
-                </head>
-                <body>
-                    <div class="container">
-                        <div class="header">
-                            <h2>Response to Your Message</h2>
-                        </div>
-                        <div class="content">
-                            <p>Hello {{name}},</p>
-                            <p>Thank you for contacting us. Here is our response to your inquiry:</p>
-                            <div class="message">
-                                <p>{{response}}</p>
-                            </div>
-                            <p>Your original message:</p>
-                            <div class="message">
-                                <p><strong>Subject:</strong> {{subject}}</p>
-                                <p>{{message}}</p>
-                            </div>
-                            <p>If you have any further questions, please don\'t hesitate to contact us again.</p>
-                        </div>
-                        <div class="footer">
-                            <p>This email was sent in response to your contact form submission.</p>
-                        </div>
-                    </div>
-                </body>
-                </html>';
+        return '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333333;">'
+            . '<p>' . __('Hello {{name}},', 'cobra-ai') . '</p>'
+            . '<p>' . __('Thank you for contacting us. Here is our answer:', 'cobra-ai') . '</p>'
+            . '<div style="padding:12px 16px;border-left:4px solid {{brand_color}};background:#f8f9fa;">{{response}}</div>'
+            . '<p style="margin-top:20px;font-size:14px;color:#666666;">' . __('Your message:', 'cobra-ai') . ' <strong>{{subject}}</strong></p>'
+            . '<div style="font-size:14px;color:#666666;">{{message}}</div>'
+            . '<p>' . __('If you have any other question, do not hesitate to contact us again.', 'cobra-ai') . '</p></div>';
     }
 
 
@@ -912,6 +955,9 @@ class Feature extends FeatureBase
             <div class="contact-messages-header">
                 <h3><?php _e('My contact messages', 'cobra-ai'); ?></h3>
                 <p><?php _e('View your contact messages and the replies received.', 'cobra-ai'); ?></p>
+                <?php if ($this->contact_page_url() !== ''): ?>
+                    <p><a class="cobra-button" href="<?php echo esc_url($this->contact_page_url()); ?>"><?php _e('Contact us', 'cobra-ai'); ?></a></p>
+                <?php endif; ?>
             </div>
             
             <div class="contact-messages-list" id="contact-messages-list">
@@ -938,8 +984,8 @@ class Feature extends FeatureBase
                         <h5><?php _e('Reply', 'cobra-ai'); ?></h5>
                         <textarea id="user-reply-message" placeholder="<?php esc_attr_e('Your reply...', 'cobra-ai'); ?>" rows="4"></textarea>
                         <div class="reply-actions">
-                            <button type="button" class="button send-reply-btn"><?php _e('Send the reply', 'cobra-ai'); ?></button>
-                            <button type="button" class="button cancel-reply-btn"><?php _e('Cancel', 'cobra-ai'); ?></button>
+                            <button type="button" class="cobra-button send-reply-btn"><?php _e('Send the reply', 'cobra-ai'); ?></button>
+                            <button type="button" class="cobra-button button-secondary cancel-reply-btn"><?php _e('Cancel', 'cobra-ai'); ?></button>
                         </div>
                     </div>
                 </div>
@@ -978,7 +1024,7 @@ class Feature extends FeatureBase
 
         .message-header {
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
         }
@@ -1026,7 +1072,7 @@ class Feature extends FeatureBase
 
         .message-meta {
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
             font-size: 12px;
             color: #666;
@@ -1059,7 +1105,7 @@ class Feature extends FeatureBase
             padding: 20px;
             border-bottom: 1px solid #e1e1e1;
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
         }
 
@@ -1080,6 +1126,27 @@ class Feature extends FeatureBase
 
         .cobra-modal-body {
             padding: 20px;
+        }
+
+        .cobra-modal-body h5 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .cobra-modal-body textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 16px;
+            border: 1px solid #d5dae1;
+            border-radius: 8px;
+        }
+
+        .cobra-modal .reply-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
         }
 
         .conversation-message {
@@ -1322,7 +1389,7 @@ class Feature extends FeatureBase
             ?>
             <div class="contact-message-item <?php echo esc_attr($status_class); ?>" data-message-id="<?php echo esc_attr($message->id); ?>">
                 <div class="message-header">
-                    <h4 class="message-subject"><?php echo esc_html($message->subject); ?></h4>
+                    <h4 class="message-subject"><?php echo esc_html($this->subject_label($message->subject)); ?></h4>
                     <div class="message-meta-right">
                         <span class="message-status <?php echo esc_attr($status_class); ?>"><?php echo esc_html($status_text); ?></span>
                         <span class="message-date"><?php echo esc_html(mysql2date('d/m/Y H:i', $message->created_at)); ?></span>
@@ -1397,7 +1464,7 @@ class Feature extends FeatureBase
                 <?php echo esc_html(mysql2date(__('Y-m-d H:i', 'cobra-ai'), $message->created_at)); ?>
             </div>
             <div class="conversation-content">
-                <h5><?php echo esc_html($message->subject); ?></h5>
+                <h5><?php echo esc_html($this->subject_label($message->subject)); ?></h5>
                 <p><?php echo nl2br(esc_html($message->message)); ?></p>
             </div>
         </div>
@@ -1435,7 +1502,7 @@ class Feature extends FeatureBase
         }
         
         $message_id = isset($_POST['message_id']) ? absint($_POST['message_id']) : 0;
-        $reply = isset($_POST['reply']) ? wp_kses_post($_POST['reply']) : '';
+        $reply = isset($_POST['reply']) ? wp_kses_post(wp_unslash($_POST['reply'])) : '';
         $user_id = get_current_user_id();
         
         if ($message_id <= 0 || empty($reply)) {
@@ -1463,7 +1530,7 @@ class Feature extends FeatureBase
             [
                 'name' => $user->display_name,
                 'email' => $user->user_email,
-                'subject' => 'Re: ' . $message->subject,
+                'subject' => 'Re: ' . $this->subject_label($message->subject),
                 'message' => $reply,
                 'status' => 'unread',
                 'user_id' => $user_id,
@@ -1499,7 +1566,7 @@ class Feature extends FeatureBase
         $to = $notifications['recipients'];
         $subject = sprintf(__('[%s] New user reply: %s', 'cobra-ai'),
                           get_bloginfo('name'),
-                          $original_message->subject);
+                          $this->subject_label($original_message->subject));
 
         $body = str_replace(
             ['{{name}}', '{{email}}', '{{id}}', '{{subject}}', '{{original}}', '{{reply}}', '{{admin_link}}', '{{site_name}}'],
@@ -1507,7 +1574,7 @@ class Feature extends FeatureBase
                 esc_html($user->display_name),
                 esc_html($user->user_email),
                 (int) $original_message->id,
-                esc_html($original_message->subject),
+                esc_html($this->subject_label($original_message->subject)),
                 esc_html(wp_trim_words($original_message->message, 20)),
                 nl2br(wp_kses_post($reply)),
                 esc_url(admin_url('admin.php?page=cobra-contact-submissions')),
@@ -1516,7 +1583,9 @@ class Feature extends FeatureBase
             $this->email_template('user_reply_email_template', $this->get_default_user_reply_template())
         );
 
-        \CobraAI\SharedEmailLayout::send($to, $subject, $this->apply_email_context($body, 'user_reply', $to));
+        \CobraAI\SharedEmailLayout::send($to, $subject, $this->apply_email_context($body, 'user_reply', $to), [
+            'Reply-To: ' . $user->user_email,
+        ]);
     }
 
     /**

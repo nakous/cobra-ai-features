@@ -45,7 +45,7 @@ $response_date = $has_response ? date_i18n(get_option('date_format') . ' ' . get
                     <div class="inside">
                         <div class="submission-info">
                             <div class="submission-subject">
-                                <h3><?php echo esc_html($submission->subject); ?></h3>
+                                <h3><?php echo esc_html($this->subject_label($submission->subject)); ?></h3>
                             </div>
                             
                             <div class="submission-meta">
@@ -152,7 +152,7 @@ $response_date = $has_response ? date_i18n(get_option('date_format') . ' ' . get
                                 </button>
                             <?php endif; ?>
                             
-                            <a href="mailto:<?php echo esc_attr($submission->email); ?>?subject=<?php echo esc_attr('Re: ' . $submission->subject); ?>" class="button">
+                            <a href="mailto:<?php echo esc_attr($submission->email); ?>?subject=<?php echo esc_attr('Re: ' . $this->subject_label($submission->subject)); ?>" class="button">
                                 <?php echo esc_html__('Reply via Email', 'cobra-ai'); ?>
                             </a>
                             
