@@ -39,7 +39,6 @@
             this.$email.on('blur', () => this.checkEmailAvailability());
 
             // Password visibility toggle
-            // $('.toggle-password').on('click', (e) => this.togglePasswordVisibility(e));
 
             // Form submission
             this.$form.on('submit', (e) => this.handleSubmit(e));
@@ -234,22 +233,6 @@
             }
         }
 
-        // togglePasswordVisibility(event) {
-        //     const $button = $(event.currentTarget);
-        //     const $input = $button.siblings('input');
-        //     const $icon = $button.find('.dashicons');
-            
-        //     if ($input.attr('type') === 'password') {
-        //         $input.attr('type', 'text');
-        //         $icon.removeClass('dashicons-visibility').addClass('dashicons-hidden');
-        //         $button.attr('aria-label', cobraAIRegister.i18n.hidePassword);
-        //     } else {
-        //         $input.attr('type', 'password');
-        //         $icon.removeClass('dashicons-hidden').addClass('dashicons-visibility');
-        //         $button.attr('aria-label', cobraAIRegister.i18n.showPassword);
-        //     }
-        // }
-
         handleSubmit(event) {
             if (!this.validateForm()) {
                 event.preventDefault();
@@ -328,21 +311,6 @@
      
     });
    
-    //   $('.toggle-password').on('click', function() {
-    //     const $button = $(this);
-    //     const $input = $button.siblings('input');
-    //     const $icon = $button.find('.dashicons');
-
-    //     if ($input.attr('type') === 'password') {
-    //         $input.attr('type', 'text');
-    //         $icon.removeClass('dashicons-visibility').addClass('dashicons-hidden');
-    //         $button.attr('aria-label', 'Hide password');
-    //     } else {
-    //         $input.attr('type', 'password');
-    //         $icon.removeClass('dashicons-hidden').addClass('dashicons-visibility');
-    //         $button.attr('aria-label', 'Show password');
-    //     }
-    // });
 })(jQuery);
 jQuery(document).ready(function($) {
     $('.toggle-password').on('click', function() {

@@ -44,23 +44,6 @@ class Feature extends FeatureBase
 
         // Define feature tables
         $this->tables = [
-            // 'recaptcha_logs' => [
-            //     'name' => $wpdb->prefix . 'cobra_recaptcha_logs',
-            //     'schema' => [
-            //         'id' => 'bigint(20) NOT NULL AUTO_INCREMENT',
-            //         'form_type' => 'varchar(50) NOT NULL',
-            //         'ip_address' => 'varchar(45) NOT NULL',
-            //         'verification_status' => 'tinyint(1) DEFAULT 0',
-            //         'error_code' => 'varchar(50)',
-            //         'created_at' => 'datetime NOT NULL DEFAULT CURRENT_TIMESTAMP',
-            //         'PRIMARY KEY' => '(id)',
-            //         'KEY' => [
-            //             'form_type' => '(form_type)',
-            //             'ip_address' => '(ip_address)',
-            //             'created_at' => '(created_at)'
-            //         ]
-            //     ]
-            // ]
         ];
        
         // Initialize components
@@ -1066,15 +1049,7 @@ class Feature extends FeatureBase
 
         // 2. Validate site key format
         $site_key_prefix = $version === 'v3' ? 'v3' : 'v2';
-        // if (strpos($site_key, $site_key_prefix) === false) {
-        //     $results['checks']['site_key_format'] = false;
-        //     $results['messages'][] = sprintf(
-        //         __('Site key does not match the expected format for reCAPTCHA %s.', 'cobra-ai'),
-        //         $version
-        //     );
-        // } else {
             $results['checks']['site_key_format'] = true;
-        // }
 
         // 3. Test API connection
         try {

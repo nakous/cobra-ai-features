@@ -81,8 +81,6 @@ class Feature extends FeatureBase
         add_action('cobra_register_profile_tab', [$this, 'contact_account_custom_tab']);
         add_action('cobra_register_profile_tab_content', [$this, 'contact_account_custom_tab_content'], 10, 2);
         
-        // error_log('COBRA DEBUG: Profile tab hooks registered');
-        
         // AJAX handlers for user messages
         add_action('wp_ajax_cobra_contact_get_user_messages', [$this, 'get_user_messages']);
         add_action('wp_ajax_cobra_contact_get_conversation', [$this, 'get_conversation']);
@@ -729,15 +727,12 @@ class Feature extends FeatureBase
     public function contact_account_custom_tab()
     {
         // DEBUG: Toujours afficher l'onglet pour tester
-        error_log('COBRA DEBUG: contact_account_custom_tab called');
         
         // Check if the user is logged in
         if (!is_user_logged_in()) {
-            error_log('COBRA DEBUG: User not logged in');
             return;
         }
 
-        error_log('COBRA DEBUG: User is logged in, showing tab');
 
         // Count user messages
         $user_id = get_current_user_id();
@@ -765,7 +760,6 @@ class Feature extends FeatureBase
         </li>
         <?php
         
-        error_log('COBRA DEBUG: Tab HTML generated');
     }
 
     /**
@@ -773,16 +767,12 @@ class Feature extends FeatureBase
      */
     public function contact_account_custom_tab_content()
     {
-        // DEBUG
-        error_log('COBRA DEBUG: contact_account_custom_tab_content called');
         
         // Check if the user is logged in
         if (!is_user_logged_in()) {
-            error_log('COBRA DEBUG: User not logged in in content');
             return;
         }
 
-        error_log('COBRA DEBUG: Generating tab content');
 
         cobra_ai_icon_styles();
         ?>

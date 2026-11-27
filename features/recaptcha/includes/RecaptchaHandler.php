@@ -43,7 +43,6 @@ class RecaptchaHandler {
      * Verify reCAPTCHA response
      */
     public function verify_response(?string $response = null, string $action = ''): bool {
-        // try {
             // Check if IP is allowlisted
             if ($this->is_ip_allowlisted()) {
                 return true;
@@ -57,15 +56,6 @@ class RecaptchaHandler {
 
             // Verify the response
             return $this->verifier->verify_response($response, $action);
- 
-        // } catch (\Exception $e) {
-        //     $this->log_error('reCAPTCHA verification failed', [
-        //         'error' => $e->getMessage(),
-        //         'action' => $action,
-        //         'ip' => $this->get_client_ip()
-        //     ]);
-        //     return false;
-        // }
     }
 
     /**
@@ -82,13 +72,6 @@ class RecaptchaHandler {
             return $user;
         }
  
-        // if (!$this->verify_response(null, 'login')) {
-        //     return new \WP_Error(
-        //         'recaptcha_error',
-        //         $this->get_error_message('invalid_input_response')
-        //     );
-        // }
-
         return $user;
     }
 

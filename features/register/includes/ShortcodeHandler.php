@@ -255,13 +255,7 @@ class ShortcodeHandler
             'remember'      => isset($_POST['remember'])
         ];
         // Process login
-        // $credentials = [
-        //     'user_login'    => sanitize_user($_POST['username']),
-        //     'user_password' => $_POST['password'],
-        //     'remember'      => isset($_POST['remember'])
-        // ];
 
-        // $user = wp_signon($credentials, is_ssl());
         // reCAPTCHA was already verified above (single-use token): tell the reCAPTCHA
         // feature not to verify it again on the 'authenticate' hook.
         add_filter('cobra_recaptcha_skip_native_login', '__return_true');
@@ -274,12 +268,6 @@ class ShortcodeHandler
             $this->redirect_back();
         }
 
-
-        // if (!get_user_meta($user->ID, '_email_verified', true)) {
-        //     wp_logout();
-        //     $this->set_error_message(__('Please verify your email address before logging in.', 'cobra-ai'));
-        //     $this->redirect_back();
-        // }
 
         // Successful login
         $this->redirect_after_login();
@@ -334,8 +322,6 @@ class ShortcodeHandler
         }
 
         // Successful registration
-        // $this->set_success_message(__('Registration successful. Please check your email for verification instructions.', 'cobra-ai'));
-        // $this->redirect_to_page('login');
         wp_safe_redirect($this->get_redirect_url('after_login'));
         exit;
     }
@@ -392,9 +378,6 @@ class ShortcodeHandler
         // Process registration form submission
         $errors = new \WP_Error();
         $success = false;
-        // if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cobra_register'])) {
-        //     list($errors, $success) = $this->process_registration();
-        // }
 
         // Get enabled fields
         $fields = $this->get_form_fields();
@@ -448,12 +431,6 @@ class ShortcodeHandler
     public function reset_password_form($atts = []): string
     {
         $this->feature->load_assets();
-        // if (is_user_logged_in()) {
-        //     wp_redirect($this->get_page_url('account'));
-        //     exit;
-        // }
-
-
 
         $errors = new \WP_Error();
         $success = false;
@@ -1378,7 +1355,6 @@ class ShortcodeHandler
      */
     private function redirect_back(): void
     {
-        // wp_safe_redirect(wp_get_referer() ?: home_url());
         // exit;
         $referer = wp_get_referer() ?: home_url();
 

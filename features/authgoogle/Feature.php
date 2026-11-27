@@ -650,7 +650,6 @@ class Feature extends FeatureBase
     $result = $wpdb->insert($wpdb->users, $user_data);
     
     if (!$result) {
-        // return new WP_Error('db_insert_error', __('Could not insert user into the database'));
         return 0;
     }
     

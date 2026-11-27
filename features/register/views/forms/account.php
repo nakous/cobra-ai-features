@@ -79,9 +79,7 @@ $current_user = wp_get_current_user();
                     continue;
                 }
 
-                // $field_value = $field_key === 'email'
                 //     ? $current_user->user_email
-                //     : get_user_meta($current_user->ID, $field_key, true);
                 // if $field_key === username, get the username from the user object
                 if ($field_key === 'username') {
                     $field_value = $current_user->user_login;

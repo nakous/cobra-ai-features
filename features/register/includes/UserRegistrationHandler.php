@@ -165,7 +165,6 @@ class UserRegistrationHandler
                 );
                 wp_redirect($redirect_url);
                 exit;
-                // throw new \Exception(__('Invalid or expired verification token.', 'cobra-ai'));
             }
 
             $this->mark_verified($user_id, true);
@@ -411,18 +410,7 @@ class UserRegistrationHandler
      */
     private function log_action(int $user_id, string $action, string $status, array $data = []): void
     {
-        // global $wpdb;
-
-        // $wpdb->insert(
-        //     $this->feature->get_table_name('registration_logs'),
-        //     [
-        //         'user_id' => $user_id,
-        //         'action' => $action,
-        //         'status' => $status,
-        //         'data' => json_encode($data),
-        //     ],
-        //     ['%d', '%s', '%s', '%s']
-        // );
+        // Logging is not enabled: nothing is recorded.
     }
 
     /**

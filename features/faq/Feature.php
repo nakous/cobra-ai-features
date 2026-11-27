@@ -26,34 +26,15 @@ class Feature extends FeatureBase
         global $wpdb;
         // Handle post type registration based on feature status
 
-        // if (in_array($this->feature_id, get_option('cobra_ai_enabled_features', []))) {
-        //     add_action('init', [$this, 'register_post_type']);
-        //     add_action('init', [$this, 'register_taxonomy']);
-        //     add_action('init', [$this, 'add_rewrite_rules']);
-        //     // add_filter('post_type_link', [$this, 'post_type_link'], 10, 2);
-        // } else {
-        //     add_action('init', [$this, 'unregister_post_type']);
-        // }
         // Add cleanup hook for plugin deactivation
-        // add_action('cobra_ai_feature_deactivated_' . $this->feature_id, [$this, 'cleanup_post_types']);
         // Register post types and taxonomies
 
         // Initialize REST API
-        // add_action('rest_api_init', [$this, 'register_rest_fields']);
 
         // Add shortcode
        
 
         // AJAX handlers
-        // add_action('wp_ajax_cobra_faq_search', [$this, 'handle_faq_search']);
-        // add_action('wp_ajax_nopriv_cobra_faq_search', [$this, 'handle_faq_search']);
-        // add_action('wp_ajax_cobra_faq_load_more', [$this, 'handle_load_more']);
-        // add_action('wp_ajax_nopriv_cobra_faq_load_more', [$this, 'handle_load_more']);
-        // add_action('wp_ajax_cobra_faq_helpful', [$this, 'handle_helpful']);
-        // add_action('wp_ajax_nopriv_cobra_faq_helpful', [$this, 'handle_helpful']);
-        // add_action('wp_ajax_cobra_faq_increment_views', [$this, 'handle_increment_views']);
-        // add_action('wp_ajax_nopriv_cobra_faq_increment_views', [$this, 'handle_increment_views']);
-        // register_deactivation_hook($this->path . 'Feature.php', [$this, 'cleanup_post_types']);
 
         // Define database tables
         $this->tables = [
@@ -76,18 +57,12 @@ class Feature extends FeatureBase
         ];
 
         // Add view count column to admin
-        // add_filter('manage_' . $this->post_type . '_posts_columns', [$this, 'add_custom_columns']);
-        // add_action('manage_' . $this->post_type . '_posts_custom_column', [$this, 'render_custom_columns'], 10, 2);
-        // add_filter('manage_edit-' . $this->post_type . '_sortable_columns', [$this, 'sortable_columns']);
 
         // load enqueue_assets
-        // add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
 
-        // add_filter('rest_route_for_post', [$this, 'cobra_faq_rest_route_for_post'], 10, 2);
     }
     protected function init_hooks(): void {
         // log this 
-        // $this->log('info', 'Initializing Stripe Subscription feature');
         
         parent::init_hooks();
         add_action('init', [$this, 'register_post_type']);
@@ -137,9 +112,6 @@ class Feature extends FeatureBase
             'query_var' => 'cobra_faq',
             'rewrite' => [
                 'slug' => 'faqs',
-                // 'with_front' => true,
-                // 'pages' => true,
-                // 'feeds' => true,
             ],
             'capability_type' => 'post',
             'has_archive' => true,
@@ -149,25 +121,14 @@ class Feature extends FeatureBase
                 'title',
                 'editor',
                 'excerpt',
-                // 'revisions',
                 'custom-fields'
             ],
             'taxonomies' => [$this->taxonomy],
-            // 'show_in_rest' => true,
-            // // 'rest_base' => 'faqs',
-            // 'rest_namespace' => 'wp/v2',      // Important pour l'API REST
-            // 'rest_controller_class' => 'WP_REST_Posts_Controller',
-            // 'template' => [],
-            // 'template_lock' => false,
-            // 'map_meta_cap' => true,           // Important pour les permissions
-            // 'show_in_graphql' => true,        // Optionnel, pour le support GraphQL
-            // 'delete_with_user' => false,      // Les FAQs ne sont pas supprimés avec l'utilisateur
         ];
 
         register_post_type($this->post_type, $args);
 
         // Register the capabilities explicitly
-        // $this->register_post_type_capabilities();
     }
 
     /**
@@ -363,7 +324,6 @@ class Feature extends FeatureBase
 
         // Merge attributes with defaults
         $atts = shortcode_atts([
-            // 'category' => '',
             'limit' => $this->get_settings('display.items_per_page', 10),
             'orderby' => $this->get_settings('display.order_by', 'date'),
             'order' => $this->get_settings('display.order', 'DESC'),
@@ -402,11 +362,6 @@ class Feature extends FeatureBase
         }
 
         // // If ordering by views
-        // if ($args['orderby'] === 'views') {
-        //     $query_args['meta_key'] = 'cobra_faq_views';
-        //     $query_args['orderby'] = 'meta_value_num';
-        // }
-// print_r($query_args);
         $query = new \WP_Query($query_args);
         return $query->posts;
     }

@@ -459,7 +459,6 @@ $current_version = $settings['version'] ?? 'v2';
                     version: version
                 },
                 success: function(response) {
-                    // $results.show().find('pre').text(JSON.stringify(response, null, 2));
                     if (response.success) {
                         $results.show().find('pre').html(
                             formatTestResults(response.data.details)

@@ -69,22 +69,10 @@ class Feature extends FeatureBase
 
         // Initialize components
         $this->init_components();
-        // $this->register_shortcodes();
 
         // Add hooks
-        // add_action('init', [$this, 'init_hooks']);
-        // add_action('admin_init', [$this, 'init_admin']);
-        // add_filter('manage_users_columns', [$this, 'add_user_columns']);
-        // add_filter('manage_users_custom_column', [$this, 'manage_user_columns'], 10, 3);
-        // add_action('show_user_profile', [$this, 'add_custom_user_fields']);
-        // add_action('edit_user_profile', [$this, 'add_custom_user_fields']);
-        // add_action('personal_options_update', [$this, 'save_custom_user_fields']);
-        // add_action('edit_user_profile_update', [$this, 'save_custom_user_fields']);
-        // add_action('wp_ajax_cobra_create_page', [$this, 'handle_create_page']);
         // // resend_verification
-        // add_action('wp_ajax_cobra_resend_verification', [$this->registration, 'handle_resend_verification']);
 
-        // $this->shortcode->short_add_action();
     }
 
     /**
@@ -793,10 +781,7 @@ class Feature extends FeatureBase
     {
         if (!current_user_can('manage_options')) {
             add_filter('show_admin_bar', '__return_false');
-            // add_action('admin_init', function () {
-            //     wp_redirect(home_url());
             //     exit;
-            // });
         }
     }
 
@@ -834,7 +819,6 @@ class Feature extends FeatureBase
 
         // Handle general settings
         if (isset($settings['general'])) {
-            // print_r($settings['general']);
             // exit;
             // Start with the defaults
             $validated_general = $defaults['general'];
@@ -1017,39 +1001,32 @@ class Feature extends FeatureBase
      */
     public function handle_reset_page_setting(): void
     {
-        error_log("handle_reset_page_setting called");
         
         try {
             // Verify nonce
             if (!check_ajax_referer('cobra_reset_page', 'nonce', false)) {
-                error_log("Nonce verification failed");
                 throw new \Exception(__('Invalid security token.', 'cobra-ai'));
             }
 
             // Verify permissions
             if (!current_user_can('manage_options')) {
-                error_log("Permission check failed");
                 throw new \Exception(__('You do not have permission to reset page settings.', 'cobra-ai'));
             }
 
             // Get and validate data
             $field = sanitize_key($_POST['field'] ?? '');
-            error_log("Field to reset: " . $field);
 
             if (!$field) {
-                error_log("Field is empty");
                 throw new \Exception(__('Missing required field data.', 'cobra-ai'));
             }
 
             // Reset the setting
             $result = $this->update_setting('pages.' . $field, '');
-            error_log("Update result: " . ($result ? 'success' : 'failed'));
             
             if (!$result) {
                 throw new \Exception(__('Failed to reset page setting.', 'cobra-ai'));
             }
 
-            error_log("Reset successful");
             wp_send_json_success([
                 'message' => __('Page setting reset successfully.', 'cobra-ai')
             ]);
@@ -1075,8 +1052,6 @@ class Feature extends FeatureBase
 
             // Prepare settings to update
             $settings_to_update = $current_settings;
-            // print_r($settings_to_update);
-            // echo "settings_to_update" .  $current_tab;
             // exit;
             // Update only the current tab's settings
             switch ($current_tab) {
