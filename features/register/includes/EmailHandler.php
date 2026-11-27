@@ -58,6 +58,61 @@ class EmailHandler
     }
 
     /**
+     * Second and last invitation to confirm the address
+     */
+    public function send_verification_reminder(int $user_id, string $token): bool
+    {
+        $user = get_user_by('id', $user_id);
+        if (!$user) {
+            return false;
+        }
+        $settings = $this->feature->get_settings();
+        $url = add_query_arg(['action' => 'verify_email', 'token' => $token, 'user_id' => $user_id], home_url());
+
+        return $this->send_email(
+            $user->user_email,
+            __('Confirm your email address', 'cobra-ai'),
+            $settings['emails']['verification_reminder'] ?? '',
+            [
+                'user_name'         => esc_html($user->display_name),
+                'verification_link' => esc_url($url),
+                'verification_url'  => esc_url($url),
+                'expiry_time'       => '24 ' . __('hours', 'cobra-ai'),
+                'site_name'         => get_bloginfo('name'),
+            ],
+            'verification_reminder',
+            $user_id
+        );
+    }
+
+    /**
+     * Security notice after a password change
+     */
+    public function send_password_changed_email(int $user_id): bool
+    {
+        $user = get_user_by('id', $user_id);
+        if (!$user) {
+            return false;
+        }
+        $settings = $this->feature->get_settings();
+        $page = (int) ($settings['pages']['forgot_password'] ?? 0);
+
+        return $this->send_email(
+            $user->user_email,
+            __('Your password was changed', 'cobra-ai'),
+            $settings['emails']['password_changed'] ?? '',
+            [
+                'user_name'           => esc_html($user->display_name),
+                'change_date'         => esc_html(wp_date(get_option('date_format') . ' H:i')),
+                'forgot_password_url' => esc_url($page ? get_permalink($page) : wp_lostpassword_url()),
+                'site_name'           => get_bloginfo('name'),
+            ],
+            'password_changed',
+            $user_id
+        );
+    }
+
+    /**
      * Send confirmation email
      */
     public function send_confirmation_email(int $user_id): bool

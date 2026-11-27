@@ -50,6 +50,8 @@ class Feature extends FeatureBase
         ];
     }
 
+    const REMINDER_CRON = 'cobra_contact_pending_reminder';
+
     protected function init_hooks(): void
     {
         parent::init_hooks();
@@ -75,6 +77,10 @@ class Feature extends FeatureBase
         
         // Handle form notification emails
         add_action('cobra_contact_form_submitted', [$this, 'send_notification_email'], 10, 2);
+        // Acknowledgment to the visitor, and reminder of the messages left unanswered
+        add_action('cobra_contact_form_submitted', [$this, 'send_acknowledgment'], 20, 2);
+        add_action('init', [$this, 'schedule_pending_reminder']);
+        add_action(self::REMINDER_CRON, [$this, 'send_pending_reminders']);
 
         
         // Profile tab integration
@@ -641,6 +647,120 @@ class Feature extends FeatureBase
         foreach ($recipients as $recipient) {
             \CobraAI\SharedEmailLayout::send($recipient, $subject, $this->apply_email_context($email_body, 'notification', $recipient), $headers);
         }
+    }
+
+    /** Saved template of a message, or the default one. */
+    private function email_template(string $key, string $default): string
+    {
+        $template = $this->get_settings($key, '');
+
+        return trim((string) $template) !== '' ? $template : $default;
+    }
+
+    /**
+     * Confirms to the visitor that the message arrived. Nothing typed in the form is repeated, so the
+     * form cannot be used to write to someone else; one acknowledgment per address every ten minutes.
+     */
+    public function send_acknowledgment($submission_id, $data): void
+    {
+        $settings = $this->get_settings();
+        $email = sanitize_email($data['email'] ?? '');
+        if (empty($settings['acknowledgment']['enabled']) || !is_email($email)) {
+            return;
+        }
+        $lock = 'cobra_ack_' . md5(strtolower($email));
+        if (get_transient($lock)) {
+            return;
+        }
+        set_transient($lock, 1, 10 * MINUTE_IN_SECONDS);
+
+        $body = str_replace(
+            ['{{site_name}}', '{{id}}'],
+            [esc_html(get_bloginfo('name')), (int) $submission_id],
+            $this->email_template('ack_email_template', $this->get_default_ack_template())
+        );
+        \CobraAI\SharedEmailLayout::send($email, sprintf(__('We received your message (no. %d)', 'cobra-ai'), $submission_id), $this->apply_email_context($body, 'acknowledgment', $email));
+    }
+
+    public function schedule_pending_reminder(): void
+    {
+        $settings = $this->get_settings();
+        $enabled = !empty($settings['notifications']['pending_reminder']);
+        $next = wp_next_scheduled(self::REMINDER_CRON);
+        if ($enabled && !$next) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'hourly', self::REMINDER_CRON);
+        } elseif (!$enabled && $next) {
+            wp_clear_scheduled_hook(self::REMINDER_CRON);
+        }
+    }
+
+    /**
+     * One reminder to the administrator for the messages without answer after 48 hours.
+     *
+     * @return int Number of messages listed.
+     */
+    public function send_pending_reminders(): int
+    {
+        $settings = $this->get_settings();
+        if (empty($settings['notifications']['pending_reminder'])) {
+            return 0;
+        }
+        global $wpdb;
+        $table = $this->tables['submissions']['name'];
+        $now = current_time('timestamp');
+        $last = (int) get_option('cobra_contact_last_reminded', 0);
+        $rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT id, name, email, subject, created_at FROM $table
+             WHERE status <> 'replied' AND id > %d AND created_at <= %s AND created_at > %s ORDER BY id ASC LIMIT 50",
+            $last,
+            gmdate('Y-m-d H:i:s', $now - 2 * DAY_IN_SECONDS),
+            gmdate('Y-m-d H:i:s', $now - 7 * DAY_IN_SECONDS)
+        ));
+        if (!$rows) {
+            return 0;
+        }
+        update_option('cobra_contact_last_reminded', (int) end($rows)->id, false);
+
+        $list = '';
+        foreach ($rows as $row) {
+            $url = admin_url('admin.php?page=cobra-contact-view-submission&id=' . (int) $row->id);
+            $list .= '<li><a href="' . esc_url($url) . '">#' . (int) $row->id . ' — ' . esc_html($row->subject) . '</a> (' . esc_html($row->name . ', ' . $row->email) . ', ' . esc_html(mysql2date(get_option('date_format') . ' H:i', $row->created_at)) . ')</li>';
+        }
+        $body = str_replace(
+            ['{{site_name}}', '{{count}}', '{{list}}'],
+            [esc_html(get_bloginfo('name')), count($rows), '<ul>' . $list . '</ul>'],
+            $this->email_template('pending_reminder_email_template', $this->get_default_pending_template())
+        );
+        $recipients = $settings['notifications']['recipients'] ?: get_option('admin_email');
+        foreach (array_filter(array_map('trim', explode(',', $recipients))) as $recipient) {
+            \CobraAI\SharedEmailLayout::send($recipient, sprintf(__('Contact messages without answer: %d', 'cobra-ai'), count($rows)), $this->apply_email_context($body, 'pending_reminder', $recipient));
+        }
+
+        return count($rows);
+    }
+
+    public function get_default_ack_template(): string
+    {
+        return '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333333;">'
+            . '<p>' . __('Hello,', 'cobra-ai') . '</p>'
+            . '<p>' . __('We received your message on {{site_name}}. Its number is {{id}}.', 'cobra-ai') . '</p>'
+            . '<p>' . __('We will answer you by email as soon as possible.', 'cobra-ai') . '</p>'
+            . '<p style="font-size:13px;color:#777777;">' . __('If you did not send this message, ignore this email.', 'cobra-ai') . '</p></div>';
+    }
+
+    public function get_default_user_reply_template(): string
+    {
+        return '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333333;">'
+            . '<p>' . __('{{name}} ({{email}}) replied to message no. {{id}}: {{subject}}', 'cobra-ai') . '</p>'
+            . '<div style="padding:12px 16px;border-left:4px solid {{brand_color}};background:#f8f9fa;">{{reply}}</div>'
+            . '<p style="font-size:13px;color:#777777;">' . __('Original message:', 'cobra-ai') . ' {{original}}</p>'
+            . '<p><a href="{{admin_link}}" style="display:inline-block;padding:10px 20px;background:{{brand_color}};color:#ffffff;text-decoration:none;border-radius:4px;">' . __('View in the admin', 'cobra-ai') . '</a></p></div>';
+    }
+
+    public function get_default_pending_template(): string
+    {
+        return '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333333;">'
+            . '<p>' . __('These messages received on {{site_name}} have had no answer for more than 48 hours ({{count}}):', 'cobra-ai') . '</p>{{list}}</div>';
     }
 
     /**
@@ -1377,20 +1497,26 @@ class Feature extends FeatureBase
         }
         
         $to = $notifications['recipients'];
-        $subject = sprintf(__('[%s] New user reply: %s', 'cobra-ai'), 
-                          get_bloginfo('name'), 
+        $subject = sprintf(__('[%s] New user reply: %s', 'cobra-ai'),
+                          get_bloginfo('name'),
                           $original_message->subject);
-        
-        $message = sprintf(
-            __("User %s replied to message #%d:\n\nOriginal message: %s\n\nReply:\n%s\n\nView in the admin: %s", 'cobra-ai'),
-            $user->display_name . ' (' . $user->user_email . ')',
-            $original_message->id,
-            wp_trim_words($original_message->message, 20),
-            $reply,
-            admin_url('admin.php?page=cobra-contact-submissions')
+
+        $body = str_replace(
+            ['{{name}}', '{{email}}', '{{id}}', '{{subject}}', '{{original}}', '{{reply}}', '{{admin_link}}', '{{site_name}}'],
+            [
+                esc_html($user->display_name),
+                esc_html($user->user_email),
+                (int) $original_message->id,
+                esc_html($original_message->subject),
+                esc_html(wp_trim_words($original_message->message, 20)),
+                nl2br(wp_kses_post($reply)),
+                esc_url(admin_url('admin.php?page=cobra-contact-submissions')),
+                esc_html(get_bloginfo('name')),
+            ],
+            $this->email_template('user_reply_email_template', $this->get_default_user_reply_template())
         );
-        
-        wp_mail($to, $subject, $message);
+
+        \CobraAI\SharedEmailLayout::send($to, $subject, $this->apply_email_context($body, 'user_reply', $to));
     }
 
     /**
@@ -1410,6 +1536,12 @@ class Feature extends FeatureBase
         }
     }
 
+
+    /** E-mail templates keep their HTML when the settings are saved. */
+    protected function is_html_allowed_field(string $key): bool
+    {
+        return in_array($key, ['notification_email_template', 'reply_email_template', 'ack_email_template', 'user_reply_email_template', 'pending_reminder_email_template'], true);
+    }
 
     protected function validate_settings(array $settings): array
     {
@@ -1448,6 +1580,10 @@ class Feature extends FeatureBase
             'notifications' => [
                 'enabled' => true,
                 'recipients' => get_option('admin_email'),
+                'pending_reminder' => false,
+            ],
+            'acknowledgment' => [
+                'enabled' => false,
             ],
             'messages' => [
                 'success' => __('Thank you! Your message has been sent successfully.', 'cobra-ai'),

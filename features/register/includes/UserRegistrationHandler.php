@@ -25,6 +25,8 @@ class UserRegistrationHandler
     /**
      * Constructor
      */
+    const REMINDER_CRON = 'cobra_register_verification_reminder';
+
     public function __construct($feature)
     {
         $this->feature = $feature;
@@ -346,6 +348,100 @@ class UserRegistrationHandler
             $this->log_action($user_id, 'reject', 'failed', ['error' => $e->getMessage()]);
             return false;
         }
+    }
+
+    /**
+     * Schedules the reminder task when the option is enabled, removes it otherwise.
+     */
+    public function schedule_reminders(): void
+    {
+        $settings = $this->feature->get_settings();
+        $enabled = !empty($settings['general']['verification_reminder']);
+        $next = wp_next_scheduled(self::REMINDER_CRON);
+
+        if ($enabled && !$next) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'hourly', self::REMINDER_CRON);
+        } elseif (!$enabled && $next) {
+            wp_clear_scheduled_hook(self::REMINDER_CRON);
+        }
+    }
+
+    /**
+     * One reminder to the accounts whose address is not confirmed two days after registration.
+     * Older accounts (more than a week) are left alone. Nothing is sent to an excluded address.
+     *
+     * @return int Number of reminders sent.
+     */
+    public function send_verification_reminders(): int
+    {
+        $settings = $this->feature->get_settings();
+        if (empty($settings['general']['verification_reminder'])) {
+            return 0;
+        }
+
+        $users = get_users([
+            'number'     => 50,
+            'date_query' => [[
+                'column' => 'user_registered',
+                'after'  => gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS),
+                'before' => gmdate('Y-m-d H:i:s', time() - 2 * DAY_IN_SECONDS),
+            ]],
+            'meta_query' => [
+                ['key' => '_email_verified', 'value' => ['', '0'], 'compare' => 'IN'],
+                ['key' => '_cobra_reminder_sent', 'compare' => 'NOT EXISTS'],
+            ],
+        ]);
+
+        $sent = 0;
+        foreach ($users as $user) {
+            if (!EmailVerification::is_unverified($user->ID)) {
+                continue;
+            }
+            if (apply_filters('cobra_ai_email_exclusion_reason', '', $user->user_email, false) !== '') {
+                continue;
+            }
+            // Marked before sending: a reminder is never sent twice
+            update_user_meta($user->ID, '_cobra_reminder_sent', time());
+            $token = $this->generate_verification_token($user->ID);
+            if ($this->email_handler->send_verification_reminder($user->ID, $token)) {
+                $sent++;
+            }
+        }
+
+        return $sent;
+    }
+
+    public function on_password_reset($user): void
+    {
+        if ($user instanceof \WP_User) {
+            $this->notify_password_change($user->ID);
+        }
+    }
+
+    public function on_profile_update($user_id, $old_user_data = null): void
+    {
+        $user = get_userdata((int) $user_id);
+        if ($user && $old_user_data && isset($old_user_data->user_pass) && $old_user_data->user_pass !== $user->user_pass) {
+            $this->notify_password_change($user->ID);
+        }
+    }
+
+    private function notify_password_change(int $user_id): void
+    {
+        static $done = [];
+        $settings = $this->feature->get_settings();
+        if (empty($settings['general']['password_changed_notice']) || isset($done[$user_id])) {
+            return;
+        }
+        $done[$user_id] = true;
+        $this->email_handler->send_password_changed_email($user_id);
+    }
+
+    public function filter_core_password_notice($send)
+    {
+        $settings = $this->feature->get_settings();
+
+        return empty($settings['general']['password_changed_notice']) ? $send : false;
     }
 
     /**

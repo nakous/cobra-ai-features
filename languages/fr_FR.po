@@ -7489,3 +7489,93 @@ msgstr "Les e-mails liés à votre compte et à vos achats restent envoyés."
 
 msgid "Save"
 msgstr "Enregistrer"
+
+msgid "Your email address is not confirmed yet. Confirm it to use your account fully."
+msgstr "Votre adresse e-mail n’est pas encore confirmée. Confirmez-la pour profiter pleinement de votre compte."
+
+msgid "Confirm my email address"
+msgstr "Confirmer mon adresse"
+
+msgid "This link expires in {expiry_time}. If you did not create this account, ignore this message: no other reminder will be sent."
+msgstr "Ce lien expire dans {expiry_time}. Si vous n’avez pas créé ce compte, ignorez ce message : aucun autre rappel ne sera envoyé."
+
+msgid "The password of your account on {site_name} was changed on {change_date}."
+msgstr "Le mot de passe de votre compte {site_name} a été modifié le {change_date}."
+
+msgid "If you did not make this change, choose a new password right away:"
+msgstr "Si vous n’êtes pas à l’origine de cette modification, choisissez tout de suite un nouveau mot de passe :"
+
+msgid "Your password was changed"
+msgstr "Votre mot de passe a été modifié"
+
+msgid "Verification reminder"
+msgstr "Rappel de vérification"
+
+msgid "Send one reminder, two days after registration, to the addresses not confirmed"
+msgstr "Envoyer un seul rappel, deux jours après l’inscription, aux adresses non confirmées"
+
+msgid "Password change notice"
+msgstr "Avis de changement de mot de passe"
+
+msgid "Warn the user by email when the password changes (replaces the WordPress message)"
+msgstr "Prévenir par e-mail quand le mot de passe change (remplace le message de WordPress)"
+
+msgid "Variables : {user_name}, {verification_link}, {expiry_time}"
+msgstr "Variables : {user_name}, {verification_link}, {expiry_time}"
+
+msgid "Password changed"
+msgstr "Mot de passe modifié"
+
+msgid "Variables : {user_name}, {site_name}, {change_date}, {forgot_password_url}"
+msgstr "Variables : {user_name}, {site_name}, {change_date}, {forgot_password_url}"
+
+msgid "We received your message (no. %d)"
+msgstr "Nous avons bien reçu votre message (n° %d)"
+
+msgid "Contact messages without answer: %d"
+msgstr "Messages de contact sans réponse : %d"
+
+msgid "Hello,"
+msgstr "Bonjour,"
+
+msgid "We received your message on {{site_name}}. Its number is {{id}}."
+msgstr "Nous avons bien reçu votre message envoyé sur {{site_name}}. Il porte le numéro {{id}}."
+
+msgid "We will answer you by email as soon as possible."
+msgstr "Nous vous répondrons par e-mail dès que possible."
+
+msgid "If you did not send this message, ignore this email."
+msgstr "Si vous n’avez pas envoyé ce message, ignorez cet e-mail."
+
+msgid "{{name}} ({{email}}) replied to message no. {{id}}: {{subject}}"
+msgstr "{{name}} ({{email}}) a répondu au message n° {{id}} : {{subject}}"
+
+msgid "Original message:"
+msgstr "Message d’origine :"
+
+msgid "View in the admin"
+msgstr "Voir dans l’administration"
+
+msgid "These messages received on {{site_name}} have had no answer for more than 48 hours ({{count}}):"
+msgstr "Ces messages reçus sur {{site_name}} attendent une réponse depuis plus de 48 heures ({{count}}) :"
+
+msgid "Acknowledgment"
+msgstr "Accusé de réception"
+
+msgid "Confirm to the visitor that the message was received (nothing typed in the form is repeated)"
+msgstr "Confirmer au visiteur que le message est arrivé (rien de ce qu’il a saisi n’est répété)"
+
+msgid "Acknowledgment Email Template"
+msgstr "Modèle de l’accusé de réception"
+
+msgid "User Reply Notification Template"
+msgstr "Modèle de l’avis de réponse d’un utilisateur"
+
+msgid "Unanswered Messages"
+msgstr "Messages sans réponse"
+
+msgid "Remind the recipients once about the messages without answer after 48 hours"
+msgstr "Rappeler une fois aux destinataires les messages sans réponse après 48 heures"
+
+msgid "Unanswered Messages Template"
+msgstr "Modèle du rappel des messages sans réponse"

@@ -87,6 +87,8 @@ class Feature extends FeatureBase
                 'disable_admin_menu' => true,
                 'use_recaptcha' => true,
                 'default_role' => 'pending',
+                'verification_reminder' => false,
+                'password_changed_notice' => true,
             ],
             'pages' => [
                 'login' => '',
@@ -105,6 +107,8 @@ class Feature extends FeatureBase
                 'global_template' => $this->get_default_email_template(),
                 'verification' => $this->get_default_verification_email(),
                 'confirmation' => $this->get_default_confirmation_email(),
+                'verification_reminder' => $this->get_default_reminder_email(),
+                'password_changed' => $this->get_default_password_changed_email(),
             ],
             'fields' => [
                 'username' => ['enabled' => true, 'required' => true],
@@ -211,6 +215,15 @@ class Feature extends FeatureBase
         add_action('wp_ajax_cobra_resend_verification', [$this->registration, 'handle_resend_verification']);
         (new EmailVerification($this->registration))->hooks();
         (new Notifications())->hooks();
+
+        // Reminder to confirm the address (two days after registration, once)
+        add_action(UserRegistrationHandler::REMINDER_CRON, [$this->registration, 'send_verification_reminders']);
+        add_action('init', [$this->registration, 'schedule_reminders']);
+
+        // "Your password was changed" notice, which replaces the one of WordPress
+        add_action('after_password_reset', [$this->registration, 'on_password_reset'], 20, 1);
+        add_action('profile_update', [$this->registration, 'on_profile_update'], 20, 2);
+        add_filter('send_password_change_email', [$this->registration, 'filter_core_password_notice']);
         // Account page « change password » form, handled before any output.
         add_action('template_redirect', [$this->shortcode, 'handle_password_change']);
         // WordPress' own reset screen (wp-login.php) follows the same password rule.
@@ -296,6 +309,27 @@ class Feature extends FeatureBase
 
         wp_safe_redirect(wp_get_referer() ?: admin_url('users.php'));
         exit;
+    }
+
+    /**
+     * Default text of the verification reminder
+     */
+    private function get_default_reminder_email(): string
+    {
+        return '<p>' . __('Hello {user_name},', 'cobra-ai') . '</p>'
+            . '<p>' . __('Your email address is not confirmed yet. Confirm it to use your account fully.', 'cobra-ai') . '</p>'
+            . '<p style="text-align:center;margin:28px 0;"><a href="{verification_link}" style="display:inline-block;background:{{brand_color}};color:#ffffff;font-weight:bold;padding:12px 30px;text-decoration:none;border-radius:4px;">' . __('Confirm my email address', 'cobra-ai') . '</a></p>'
+            . '<p style="font-size:14px;color:#666666;">' . __('This link expires in {expiry_time}. If you did not create this account, ignore this message: no other reminder will be sent.', 'cobra-ai') . '</p>';
+    }
+
+    /**
+     * Default text of the "password changed" notice
+     */
+    private function get_default_password_changed_email(): string
+    {
+        return '<p>' . __('Hello {user_name},', 'cobra-ai') . '</p>'
+            . '<p>' . __('The password of your account on {site_name} was changed on {change_date}.', 'cobra-ai') . '</p>'
+            . '<p>' . __('If you did not make this change, choose a new password right away:', 'cobra-ai') . ' <a href="{forgot_password_url}">' . __('Reset Password', 'cobra-ai') . '</a></p>';
     }
 
     /**
@@ -871,6 +905,8 @@ class Feature extends FeatureBase
             // Set boolean values properly from form input
             $validated_general['disable_admin_menu'] = isset($settings['general']['disable_admin_menu']) && $settings['general']['disable_admin_menu'];
             $validated_general['use_recaptcha'] = isset($settings['general']['use_recaptcha']) && $settings['general']['use_recaptcha'];
+            $validated_general['verification_reminder'] = !empty($settings['general']['verification_reminder']);
+            $validated_general['password_changed_notice'] = !empty($settings['general']['password_changed_notice']);
 
             // Handle default role
             if (!empty($settings['general']['default_role'])) {
@@ -1245,7 +1281,7 @@ class Feature extends FeatureBase
 
     protected function is_html_allowed_field(string $key): bool
     {
-        $allowed_html_fields = ['global_template', 'verification', 'confirmation'];
+        $allowed_html_fields = ['global_template', 'verification', 'confirmation', 'verification_reminder', 'password_changed'];
 
         return in_array($key, $allowed_html_fields, true);
     }

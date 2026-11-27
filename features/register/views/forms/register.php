@@ -234,13 +234,8 @@ do_action('cobra_before_register_form');
     }
 
     .cobra-form-row select {
-        width: 100%;
         min-height: 44px;
-        padding: 10px 12px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
         background: #fff;
-        font-size: 16px;
     }
 
     .cobra-form-row input[type="text"],

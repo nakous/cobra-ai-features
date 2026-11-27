@@ -238,6 +238,47 @@ $recaptcha_available = $recaptcha_feature && method_exists($recaptcha_feature, '
                             </p>
                         </td>
                     </tr>
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Acknowledgment', 'cobra-ai'); ?></th>
+                        <td>
+                            <input type="hidden" name="settings[acknowledgment][enabled]" value="0">
+                            <label><input type="checkbox" name="settings[acknowledgment][enabled]" value="1" <?php checked(!empty($settings['acknowledgment']['enabled'])); ?>>
+                                <?php echo esc_html__('Confirm to the visitor that the message was received (nothing typed in the form is repeated)', 'cobra-ai'); ?></label>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><label for="ack_email_template"><?php echo esc_html__('Acknowledgment Email Template', 'cobra-ai'); ?></label></th>
+                        <td>
+                            <textarea name="settings[ack_email_template]" id="ack_email_template" rows="8" class="large-text code"><?php echo esc_textarea(!empty($settings['ack_email_template']) ? $settings['ack_email_template'] : $this->get_default_ack_template()); ?></textarea>
+                            <p class="description"><code>{{site_name}}</code> <code>{{id}}</code></p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><label for="user_reply_email_template"><?php echo esc_html__('User Reply Notification Template', 'cobra-ai'); ?></label></th>
+                        <td>
+                            <textarea name="settings[user_reply_email_template]" id="user_reply_email_template" rows="8" class="large-text code"><?php echo esc_textarea(!empty($settings['user_reply_email_template']) ? $settings['user_reply_email_template'] : $this->get_default_user_reply_template()); ?></textarea>
+                            <p class="description"><code>{{name}}</code> <code>{{email}}</code> <code>{{id}}</code> <code>{{subject}}</code> <code>{{original}}</code> <code>{{reply}}</code> <code>{{admin_link}}</code></p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Unanswered Messages', 'cobra-ai'); ?></th>
+                        <td>
+                            <input type="hidden" name="settings[notifications][pending_reminder]" value="0">
+                            <label><input type="checkbox" name="settings[notifications][pending_reminder]" value="1" <?php checked(!empty($settings['notifications']['pending_reminder'])); ?>>
+                                <?php echo esc_html__('Remind the recipients once about the messages without answer after 48 hours', 'cobra-ai'); ?></label>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><label for="pending_reminder_email_template"><?php echo esc_html__('Unanswered Messages Template', 'cobra-ai'); ?></label></th>
+                        <td>
+                            <textarea name="settings[pending_reminder_email_template]" id="pending_reminder_email_template" rows="8" class="large-text code"><?php echo esc_textarea(!empty($settings['pending_reminder_email_template']) ? $settings['pending_reminder_email_template'] : $this->get_default_pending_template()); ?></textarea>
+                            <p class="description"><code>{{site_name}}</code> <code>{{count}}</code> <code>{{list}}</code></p>
+                        </td>
+                    </tr>
                 </table>
             </div>
             

@@ -80,6 +80,26 @@ $recaptcha_available = $this->is_recaptcha_available();
                     </td>
                 </tr>
                 <tr>
+                    <th scope="row"><?php _e('Verification reminder', 'cobra-ai'); ?></th>
+                    <td>
+                        <label>
+                            <input type="hidden" name="settings[general][verification_reminder]" value="0">
+                            <input type="checkbox" name="settings[general][verification_reminder]" value="1" <?php checked(!empty($settings['general']['verification_reminder'])); ?>>
+                            <?php _e('Send one reminder, two days after registration, to the addresses not confirmed', 'cobra-ai'); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php _e('Password change notice', 'cobra-ai'); ?></th>
+                    <td>
+                        <label>
+                            <input type="hidden" name="settings[general][password_changed_notice]" value="0">
+                            <input type="checkbox" name="settings[general][password_changed_notice]" value="1" <?php checked(!empty($settings['general']['password_changed_notice'])); ?>>
+                            <?php _e('Warn the user by email when the password changes (replaces the WordPress message)', 'cobra-ai'); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row"><?php _e('Default Role', 'cobra-ai'); ?></th>
                     <td>
                         <select name="settings[general][default_role]">
@@ -564,6 +584,18 @@ $recaptcha_available = $this->is_recaptcha_available();
                 <p class="description">
                     <?php _e('Variables : {user_name}, {login_link}', 'cobra-ai'); ?>
                 </p>
+
+                <h3><?php _e('Verification reminder', 'cobra-ai'); ?></h3>
+                <textarea name="settings[emails][verification_reminder]" rows="10"
+                    style="width:100%;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;box-sizing:border-box;"
+                ><?php echo esc_textarea($settings['emails']['verification_reminder']); ?></textarea>
+                <p class="description"><?php _e('Variables : {user_name}, {verification_link}, {expiry_time}', 'cobra-ai'); ?></p>
+
+                <h3><?php _e('Password changed', 'cobra-ai'); ?></h3>
+                <textarea name="settings[emails][password_changed]" rows="10"
+                    style="width:100%;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;box-sizing:border-box;"
+                ><?php echo esc_textarea($settings['emails']['password_changed']); ?></textarea>
+                <p class="description"><?php _e('Variables : {user_name}, {site_name}, {change_date}, {forgot_password_url}', 'cobra-ai'); ?></p>
 
             </div>
 
