@@ -562,7 +562,8 @@ class Feature extends FeatureBase
         );
         
         // Send the email
-        $mail_sent = wp_mail($to, $subject, $email_body, $headers);
+        $email_body = $this->apply_email_context($email_body, 'reply', $to);
+        $mail_sent = \CobraAI\SharedEmailLayout::send($to, $subject, $email_body, $headers);
         
         wp_send_json_success([
             'message' => __('Response sent successfully.', 'cobra-ai'),
@@ -638,8 +639,19 @@ class Feature extends FeatureBase
         
         // Send to each recipient
         foreach ($recipients as $recipient) {
-            wp_mail($recipient, $subject, $email_body, $headers);
+            \CobraAI\SharedEmailLayout::send($recipient, $subject, $this->apply_email_context($email_body, 'notification', $recipient), $headers);
         }
+    }
+
+    /**
+     * Applies the site context (brand colour, filter cobra_ai_email_context) to a contact message.
+     */
+    private function apply_email_context(string $html, string $type, string $email = ''): string
+    {
+        $context = \CobraAI\SharedEmailLayout::context(0, 'contact_' . $type, $email);
+        $color = sanitize_hex_color($context['brand_color']) ?: \CobraAI\SharedEmailLayout::DEFAULT_COLOR;
+
+        return str_replace('{{brand_color}}', $color, $html);
     }
 
     public function get_default_notification_template(): string
@@ -653,7 +665,7 @@ class Feature extends FeatureBase
                         .header { background-color: #f8f9fa; padding: 15px; text-align: center; }
                         .content { padding: 20px; background-color: #fff; }
                         .footer { padding: 15px; text-align: center; font-size: 0.8em; color: #777; }
-                        .btn { display: inline-block; padding: 10px 20px; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 4px; }
+                        .btn { display: inline-block; padding: 10px 20px; background-color: {{brand_color}}; color: #fff; text-decoration: none; border-radius: 4px; }
                     </style>
                 </head>
                 <body>
@@ -690,7 +702,7 @@ class Feature extends FeatureBase
                         .container { max-width: 600px; margin: 0 auto; padding: 20px; }
                         .header { background-color: #f8f9fa; padding: 15px; text-align: center; }
                         .content { padding: 20px; background-color: #fff; }
-                        .message { padding: 15px; background-color: #f8f9fa; border-left: 4px solid #007bff; margin: 20px 0; }
+                        .message { padding: 15px; background-color: #f8f9fa; border-left: 4px solid {{brand_color}}; margin: 20px 0; }
                         .footer { padding: 15px; text-align: center; font-size: 0.8em; color: #777; }
                     </style>
                 </head>

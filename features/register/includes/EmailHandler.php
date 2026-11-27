@@ -51,7 +51,9 @@ class EmailHandler
             $user->user_email,
             __('Verify Your Email Address', 'cobra-ai'),
             $template,
-            $variables
+            $variables,
+            'verification',
+            $user_id
         );
     }
 
@@ -84,7 +86,9 @@ class EmailHandler
             $user->user_email,
             __('Email Verification Successful', 'cobra-ai'),
             $template,
-            $variables
+            $variables,
+            'confirmation',
+            $user_id
         );
     }
 
@@ -112,7 +116,9 @@ class EmailHandler
             $user->user_email,
             __('Account Approved', 'cobra-ai'),
             $template,
-            $variables
+            $variables,
+            'approval',
+            $user_id
         );
     }
 
@@ -136,7 +142,9 @@ class EmailHandler
             $user->user_email,
             __('Account Application Status', 'cobra-ai'),
             $template,
-            $variables
+            $variables,
+            'rejection',
+            $user_id
         );
     }
 
@@ -171,7 +179,9 @@ class EmailHandler
             $user->user_email,
             __('Password Reset Request', 'cobra-ai'),
             $template,
-            $variables
+            $variables,
+            'password_reset',
+            $user_id
         );
     }
 
@@ -203,38 +213,30 @@ class EmailHandler
             $admin_email,
             $subject,
             $template,
-            $variables
+            $variables,
+            'admin_notification'
         );
     }
 
     /**
      * Send email
+     *
+     * @param string $type    Identifier of the message, given to the filter cobra_ai_email_context.
+     * @param int    $user_id Recipient account (0 for the administrator).
      */
-    private function send_email(string $to, string $subject, string $template, array $variables = []): bool
+    private function send_email(string $to, string $subject, string $template, array $variables = [], string $type = '', int $user_id = 0): bool
     {
         try {
-            // Replace variables in content template
-            $content = $this->replace_variables($template, $variables);
+            $context = \CobraAI\SharedEmailLayout::context($user_id, $type, $to);
 
-            // Use shared layout and footer
-            $layout = \CobraAI\SharedEmailLayout::get_layout();
-            $footer = \CobraAI\SharedEmailLayout::get_footer();
+            // Replace variables in content template ({{brand_color}} and {{site_name}} come from the context)
+            $content = $this->replace_variables($template, array_merge([
+                'brand_color' => $context['brand_color'],
+                'site_name'   => $context['site_name'],
+            ], $variables));
 
-            $footer_vars = [
-                'site_name'       => get_bloginfo('name'),
-                'site_url'        => home_url(),
-                'unsubscribe_url' => home_url(),
-            ];
-            $footer = $this->replace_variables($footer, $footer_vars);
-
-            $body = $this->replace_variables($layout, [
-                'site_name' => get_bloginfo('name'),
-                'site_url'  => home_url(),
-                'subject'   => $subject,
-                'header'    => $subject,
-                'content'   => $content,
-                'footer'    => $footer,
-            ]);
+            // Account e-mails are transactional: no unsubscribe link
+            $body = \CobraAI\SharedEmailLayout::render($content, array_merge($context, ['subject' => $subject]));
 
             // Sender: the one configured in the SMTP module when it is active, otherwise the site administrator
             $sender = apply_filters('cobra_ai_email_sender', [
@@ -242,14 +244,12 @@ class EmailHandler
                 'email' => get_option('admin_email'),
             ]);
 
-            // Set headers
             $headers = [
                 'Content-Type: text/html; charset=UTF-8',
                 'From: ' . wp_specialchars_decode($sender['name'], ENT_QUOTES) . ' <' . $sender['email'] . '>'
             ];
 
-            // Send email
-            return wp_mail($to, $subject, $body, $headers);
+            return \CobraAI\SharedEmailLayout::send($to, $subject, $body, $headers);
         } catch (\Exception $e) {
             error_log('Email sending failed: ' . $e->getMessage());
             return false;
