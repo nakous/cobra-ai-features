@@ -297,16 +297,21 @@
             const password = this.$password.val();
             const missing = [];
 
-            // Only check minimum length
+            // Same rule as the server: length, one letter, one number
             if (password.length < PASSWORD_CRITERIA.minLength) {
                 missing.push(cobraAIRegister.i18n.passwordTooShort);
+            }
+            if (!/\p{L}/u.test(password)) {
+                missing.push(cobraAIRegister.i18n.passwordNeedsLetter);
+            }
+            if (!PASSWORD_CRITERIA.hasNumbers.test(password)) {
+                missing.push(cobraAIRegister.i18n.passwordNeedsNumber);
             }
 
             // Store missing requirements for error message
             this.passwordMissing = missing;
 
-            // Password is acceptable if it meets minimum length
-            return password.length >= PASSWORD_CRITERIA.minLength;
+            return missing.length === 0;
         }
 
         showFieldError($field, message) {

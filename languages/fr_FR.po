@@ -7255,3 +7255,39 @@ msgstr "Si un compte correspond, les instructions de réinitialisation ont été
 
 msgid "Your password must be at least %d characters long and include a letter and a number."
 msgstr "Votre mot de passe doit contenir au moins %d caractères, avec une lettre et un chiffre."
+
+msgid "Password must be at least 8 characters long and include a letter and a number."
+msgstr "Le mot de passe doit contenir au moins 8 caractères, avec une lettre et un chiffre."
+
+msgid "Contains a letter"
+msgstr "Contient une lettre"
+
+msgid "Include at least one letter"
+msgstr "Ajoutez au moins une lettre"
+
+msgid "Confirm your email address"
+msgstr "Confirmez votre adresse e-mail"
+
+msgid "A confirmation link can be sent to %s."
+msgstr "Un lien de confirmation peut être envoyé à %s."
+
+msgid "Send the confirmation email"
+msgstr "Envoyer l'e-mail de confirmation"
+
+msgid "Also check your spam folder. The link is valid for 24 hours."
+msgstr "Pensez à vérifier vos spams. Le lien est valable 24 heures."
+
+msgid "Wrong address?"
+msgstr "Mauvaise adresse ?"
+
+msgid "Contact us"
+msgstr "Contactez-nous"
+
+msgid "Please wait %d seconds before sending a new email."
+msgstr "Patientez %d secondes avant un nouvel envoi."
+
+msgid "You have reached today's limit. Please try again tomorrow."
+msgstr "Limite d'envois atteinte pour aujourd'hui. Réessayez demain."
+
+msgid "Your email address is not confirmed yet."
+msgstr "Votre adresse e-mail n'est pas encore confirmée."

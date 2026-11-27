@@ -112,12 +112,26 @@ class UserRegistrationHandler
             return;
         }
 
+        $limited = !current_user_can('manage_options');
+        if ($limited && ($refusal = EmailVerification::send_refusal($user_id)) !== '') {
+            wp_send_json_error(['message' => $refusal]);
+            return;
+        }
+        if (!empty($_POST['return_url'])) {
+            EmailVerification::set_return_url($user_id, esc_url_raw(wp_unslash($_POST['return_url'])));
+        }
+
         try {
             // Generate verification token
             $token = $this->generate_verification_token($user_id);
 
             // Send verification email
-            $this->email_handler->send_verification_email($user_id, $token);
+            if (!$this->email_handler->send_verification_email($user_id, $token)) {
+                throw new \Exception('verification email not sent');
+            }
+            if ($limited) {
+                EmailVerification::record_send($user_id);
+            }
 
             wp_send_json_success([
                 'message' => __('Verification email sent successfully.', 'cobra-ai')
@@ -154,23 +168,15 @@ class UserRegistrationHandler
                 // throw new \Exception(__('Invalid or expired verification token.', 'cobra-ai'));
             }
 
-            // Update user status
-            update_user_meta($user_id, '_email_verified', true);
+            $this->mark_verified($user_id, true);
 
-            // Update user role if verification successful
-            $user = get_user_by('id', $user_id);
-            if ($user && $user->roles[0] === 'pending') {
-                $user->set_role('subscriber');
+            // Still signed in as this user: back to the page the confirmation was asked from.
+            $return_url = (string) get_user_meta($user_id, EmailVerification::META_RETURN, true);
+            delete_user_meta($user_id, EmailVerification::META_RETURN);
+            if ($return_url !== '' && get_current_user_id() === $user_id) {
+                wp_safe_redirect(add_query_arg(['verified' => '1'], $return_url));
+                exit;
             }
-
-            // Log verification
-            $this->log_action($user_id, 'verify', 'completed');
-
-            // Send confirmation email
-            $this->email_handler->send_confirmation_email($user_id);
-
-            // Notify other features (e.g. email-marketing onboarding)
-            do_action('cobra_register_user_confirmed', $user_id);
 
             // Redirect to login page with success message
             $redirect_url = add_query_arg(
@@ -183,6 +189,29 @@ class UserRegistrationHandler
             $this->log_action($user_id ?? 0, 'verify', 'failed', ['error' => $e->getMessage()]);
             wp_die($e->getMessage());
         }
+    }
+
+    /** Records that the address of this account is confirmed. */
+    public function mark_verified(int $user_id, bool $send_confirmation = false): void
+    {
+        // Update user status
+        update_user_meta($user_id, '_email_verified', true);
+
+        // Update user role if verification successful
+        $user = get_user_by('id', $user_id);
+        if ($user && in_array('pending', (array) $user->roles, true)) {
+            $user->set_role('subscriber');
+        }
+
+        // Log verification
+        $this->log_action($user_id, 'verify', 'completed');
+
+        if ($send_confirmation) {
+            $this->email_handler->send_confirmation_email($user_id);
+        }
+
+        // Notify other features (e.g. email-marketing onboarding)
+        do_action('cobra_register_user_confirmed', $user_id);
     }
 
     /**
@@ -230,6 +259,9 @@ class UserRegistrationHandler
         // Validate password
         if ($data['password'] !== $data['confirm_password']) {
             throw new \Exception(__('Passwords do not match.', 'cobra-ai'));
+        }
+        if (($weak = PasswordPolicy::error((string) $data['password'])) !== '') {
+            throw new \Exception($weak);
         }
 
         // Create user

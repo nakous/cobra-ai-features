@@ -18,19 +18,9 @@ $current_user = wp_get_current_user();
         </div>
     <?php endif; ?>
     <?php
-    // show message if the account is not verified
-
-    if (!get_user_meta($user->ID, '_email_verified', true)): ?>
-        <div class="cobra-message error">
-            <p><?php _e('Your account is not verified. Please check your email for verification link.', 'cobra-ai'); ?></p>
-            <!-- resend new verification link  -->
-            <p><?php _e('If you did not receive the email, click the button below to resend the verification email.', 'cobra-ai'); ?></p>
-            <button type="button" class="cobra-button send-verification-email"
-                data-user-id="<?php echo esc_attr($user->ID); ?>">
-                <?php _e('Resend Verification Email', 'cobra-ai'); ?>
-            </button>
-        </div>
-    <?php endif; ?>
+    // Address not confirmed yet: notice with the button that sends the confirmation e-mail.
+    echo apply_filters('cobra_register_verification_notice', '', $user->ID, ['title' => __('Your email address is not confirmed yet.', 'cobra-ai')]);
+    ?>
     <?php if ($success): ?>
         <div class="cobra-message success">
             <p><?php _e('Your profile has been updated successfully.', 'cobra-ai'); ?></p>
@@ -183,6 +173,7 @@ $current_user = wp_get_current_user();
                     required
                     minlength="8">
                 <div class="password-strength"></div>
+                <p class="description"><?php _e('Password must be at least 8 characters long and include a letter and a number.', 'cobra-ai'); ?></p>
             </div>
 
             <div class="cobra-form-row">
@@ -646,33 +637,6 @@ $current_user = wp_get_current_user();
                 .find('.spinner').remove();
 
             alert('<?php echo esc_js(__('An error occurred. Please try again.', 'cobra-ai')); ?>');
-        });
-
-        // Resend verification email
-        $('.send-verification-email').on('click', function() {
-            var userId = $(this).data('user-id');
-
-            if (confirm('<?php echo esc_js(__('Resend verification email?', 'cobra-ai')); ?>')) {
-                $.ajax({
-                    url: cobraAIRegister.ajax_url,
-                    type: 'POST',
-                    data: {
-                        action: 'cobra_resend_verification',
-                        user_id: userId,
-                        nonce: cobraAIRegister.nonce
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            alert('<?php echo esc_js(__('Verification email has been sent.', 'cobra-ai')); ?>');
-                        } else {
-                            alert(response.data.message);
-                        }
-                    },
-                    error: function() {
-                        alert('<?php echo esc_js(__('Failed to resend verification email. Please try again.', 'cobra-ai')); ?>');
-                    }
-                });
-            }
         });
     });
 </script>

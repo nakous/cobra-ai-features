@@ -81,7 +81,7 @@ $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
                     <span class="strength-text"></span>
                 </div>
                 <p class="description">
-                    <?php _e('Password must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters.', 'cobra-ai'); ?>
+                    <?php _e('Password must be at least 8 characters long and include a letter and a number.', 'cobra-ai'); ?>
                 </p>
             </div>
 
@@ -132,21 +132,13 @@ $is_valid_key = $this->verify_reset_key($user_id, $reset_key);
                     <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('At least 8 characters long', 'cobra-ai'); ?>
                 </li>
-                <li class="requirement" data-requirement="uppercase">
+                <li class="requirement" data-requirement="letter">
                     <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
-                    <?php _e('Contains uppercase letter', 'cobra-ai'); ?>
-                </li>
-                <li class="requirement" data-requirement="lowercase">
-                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
-                    <?php _e('Contains lowercase letter', 'cobra-ai'); ?>
+                    <?php _e('Contains a letter', 'cobra-ai'); ?>
                 </li>
                 <li class="requirement" data-requirement="number">
                     <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
                     <?php _e('Contains number', 'cobra-ai'); ?>
-                </li>
-                <li class="requirement" data-requirement="special">
-                    <span class="requirement-icon"><span class="requirement-icon__yes"><?php echo cobra_ai_icon('check'); ?></span><span class="requirement-icon__no"><?php echo cobra_ai_icon('close'); ?></span></span>
-                    <?php _e('Contains special character', 'cobra-ai'); ?>
                 </li>
             </ul>
         </div>
@@ -303,10 +295,8 @@ jQuery(document).ready(function($) {
     const confirmInput = $('#confirm_password');
     const requirements = {
         length: /.{8,}/,
-        uppercase: /[A-Z]/,
-        lowercase: /[a-z]/,
-        number: /[0-9]/,
-        special: /[^A-Za-z0-9]/
+        letter: /\p{L}/u,
+        number: /[0-9]/
     };
 
     // Password strength check

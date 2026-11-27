@@ -65,6 +65,7 @@ class Feature extends FeatureBase
         require_once __DIR__ . '/includes/ShortcodeHandler.php';
         require_once __DIR__ . '/includes/LoginProtection.php';
         require_once __DIR__ . '/includes/PasswordPolicy.php';
+        require_once __DIR__ . '/includes/EmailVerification.php';
 
         // Initialize components
         $this->init_components();
@@ -216,8 +217,11 @@ class Feature extends FeatureBase
         add_action('wp_ajax_cobra_reset_page_setting', [$this, 'handle_reset_page_setting']);
         // resend_verification
         add_action('wp_ajax_cobra_resend_verification', [$this->registration, 'handle_resend_verification']);
+        (new EmailVerification($this->registration))->hooks();
         // Account page « change password » form, handled before any output.
         add_action('template_redirect', [$this->shortcode, 'handle_password_change']);
+        // WordPress' own reset screen (wp-login.php) follows the same password rule.
+        add_action('validate_password_reset', [$this, 'validate_core_password_reset'], 10, 1);
         
         // Add resend verification link to user row actions
         add_filter('user_row_actions', [$this, 'add_resend_verification_action'], 10, 2);
@@ -391,6 +395,16 @@ class Feature extends FeatureBase
         /* Back‑compat for bookmarked links that still use ?orderby=created_at */
         if ( 'created_at' === $q->get( 'orderby' ) ) {
             $q->set( 'orderby', 'user_registered' );
+        }
+    }
+
+    /** Applies the password rule to the password chosen on wp-login.php. */
+    public function validate_core_password_reset($errors): void
+    {
+        $password = isset($_POST['pass1']) ? (string) $_POST['pass1'] : '';
+        $message  = $password !== '' ? PasswordPolicy::error($password) : '';
+        if ($message !== '' && $errors instanceof \WP_Error) {
+            $errors->add('weak_password', $message);
         }
     }
 
@@ -1158,6 +1172,7 @@ class Feature extends FeatureBase
             'passwordNeedsUpper' => __('Add uppercase letter', 'cobra-ai'),
             'passwordNeedsLower' => __('Add lowercase letter', 'cobra-ai'),
             'passwordNeedsNumber' => __('Add number', 'cobra-ai'),
+            'passwordNeedsLetter' => __('Include at least one letter', 'cobra-ai'),
             'passwordNeedsSpecial' => __('Add special character', 'cobra-ai'),
             'passwordTooLong' => __('Password must be less than 60 characters', 'cobra-ai'),
             'veryWeak' => __('Very Weak', 'cobra-ai'),

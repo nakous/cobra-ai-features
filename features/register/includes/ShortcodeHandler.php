@@ -634,7 +634,8 @@ class ShortcodeHandler
 
         // Generate reset key and send email
         $key = wp_generate_password(20, false);
-        update_user_meta($user->ID, '_password_reset_key', $key);
+        // Only a fingerprint is stored: the key itself only exists in the e-mail.
+        update_user_meta($user->ID, '_password_reset_key', hash('sha256', $key));
         update_user_meta($user->ID, '_password_reset_expiry', time() + (24 * HOUR_IN_SECONDS));
 
         $email_handler = new EmailHandler($this->feature);
@@ -678,6 +679,11 @@ class ShortcodeHandler
 
         if ($password !== $confirm_password) {
             $errors->add('password_mismatch', __('Passwords do not match.', 'cobra-ai'));
+            return [$errors, false];
+        }
+
+        if (($weak = PasswordPolicy::error((string) $password)) !== '') {
+            $errors->add('weak_password', $weak);
             return [$errors, false];
         }
 
@@ -742,7 +748,9 @@ class ShortcodeHandler
 
         foreach ($fields as $field => $config) {
             if ($config['enabled']) {
-                $data[$field] = isset($_POST[$field]) ? sanitize_text_field($_POST[$field]) : '';
+                // Passwords are kept as posted, like the login form, so that no character is lost.
+                $value = isset($_POST[$field]) ? (string) $_POST[$field] : '';
+                $data[$field] = in_array($field, ['password', 'confirm_password'], true) ? $value : sanitize_text_field($value);
             }
         }
 
@@ -868,7 +876,9 @@ class ShortcodeHandler
             return false;
         }
 
-        return hash_equals($stored_key, $key);
+        // Links sent before keys were hashed (20 characters, valid 24 hours) are still accepted.
+        return hash_equals($stored_key, hash('sha256', $key))
+            || (strlen($stored_key) === 20 && hash_equals($stored_key, $key));
     }
 
 
