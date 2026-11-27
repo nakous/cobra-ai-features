@@ -290,7 +290,7 @@ class RecaptchaHandler {
     /**
      * Test reCAPTCHA configuration
      */
-    public function test_configuration(array $settings = null): array {
+    public function test_configuration(?array $settings = null): array {
         try {
             if ($settings === null) {
                 $settings = $this->feature->get_settings();
