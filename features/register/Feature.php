@@ -133,6 +133,8 @@ class Feature extends FeatureBase
         // Initialize handlers
         $this->registration = new UserRegistrationHandler($this);
         $this->email = new EmailHandler($this);
+        // Generic event: welcome e-mail of an account created elsewhere (mobile application, social login)
+        add_action('cobra_register_send_welcome', [$this->email, 'send_welcome_once']);
         $this->shortcode = new ShortcodeHandler($this);
     }
 

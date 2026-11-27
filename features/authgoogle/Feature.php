@@ -685,6 +685,7 @@ class Feature extends FeatureBase
     
     // Manually fire user_register action to maintain compatibility
     do_action('user_register', $user_id);
+    do_action('cobra_authgoogle_user_created', $user_id);
     
     return $user_id;
 }

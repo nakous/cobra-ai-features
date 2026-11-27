@@ -82,7 +82,7 @@ class EmailHandler
         ];
 
         // Send email
-        return $this->send_email(
+        $sent = $this->send_email(
             $user->user_email,
             __('Email Verification Successful', 'cobra-ai'),
             $template,
@@ -90,6 +90,24 @@ class EmailHandler
             'confirmation',
             $user_id
         );
+        if ($sent) {
+            update_user_meta($user_id, '_cobra_welcome_sent', time());
+        }
+
+        return $sent;
+    }
+
+    /**
+     * Welcome e-mail of an account created without address verification (mobile application, social login).
+     * Sent once only. Triggered by the action cobra_register_send_welcome ($user_id).
+     */
+    public function send_welcome_once(int $user_id): bool
+    {
+        if (get_user_meta($user_id, '_cobra_welcome_sent', true) || EmailVerification::is_unverified($user_id)) {
+            return false;
+        }
+
+        return $this->send_confirmation_email($user_id);
     }
 
     /**
@@ -234,6 +252,9 @@ class EmailHandler
                 'brand_color' => $context['brand_color'],
                 'site_name'   => $context['site_name'],
             ], $variables));
+
+            // The site may add its own links after the text of a message
+            $content .= (string) apply_filters('cobra_ai_email_extra_content', '', $type, $user_id);
 
             // Account e-mails are transactional: no unsubscribe link
             $body = \CobraAI\SharedEmailLayout::render($content, array_merge($context, ['subject' => $subject]));
