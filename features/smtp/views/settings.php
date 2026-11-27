@@ -19,6 +19,7 @@ $tabs = [
     'smtp' => __('SMTP Settings', 'cobra-ai'),
     'pop' => __('POP Settings', 'cobra-ai'),
     'testing' => __('Test Email', 'cobra-ai'),
+    'exclusions' => __('Excluded Addresses', 'cobra-ai'),
 ];
 
 // Check for settings update
@@ -352,6 +353,72 @@ $updated = isset($_GET['settings-updated']) && $_GET['settings-updated'] === 'tr
                         <div id="test-email-result" class="hidden notice"></div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Excluded recipients -->
+            <?php $exclusions = $settings['exclusions']; ?>
+            <div id="exclusions" class="settings-tab <?php echo $current_tab === 'exclusions' ? 'active-tab' : ''; ?>">
+                <table class="form-table">
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Check before sending', 'cobra-ai'); ?></th>
+                        <td>
+                            <input type="hidden" name="settings[exclusions][enabled]" value="0">
+                            <label><input type="checkbox" name="settings[exclusions][enabled]" value="1" <?php checked(!empty($exclusions['enabled'])); ?>>
+                                <?php echo esc_html__('Do not send to unreachable addresses, spam complaints, deleted or blocked accounts', 'cobra-ai'); ?></label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Domain check', 'cobra-ai'); ?></th>
+                        <td>
+                            <input type="hidden" name="settings[exclusions][check_mx]" value="0">
+                            <label><input type="checkbox" name="settings[exclusions][check_mx]" value="1" <?php checked(!empty($exclusions['check_mx'])); ?>>
+                                <?php echo esc_html__('At registration, mark as unreachable an address whose domain has no mail server', 'cobra-ai'); ?></label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Webhook address', 'cobra-ai'); ?></th>
+                        <td>
+                            <input type="hidden" name="settings[exclusions][webhook_token]" value="<?php echo esc_attr($exclusions['webhook_token']); ?>">
+                            <?php if (!empty($exclusions['enabled']) && $exclusions['webhook_token'] !== '') : ?>
+                                <input type="text" readonly class="large-text code" onclick="this.select()" value="<?php echo esc_url(add_query_arg('token', $exclusions['webhook_token'], rest_url('cobra-ai/v1/email-events'))); ?>">
+                                <p class="description"><?php echo esc_html__('Give this address to your sending service (Brevo: transactional webhook) for the events delivered, hard bounce, soft bounce, invalid address, blocked and spam. Keep it secret.', 'cobra-ai'); ?></p>
+                            <?php else : ?>
+                                <p class="description"><?php echo esc_html__('Enable the check and save to get the address.', 'cobra-ai'); ?></p>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                </table>
+                <?php if (!empty($exclusions['enabled'])) :
+                    global $wpdb;
+                    $excluded = $wpdb->get_results("SELECT * FROM " . \CobraAI\Features\SMTP\Exclusions::table() . " WHERE state IN ('invalid','complaint') ORDER BY updated_at DESC LIMIT 100");
+                    $refused = (array) get_option(\CobraAI\Features\SMTP\Exclusions::OPT_LOG, []);
+                ?>
+                    <h3><?php echo esc_html__('Excluded addresses', 'cobra-ai'); ?></h3>
+                    <table class="widefat striped">
+                        <thead><tr><th><?php echo esc_html__('Address', 'cobra-ai'); ?></th><th><?php echo esc_html__('Reason', 'cobra-ai'); ?></th><th><?php echo esc_html__('Date', 'cobra-ai'); ?></th><th></th></tr></thead>
+                        <tbody>
+                        <?php foreach ($excluded as $row) : ?>
+                            <tr>
+                                <td><?php echo esc_html($row->email); ?></td>
+                                <td><?php echo esc_html($row->reason); ?></td>
+                                <td><?php echo esc_html(get_date_from_gmt($row->updated_at, get_option('date_format') . ' H:i')); ?></td>
+                                <td><a href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=cobra_email_reactivate&hash=' . $row->email_hash), 'cobra_email_reactivate_' . $row->email_hash)); ?>"><?php echo esc_html__('Allow again', 'cobra-ai'); ?></a></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        <?php if (!$excluded) : ?><tr><td colspan="4"><?php echo esc_html__('None.', 'cobra-ai'); ?></td></tr><?php endif; ?>
+                        </tbody>
+                    </table>
+                    <h3><?php echo esc_html__('Last messages not sent', 'cobra-ai'); ?></h3>
+                    <table class="widefat striped">
+                        <thead><tr><th><?php echo esc_html__('Date', 'cobra-ai'); ?></th><th><?php echo esc_html__('Address', 'cobra-ai'); ?></th><th><?php echo esc_html__('Reason', 'cobra-ai'); ?></th><th><?php echo esc_html__('Subject', 'cobra-ai'); ?></th></tr></thead>
+                        <tbody>
+                        <?php foreach (array_slice($refused, 0, 50) as $entry) : ?>
+                            <tr><td><?php echo esc_html(wp_date(get_option('date_format') . ' H:i', (int) $entry['time'])); ?></td><td><?php echo esc_html($entry['email']); ?></td><td><?php echo esc_html($entry['reason']); ?></td><td><?php echo esc_html($entry['subject']); ?></td></tr>
+                        <?php endforeach; ?>
+                        <?php if (!$refused) : ?><tr><td colspan="4"><?php echo esc_html__('None.', 'cobra-ai'); ?></td></tr><?php endif; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
             </div>
 
             <?php submit_button(); ?>

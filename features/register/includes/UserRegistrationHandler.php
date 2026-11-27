@@ -332,14 +332,14 @@ class UserRegistrationHandler
                 throw new \Exception(__('User not found.', 'cobra-ai'));
             }
 
+            // Send notification email while the account still has a role (an account without role gets no e-mail)
+            $this->email_handler->send_rejection_email($user_id);
+
             // Update user role
             $user->set_role('');
 
             // Log action
             $this->log_action($user_id, 'reject', 'completed');
-
-            // Send notification email
-            $this->email_handler->send_rejection_email($user_id);
 
             return true;
         } catch (\Exception $e) {

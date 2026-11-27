@@ -216,6 +216,10 @@ class Feature extends FeatureBase
         // Add resend verification link to user row actions
         add_filter('user_row_actions', [$this, 'add_resend_verification_action'], 10, 2);
         
+        // Block / unblock the e-mails of an account (user meta cobra_account_blocked)
+        add_filter('user_row_actions', [$this, 'add_block_action'], 11, 2);
+        add_action('admin_post_cobra_toggle_account_block', [$this, 'handle_toggle_block']);
+
         // Handle resend verification action (non-AJAX)
         add_action('admin_init', [$this, 'handle_resend_verification_action']);
         
@@ -253,6 +257,42 @@ class Feature extends FeatureBase
         if ($disable_admin) {
             $this->disable_admin_menu();
         }
+    }
+
+    /**
+     * "Block" / "Unblock" link of the users list: a blocked account receives no e-mail
+     * (checked by the SMTP module, option "Excluded Addresses").
+     */
+    public function add_block_action($actions, $user)
+    {
+        if (!current_user_can('edit_user', $user->ID) || $user->ID === get_current_user_id()) {
+            return $actions;
+        }
+        $blocked = (bool) get_user_meta($user->ID, 'cobra_account_blocked', true);
+        $url = wp_nonce_url(admin_url('admin-post.php?action=cobra_toggle_account_block&user_id=' . $user->ID), 'cobra_toggle_account_block_' . $user->ID);
+        $actions['cobra_block'] = '<a href="' . esc_url($url) . '">' . esc_html($blocked ? __('Unblock e-mails', 'cobra-ai') : __('Block e-mails', 'cobra-ai')) . '</a>';
+
+        return $actions;
+    }
+
+    public function handle_toggle_block(): void
+    {
+        $user_id = isset($_GET['user_id']) ? absint($_GET['user_id']) : 0;
+        if (!$user_id || !current_user_can('edit_user', $user_id) || $user_id === get_current_user_id()) {
+            wp_die(esc_html__('You do not have permission to perform this action', 'cobra-ai'), 403);
+        }
+        check_admin_referer('cobra_toggle_account_block_' . $user_id);
+
+        $blocked = !get_user_meta($user_id, 'cobra_account_blocked', true);
+        if ($blocked) {
+            update_user_meta($user_id, 'cobra_account_blocked', time());
+        } else {
+            delete_user_meta($user_id, 'cobra_account_blocked');
+        }
+        do_action('cobra_register_account_block_changed', $user_id, $blocked);
+
+        wp_safe_redirect(wp_get_referer() ?: admin_url('users.php'));
+        exit;
     }
 
     /**

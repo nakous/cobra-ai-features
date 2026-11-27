@@ -7420,3 +7420,60 @@ msgstr "Adresse qui reçoit les réponses. Laisser vide pour répondre à l’ex
 
 msgid "Please enter a valid Reply-To Email Address"
 msgstr "Saisissez une adresse de réponse valide"
+
+msgid "Excluded Addresses"
+msgstr "Adresses exclues"
+
+msgid "Check before sending"
+msgstr "Contrôle avant envoi"
+
+msgid "Do not send to unreachable addresses, spam complaints, deleted or blocked accounts"
+msgstr "Ne pas écrire aux adresses injoignables, aux plaintes pour spam, aux comptes supprimés ou bloqués"
+
+msgid "Domain check"
+msgstr "Contrôle du domaine"
+
+msgid "At registration, mark as unreachable an address whose domain has no mail server"
+msgstr "À l’inscription, marquer injoignable une adresse dont le domaine n’a pas de serveur de messagerie"
+
+msgid "Webhook address"
+msgstr "Adresse du webhook"
+
+msgid "Give this address to your sending service (Brevo: transactional webhook) for the events delivered, hard bounce, soft bounce, invalid address, blocked and spam. Keep it secret."
+msgstr "Donnez cette adresse à votre service d’envoi (Brevo : webhook transactionnel) pour les événements délivré, rejet définitif, rejet temporaire, adresse non valable, bloqué et spam. Gardez-la secrète."
+
+msgid "Enable the check and save to get the address."
+msgstr "Activez le contrôle et enregistrez pour obtenir l’adresse."
+
+msgid "Excluded addresses"
+msgstr "Adresses exclues"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Allow again"
+msgstr "Autoriser de nouveau"
+
+msgid "None."
+msgstr "Aucune."
+
+msgid "Last messages not sent"
+msgstr "Derniers messages non envoyés"
+
+msgid "Delivery"
+msgstr "Envoi des e-mails"
+
+msgid "Unreachable address"
+msgstr "Adresse injoignable"
+
+msgid "Spam complaint"
+msgstr "Plainte pour spam"
+
+msgid "No e-mail (blocked)"
+msgstr "Aucun e-mail (bloqué)"
+
+msgid "Block e-mails"
+msgstr "Bloquer les e-mails"
+
+msgid "Unblock e-mails"
+msgstr "Débloquer les e-mails"

@@ -43,6 +43,13 @@ class Feature extends FeatureBase
         // Add phpmailer_init hook for SMTP configuration
         add_action('phpmailer_init', [$this, 'configure_phpmailer']);
 
+        // Excluded recipients (bounces, complaints, blocked accounts), when the option is enabled
+        require_once __DIR__ . '/includes/Exclusions.php';
+        $settings = $this->get_settings();
+        if (!empty($settings['exclusions']['enabled'])) {
+            (new Exclusions($settings))->hooks();
+        }
+
         // Let the other modules send with the same sender as the one configured here
         add_filter('cobra_ai_email_sender', [$this, 'filter_sender']);
 
@@ -76,6 +83,11 @@ class Feature extends FeatureBase
                 'port' => '110',
                 'username' => '',
                 'password' => '',
+            ],
+            'exclusions' => [
+                'enabled' => false,
+                'check_mx' => true,
+                'webhook_token' => '',
             ],
             'testing' => [
                 'recipient' => get_option('admin_email'),
@@ -338,6 +350,12 @@ class Feature extends FeatureBase
                 __('Please enter a valid Reply-To Email Address', 'cobra-ai')
             );
             $settings['reply_to'] = '';
+        }
+
+        // The webhook address stays the same until its token is emptied
+        if (!empty($settings['exclusions']['enabled'])) {
+            $token = preg_replace('/[^A-Za-z0-9]/', '', (string) ($settings['exclusions']['webhook_token'] ?? ''));
+            $settings['exclusions']['webhook_token'] = strlen($token) >= 24 ? $token : wp_generate_password(40, false, false);
         }
 
         // Validate SMTP settings
