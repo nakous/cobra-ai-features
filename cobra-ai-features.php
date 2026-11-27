@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Cobra AI Features
  * Description: Modular AI-powered features for WordPress
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Nakous Mustapha
  * Author URI: https://onlevelup.com
  * Text Domain: cobra-ai
@@ -30,7 +30,7 @@ final class CobraAI
     /**
      * Plugin version
      */
-    const VERSION = '2.1.0';
+    const VERSION = '2.2.0';
     
     /**
      * Core components
