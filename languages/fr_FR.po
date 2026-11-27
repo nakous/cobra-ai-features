@@ -7252,3 +7252,6 @@ msgstr "Identifiant ou mot de passe incorrect."
 
 msgid "If an account exists for these details, password reset instructions have been sent by email."
 msgstr "Si un compte correspond, les instructions de réinitialisation ont été envoyées par e-mail."
+
+msgid "Your password must be at least %d characters long and include a letter and a number."
+msgstr "Votre mot de passe doit contenir au moins %d caractères, avec une lettre et un chiffre."

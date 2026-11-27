@@ -64,6 +64,7 @@ class Feature extends FeatureBase
         require_once __DIR__ . '/includes/EmailHandler.php';
         require_once __DIR__ . '/includes/ShortcodeHandler.php';
         require_once __DIR__ . '/includes/LoginProtection.php';
+        require_once __DIR__ . '/includes/PasswordPolicy.php';
 
         // Initialize components
         $this->init_components();
@@ -215,6 +216,8 @@ class Feature extends FeatureBase
         add_action('wp_ajax_cobra_reset_page_setting', [$this, 'handle_reset_page_setting']);
         // resend_verification
         add_action('wp_ajax_cobra_resend_verification', [$this->registration, 'handle_resend_verification']);
+        // Account page « change password » form, handled before any output.
+        add_action('template_redirect', [$this->shortcode, 'handle_password_change']);
         
         // Add resend verification link to user row actions
         add_filter('user_row_actions', [$this, 'add_resend_verification_action'], 10, 2);

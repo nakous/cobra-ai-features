@@ -473,6 +473,47 @@ class ShortcodeHandler
         return ob_get_clean();
     }
 
+    /** Result of the password change form, handled before the page is rendered. */
+    private $password_result = null;
+
+    /**
+     * « Change password » form of the account page. Requires the form token and the current
+     * password; runs before any output so that the session cookie can be renewed.
+     */
+    public function handle_password_change(): void
+    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($_POST['cobra_change_password']) || !is_user_logged_in()) {
+            return;
+        }
+
+        $errors = new \WP_Error();
+        $user = wp_get_current_user();
+        $nonce = sanitize_text_field(wp_unslash($_POST['_password_nonce'] ?? ''));
+        // Passwords are kept as posted, like WordPress' own login and reset forms.
+        $current = (string) ($_POST['current_password'] ?? '');
+        $new = (string) ($_POST['new_password'] ?? '');
+
+        if (!wp_verify_nonce($nonce, 'cobra_change_password')) {
+            $errors->add('invalid_nonce', __('Invalid request.', 'cobra-ai'));
+        } elseif (!wp_check_password($current, $user->user_pass, $user->ID)) {
+            $errors->add('invalid_password', __('Current password is incorrect.', 'cobra-ai'));
+        } elseif ($new === '') {
+            $errors->add('empty_password', __('Please enter your new password.', 'cobra-ai'));
+        } elseif ($new !== (string) ($_POST['confirm_password'] ?? '')) {
+            $errors->add('password_mismatch', __('Passwords do not match.', 'cobra-ai'));
+        } elseif (($weak = PasswordPolicy::error($new)) !== '') {
+            $errors->add('weak_password', $weak);
+        } else {
+            // wp_update_user() renews the session of the current user.
+            $updated = wp_update_user(['ID' => $user->ID, 'user_pass' => $new]);
+            if (is_wp_error($updated)) {
+                $errors = $updated;
+            }
+        }
+
+        $this->password_result = [$errors, !$errors->has_errors()];
+    }
+
     /**
      * Account form shortcode
      */
@@ -497,27 +538,9 @@ class ShortcodeHandler
             list($errors, $success) = $this->process_account_update($user->ID);
         }
 
-        // change_password
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
-            $current_password = $_POST['current_password'] ?? '';
-
-            $user = wp_get_current_user();
-            $user_id = $user->ID;
-            $user = get_user_by('id', $user_id);
-            if (!$user || !wp_check_password($current_password, $user->user_pass, $user_id)) {
-                $errors->add('invalid_password', __('Current password is incorrect.', 'cobra-ai'));
-            }
-            $new_password = $_POST['new_password'] ?? '';
-            $confirm_password = $_POST['confirm_password'] ?? '';
-
-            if (empty($new_password)) {
-                $errors->add('empty_password', __('Please enter your new password.', 'cobra-ai'));
-            } elseif ($new_password !== $confirm_password) {
-                $errors->add('password_mismatch', __('Passwords do not match.', 'cobra-ai'));
-            } else {
-                wp_set_password($new_password, $user->ID);
-                $success = true;
-            }
+        // The password form is handled earlier, by handle_password_change().
+        if ($this->password_result !== null) {
+            list($errors, $success) = $this->password_result;
         }
 
         // Get enabled fields
