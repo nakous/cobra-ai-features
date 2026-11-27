@@ -318,7 +318,7 @@ class Feature extends FeatureBase
         } elseif ($is_google_app || $provider === 'google' || in_array($discovery, ['Google_Mobile', 'Google_Mobile_V2'], true)) {
             $auth       = 'Google (App)';
             $auth_color = '#e65100';
-        } elseif (in_array($discovery, ['Mobile', 'Mobile_V2'], true) || $base_source) {
+        } elseif ($discovery !== 'Web_Form' && (in_array($discovery, ['Mobile', 'Mobile_V2'], true) || $base_source)) {
             $auth       = 'API';
             $auth_color = '#6a1b9a';
         } else {
