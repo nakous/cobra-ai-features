@@ -327,10 +327,17 @@ $current_user = wp_get_current_user();
 
     .cobra-tabs {
         display: flex;
+        flex-wrap: wrap;
         list-style: none;
         padding: 0;
         margin: 0 !important;
         border-bottom: 1px solid #ddd;
+    }
+
+    @media (max-width: 576px) {
+        .cobra-tabs a {
+            padding: 12px 12px;
+        }
     }
 
     .cobra-tabs li {

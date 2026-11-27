@@ -94,7 +94,8 @@ class Notifications
             do_action('cobra_ai_notification_preference_changed', $user_id, (string) $key, $wanted);
         }
 
-        $back = wp_get_referer() ?: home_url('/');
+        // Back to the page which holds the form (wp_get_referer() is empty when it is the current page)
+        $back = get_queried_object_id() ? get_permalink(get_queried_object_id()) : (wp_get_raw_referer() ?: home_url('/'));
         wp_safe_redirect(add_query_arg('notifications', 'saved', $back) . '#notifications');
         exit;
     }
