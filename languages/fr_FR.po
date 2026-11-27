@@ -7408,3 +7408,15 @@ msgstr "L'utilisateur %s a répondu au message #%d:\n\nMessage original: %s\n\nR
 
 msgid "Y-m-d H:i"
 msgstr "d/m/Y à H:i"
+
+msgid "Reply-To Email Address"
+msgstr "Adresse de réponse (Reply-To)"
+
+msgid "Reply-To Name"
+msgstr "Nom de l’adresse de réponse"
+
+msgid "Address which receives the answers. Leave empty to reply to the sender."
+msgstr "Adresse qui reçoit les réponses. Laisser vide pour répondre à l’expéditeur."
+
+msgid "Please enter a valid Reply-To Email Address"
+msgstr "Saisissez une adresse de réponse valide"

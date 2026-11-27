@@ -236,10 +236,16 @@ class EmailHandler
                 'footer'    => $footer,
             ]);
 
+            // Sender: the one configured in the SMTP module when it is active, otherwise the site administrator
+            $sender = apply_filters('cobra_ai_email_sender', [
+                'name'  => get_bloginfo('name'),
+                'email' => get_option('admin_email'),
+            ]);
+
             // Set headers
             $headers = [
                 'Content-Type: text/html; charset=UTF-8',
-                'From: ' . get_bloginfo('name') . ' <' . get_option('admin_email') . '>'
+                'From: ' . wp_specialchars_decode($sender['name'], ENT_QUOTES) . ' <' . $sender['email'] . '>'
             ];
 
             // Send email

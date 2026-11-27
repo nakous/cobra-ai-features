@@ -43,6 +43,9 @@ class Feature extends FeatureBase
         // Add phpmailer_init hook for SMTP configuration
         add_action('phpmailer_init', [$this, 'configure_phpmailer']);
 
+        // Let the other modules send with the same sender as the one configured here
+        add_filter('cobra_ai_email_sender', [$this, 'filter_sender']);
+
         // Add test email functionality
         add_action('wp_ajax_cobra_ai_test_smtp_email', [$this, 'handle_test_email']);
     }
@@ -56,6 +59,8 @@ class Feature extends FeatureBase
             'enabled' => false,
             'from_email' => get_option('admin_email'),
             'from_name' => get_bloginfo('name'),
+            'reply_to' => '',
+            'reply_to_name' => '',
             'smtp' => [
                 'enabled' => false,
                 'host' => '',
@@ -102,6 +107,11 @@ class Feature extends FeatureBase
         // Set sender details
         if (!empty($settings['from_email'])) {
             $phpmailer->setFrom($settings['from_email'], $settings['from_name']);
+        }
+
+        // Reply-To: only for messages which do not define their own
+        if (!empty($settings['reply_to']) && is_email($settings['reply_to']) && !$phpmailer->getReplyToAddresses()) {
+            $phpmailer->addReplyTo($settings['reply_to'], (string) $settings['reply_to_name']);
         }
 
         // Configure SMTP if enabled
@@ -159,6 +169,25 @@ class Feature extends FeatureBase
 
         // Add action for logging
         $this->log('info', 'PHPMailer configured with custom settings');
+    }
+
+    /**
+     * Sender used by the other modules (filter cobra_ai_email_sender)
+     *
+     * @param array $sender ['name' => string, 'email' => string]
+     */
+    public function filter_sender(array $sender): array
+    {
+        $settings = $this->get_settings();
+
+        if (!empty($settings['enabled']) && !empty($settings['from_email']) && is_email($settings['from_email'])) {
+            return [
+                'name'  => !empty($settings['from_name']) ? $settings['from_name'] : $sender['name'],
+                'email' => $settings['from_email'],
+            ];
+        }
+
+        return $sender;
     }
 
     /**
@@ -300,6 +329,15 @@ class Feature extends FeatureBase
                 __('Please enter a valid From Email Address', 'cobra-ai')
             );
             $settings['from_email'] = get_option('admin_email');
+        }
+
+        if (!empty($settings['reply_to']) && !is_email($settings['reply_to'])) {
+            add_settings_error(
+                'cobra_ai_email_service',
+                'invalid_reply_to',
+                __('Please enter a valid Reply-To Email Address', 'cobra-ai')
+            );
+            $settings['reply_to'] = '';
         }
 
         // Validate SMTP settings

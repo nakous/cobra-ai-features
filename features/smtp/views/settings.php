@@ -101,6 +101,29 @@ $updated = isset($_GET['settings-updated']) && $_GET['settings-updated'] === 'tr
                             </p>
                         </td>
                     </tr>
+                    <tr>
+                        <th scope="row"><label for="reply-to"><?php echo esc_html__('Reply-To Email Address', 'cobra-ai'); ?></label></th>
+                        <td>
+                            <input type="email"
+                                id="reply-to"
+                                name="settings[reply_to]"
+                                value="<?php echo esc_attr($settings['reply_to']); ?>"
+                                class="regular-text">
+                            <p class="description">
+                                <?php echo esc_html__('Address which receives the answers. Leave empty to reply to the sender.', 'cobra-ai'); ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="reply-to-name"><?php echo esc_html__('Reply-To Name', 'cobra-ai'); ?></label></th>
+                        <td>
+                            <input type="text"
+                                id="reply-to-name"
+                                name="settings[reply_to_name]"
+                                value="<?php echo esc_attr($settings['reply_to_name']); ?>"
+                                class="regular-text">
+                        </td>
+                    </tr>
                 </table>
             </div>
 
