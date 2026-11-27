@@ -340,9 +340,6 @@ class ShortcodeHandler
             // Create user
             $registration_handler = new UserRegistrationHandler($this->feature);
             $user_id = $registration_handler->register_user($user_data);
-            if ($user_id && !is_wp_error($user_id)) {
-                ChoiceFields::save((int) $user_id);
-            }
 
             return [new \WP_Error(), true];
         } catch (\Exception $e) {

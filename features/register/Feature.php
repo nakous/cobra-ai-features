@@ -215,6 +215,8 @@ class Feature extends FeatureBase
         add_action('wp_ajax_cobra_resend_verification', [$this->registration, 'handle_resend_verification']);
         (new EmailVerification($this->registration))->hooks();
         (new Notifications())->hooks();
+        // Choices of the registration form, saved before the registration e-mails (priority 10)
+        add_action('user_register', [ChoiceFields::class, 'save'], 5);
 
         // Reminder to confirm the address (two days after registration, once)
         add_action(UserRegistrationHandler::REMINDER_CRON, [$this->registration, 'send_verification_reminders']);

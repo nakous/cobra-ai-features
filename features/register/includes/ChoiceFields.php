@@ -39,8 +39,9 @@ class ChoiceFields
     }
 
     /** Saves the posted choices; an empty choice removes the stored value. */
-    public static function save(int $user_id): void
+    public static function save($user_id): void
     {
+        $user_id = (int) $user_id;
         if (!isset($_POST[self::INPUT]) || !is_array($_POST[self::INPUT])) {
             return;
         }

@@ -430,10 +430,13 @@ class UserRegistrationHandler
     {
         static $done = [];
         $settings = $this->feature->get_settings();
-        if (empty($settings['general']['password_changed_notice']) || isset($done[$user_id])) {
+        $user = get_userdata($user_id);
+        // One notice per new password, even when two hooks report the same change
+        $change = $user ? $user_id . '|' . $user->user_pass : '';
+        if (empty($settings['general']['password_changed_notice']) || $change === '' || isset($done[$change])) {
             return;
         }
-        $done[$user_id] = true;
+        $done[$change] = true;
         $this->email_handler->send_password_changed_email($user_id);
     }
 
