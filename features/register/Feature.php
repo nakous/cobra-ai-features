@@ -416,7 +416,7 @@ class Feature extends FeatureBase
             $actions['resend_verification'] = sprintf(
                 '<a href="%s" onclick="return confirm(\'%s\');" style="color:#0073aa;">%s</a>',
                 esc_url($resend_url),
-                esc_js(__('Êtes-vous sûr de vouloir renvoyer l\'email de validation ?', 'cobra-ai')),
+                esc_js(__('Are you sure you want to resend the verification email?', 'cobra-ai')),
                 __('Renvoyer email validation', 'cobra-ai')
             );
             
@@ -431,8 +431,8 @@ class Feature extends FeatureBase
             $actions['confirm_email'] = sprintf(
                 '<a href="%s" onclick="return confirm(\'%s\');" style="color:#46b450;">%s</a>',
                 esc_url($confirm_url),
-                esc_js(__('Êtes-vous sûr de vouloir confirmer manuellement cet email ?', 'cobra-ai')),
-                __('✓ Confirmer email', 'cobra-ai')
+                esc_js(__('Are you sure you want to confirm this email manually?', 'cobra-ai')),
+                __('✓ Confirm email', 'cobra-ai')
             );
         }
         
@@ -468,12 +468,12 @@ class Feature extends FeatureBase
         
         // Verify nonce
         if (!wp_verify_nonce($_GET['_wpnonce'], 'resend_verification_' . $user_id)) {
-            wp_die(__('Action non autorisée.', 'cobra-ai'));
+            wp_die(__('Unauthorized action.', 'cobra-ai'));
         }
         
         // Check permissions
         if (!current_user_can('edit_users')) {
-            wp_die(__('Vous n\'avez pas la permission d\'effectuer cette action.', 'cobra-ai'));
+            wp_die(__('You do not have permission to perform this action.', 'cobra-ai'));
         }
         
         // Check if user exists
@@ -548,12 +548,12 @@ class Feature extends FeatureBase
         
         // Verify nonce
         if (!wp_verify_nonce($_GET['_wpnonce'], 'confirm_email_' . $user_id)) {
-            wp_die(__('Action non autorisée.', 'cobra-ai'));
+            wp_die(__('Unauthorized action.', 'cobra-ai'));
         }
         
         // Check permissions
         if (!current_user_can('edit_users')) {
-            wp_die(__('Vous n\'avez pas la permission d\'effectuer cette action.', 'cobra-ai'));
+            wp_die(__('You do not have permission to perform this action.', 'cobra-ai'));
         }
         
         // Check if user exists
@@ -636,25 +636,25 @@ class Feature extends FeatureBase
             case 'success':
                 $notice_class = 'notice-success';
                 $notice_message = sprintf(
-                    __('✅ Email de validation renvoyé avec succès à %s', 'cobra-ai'),
+                    __('✅ Verification email sent again to %s', 'cobra-ai'),
                     '<strong>' . esc_html($email) . '</strong>'
                 );
                 break;
             case 'already_verified':
                 $notice_class = 'notice-warning';
-                $notice_message = __('⚠️ Cet utilisateur a déjà validé son email.', 'cobra-ai');
+                $notice_message = __('⚠️ This user has already confirmed their email.', 'cobra-ai');
                 break;
             case 'user_not_found':
                 $notice_class = 'notice-error';
-                $notice_message = __('❌ Utilisateur non trouvé.', 'cobra-ai');
+                $notice_message = __('❌ User not found.', 'cobra-ai');
                 break;
             case 'email_failed':
                 $notice_class = 'notice-error';
-                $notice_message = __('❌ Échec de l\'envoi de l\'email. Vérifiez vos paramètres SMTP.', 'cobra-ai');
+                $notice_message = __('❌ The email could not be sent. Check your SMTP settings.', 'cobra-ai');
                 break;
             case 'error':
                 $notice_class = 'notice-error';
-                $notice_message = sprintf(__('❌ Erreur: %s', 'cobra-ai'), esc_html($message));
+                $notice_message = sprintf(__('❌ Error: %s', 'cobra-ai'), esc_html($message));
                 break;
             default:
                 return;
@@ -680,21 +680,21 @@ class Feature extends FeatureBase
             case 'success':
                 $notice_class = 'notice-success';
                 $notice_message = sprintf(
-                    __('✅ Email confirmé manuellement avec succès pour %s', 'cobra-ai'),
+                    __('✅ Email confirmed manually for %s', 'cobra-ai'),
                     '<strong>' . esc_html($email) . '</strong>'
                 );
                 break;
             case 'already_verified':
                 $notice_class = 'notice-warning';
-                $notice_message = __('⚠️ Cet utilisateur a déjà validé son email.', 'cobra-ai');
+                $notice_message = __('⚠️ This user has already confirmed their email.', 'cobra-ai');
                 break;
             case 'user_not_found':
                 $notice_class = 'notice-error';
-                $notice_message = __('❌ Utilisateur non trouvé.', 'cobra-ai');
+                $notice_message = __('❌ User not found.', 'cobra-ai');
                 break;
             case 'error':
                 $notice_class = 'notice-error';
-                $notice_message = sprintf(__('❌ Erreur: %s', 'cobra-ai'), esc_html($message));
+                $notice_message = sprintf(__('❌ Error: %s', 'cobra-ai'), esc_html($message));
                 break;
             default:
                 return;

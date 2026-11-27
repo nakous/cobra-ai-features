@@ -7291,3 +7291,120 @@ msgstr "Limite d'envois atteinte pour aujourd'hui. Réessayez demain."
 
 msgid "Your email address is not confirmed yet."
 msgstr "Votre adresse e-mail n'est pas encore confirmée."
+
+msgid "Are you sure you want to resend the verification email?"
+msgstr "Êtes-vous sûr de vouloir renvoyer l'email de validation ?"
+
+msgid "Are you sure you want to confirm this email manually?"
+msgstr "Êtes-vous sûr de vouloir confirmer manuellement cet email ?"
+
+msgid "✓ Confirm email"
+msgstr "✓ Confirmer email"
+
+msgid "Unauthorized action."
+msgstr "Action non autorisée."
+
+msgid "✅ Verification email sent again to %s"
+msgstr "✅ Email de validation renvoyé avec succès à %s"
+
+msgid "⚠️ This user has already confirmed their email."
+msgstr "⚠️ Cet utilisateur a déjà validé son email."
+
+msgid "❌ User not found."
+msgstr "❌ Utilisateur non trouvé."
+
+msgid "❌ The email could not be sent. Check your SMTP settings."
+msgstr "❌ Échec de l'envoi de l'email. Vérifiez vos paramètres SMTP."
+
+msgid "❌ Error: %s"
+msgstr "❌ Erreur: %s"
+
+msgid "✅ Email confirmed manually for %s"
+msgstr "✅ Email confirmé manuellement avec succès pour %s"
+
+msgid "Shared global template"
+msgstr "Modèle global partagé"
+
+msgid "This layout and footer are used by every email of the site (registration AND email marketing). Changing them here updates both."
+msgstr "Ce layout et ce pied de page sont utilisés par tous les emails du site (inscription ET email marketing). Modifier ici met à jour les deux."
+
+msgid "Global template (layout)"
+msgstr "Modèle global (layout)"
+
+msgid "Verification email"
+msgstr "Email de vérification"
+
+msgid "My messages"
+msgstr "Mes Messages"
+
+msgid "My contact messages"
+msgstr "Mes Messages de Contact"
+
+msgid "View your contact messages and the replies received."
+msgstr "Consultez vos messages de contact et les réponses reçues."
+
+msgid "Loading messages..."
+msgstr "Chargement des messages..."
+
+msgid "Reply"
+msgstr "Répondre"
+
+msgid "Your reply..."
+msgstr "Votre réponse..."
+
+msgid "Send the reply"
+msgstr "Envoyer la Réponse"
+
+msgid "The messages could not be loaded."
+msgstr "Erreur lors du chargement des messages."
+
+msgid "The conversation could not be loaded."
+msgstr "Erreur lors du chargement de la conversation."
+
+msgid "Please enter your reply."
+msgstr "Veuillez saisir votre réponse."
+
+msgid "The reply could not be sent."
+msgstr "Erreur lors de l envoi de la réponse."
+
+msgid "Access denied."
+msgstr "Accès refusé."
+
+msgid "No message found."
+msgstr "Aucun message trouvé."
+
+msgid "Sent on"
+msgstr "Envoyé le"
+
+msgid "Reply received"
+msgstr "Réponse reçue"
+
+msgid "Invalid message ID."
+msgstr "ID de message invalide."
+
+msgid "Message not found."
+msgstr "Message non trouvé."
+
+msgid "Your message"
+msgstr "Votre message"
+
+msgid "Reply from the team"
+msgstr "Réponse de l'équipe"
+
+msgid "Invalid data."
+msgstr "Données invalides."
+
+msgid "This message cannot be answered."
+msgstr "Impossible de répondre à ce message."
+
+msgid "Your reply has been sent."
+msgstr "Votre réponse a été envoyée avec succès."
+
+msgid "[%s] New user reply: %s"
+msgstr "[%s] Nouvelle réponse utilisateur: %s"
+
+msgid "User %s replied to message #%d:\n\nOriginal message: %s\n\nReply:\n%s\n\nView in the admin: %s"
+msgstr "L'utilisateur %s a répondu au message #%d:\n\nMessage original: %s\n\nRéponse:\n%s\n\nVoir dans l'admin: %s"
+
+msgid "Y-m-d H:i"
+msgstr "d/m/Y à H:i"

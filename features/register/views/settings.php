@@ -518,16 +518,16 @@ $recaptcha_available = $this->is_recaptcha_available();
                 <!-- ---- SHARED LAYOUT + FOOTER ---- -->
                 <div style="background:#f0f6ff;border:1px solid #b8d4f9;border-radius:6px;padding:16px 20px;margin-bottom:24px;">
                     <p style="margin:0 0 4px;font-size:13px;color:#1a5276;font-weight:600;">
-                        🔗 <?php _e('Modèle global partagé', 'cobra-ai'); ?>
+                        🔗 <?php _e('Shared global template', 'cobra-ai'); ?>
                     </p>
                     <p style="margin:0;font-size:12px;color:#555;">
-                        <?php _e('Ce layout et ce pied de page sont utilisés par tous les emails du site (inscription ET email marketing). Modifier ici met à jour les deux.', 'cobra-ai'); ?>
+                        <?php _e('This layout and footer are used by every email of the site (registration AND email marketing). Changing them here updates both.', 'cobra-ai'); ?>
                     </p>
                 </div>
 
                 <div style="display:flex;gap:20px;margin-bottom:24px;">
                     <div style="flex:1;min-width:0;">
-                        <h3 style="margin:0 0 6px;"><?php _e('Modèle global (layout)', 'cobra-ai'); ?></h3>
+                        <h3 style="margin:0 0 6px;"><?php _e('Global template (layout)', 'cobra-ai'); ?></h3>
                         <textarea name="settings[emails][global_template]" rows="14"
                             style="width:100%;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;box-sizing:border-box;"
                         ><?php echo esc_textarea($shared_layout); ?></textarea>
@@ -549,7 +549,7 @@ $recaptcha_available = $this->is_recaptcha_available();
                 <!-- ---- TEMPLATES SPÉCIFIQUES À L'INSCRIPTION ---- -->
                 <hr style="border:none;border-top:1px solid #ddd;margin:0 0 20px;">
 
-                <h3><?php _e('Email de vérification', 'cobra-ai'); ?></h3>
+                <h3><?php _e('Verification email', 'cobra-ai'); ?></h3>
                 <textarea name="settings[emails][verification]" rows="12"
                     style="width:100%;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;box-sizing:border-box;"
                 ><?php echo esc_textarea($settings['emails']['verification']); ?></textarea>

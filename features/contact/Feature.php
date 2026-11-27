@@ -752,7 +752,7 @@ class Feature extends FeatureBase
         ?>
         <li>
             <a href="#contact-messages" data-tab="contact-messages">
-                <?php _e('Mes Messages', 'cobra-ai'); ?>
+                <?php _e('My messages', 'cobra-ai'); ?>
                 <?php if ($message_count > 0): ?>
                     <span class="cobra-tab-count">(<?php echo $message_count; ?>)</span>
                 <?php endif; ?>
@@ -778,14 +778,14 @@ class Feature extends FeatureBase
         ?>
         <div class="cobra-tab-content" id="contact-messages-content">
             <div class="contact-messages-header">
-                <h3><?php _e('Mes Messages de Contact', 'cobra-ai'); ?></h3>
-                <p><?php _e('Consultez vos messages de contact et les réponses reçues.', 'cobra-ai'); ?></p>
+                <h3><?php _e('My contact messages', 'cobra-ai'); ?></h3>
+                <p><?php _e('View your contact messages and the replies received.', 'cobra-ai'); ?></p>
             </div>
             
             <div class="contact-messages-list" id="contact-messages-list">
                 <!-- Les messages seront chargés via AJAX -->
                 <div class="loading-messages">
-                    <p><?php _e('Chargement des messages...', 'cobra-ai'); ?></p>
+                    <p><?php _e('Loading messages...', 'cobra-ai'); ?></p>
                 </div>
             </div>
         </div>
@@ -803,11 +803,11 @@ class Feature extends FeatureBase
                     </div>
                     
                     <div class="reply-section" style="display: none;">
-                        <h5><?php _e('Répondre', 'cobra-ai'); ?></h5>
-                        <textarea id="user-reply-message" placeholder="<?php esc_attr_e('Votre réponse...', 'cobra-ai'); ?>" rows="4"></textarea>
+                        <h5><?php _e('Reply', 'cobra-ai'); ?></h5>
+                        <textarea id="user-reply-message" placeholder="<?php esc_attr_e('Your reply...', 'cobra-ai'); ?>" rows="4"></textarea>
                         <div class="reply-actions">
-                            <button type="button" class="button send-reply-btn"><?php _e('Envoyer la Réponse', 'cobra-ai'); ?></button>
-                            <button type="button" class="button cancel-reply-btn"><?php _e('Annuler', 'cobra-ai'); ?></button>
+                            <button type="button" class="button send-reply-btn"><?php _e('Send the reply', 'cobra-ai'); ?></button>
+                            <button type="button" class="button cancel-reply-btn"><?php _e('Cancel', 'cobra-ai'); ?></button>
                         </div>
                     </div>
                 </div>
@@ -1080,7 +1080,7 @@ class Feature extends FeatureBase
                         }
                     },
                     error: function() {
-                        $('#contact-messages-list').html('<div class="no-messages"><p><?php echo esc_js(__('Erreur lors du chargement des messages.', 'cobra-ai')); ?></p></div>');
+                        $('#contact-messages-list').html('<div class="no-messages"><p><?php echo esc_js(__('The messages could not be loaded.', 'cobra-ai')); ?></p></div>');
                     }
                 });
             }
@@ -1108,7 +1108,7 @@ class Feature extends FeatureBase
                         }
                     },
                     error: function() {
-                        alert('<?php echo esc_js(__('Erreur lors du chargement de la conversation.', 'cobra-ai')); ?>');
+                        alert('<?php echo esc_js(__('The conversation could not be loaded.', 'cobra-ai')); ?>');
                     }
                 });
             }
@@ -1118,11 +1118,11 @@ class Feature extends FeatureBase
                 const replyText = $('#user-reply-message').val().trim();
                 
                 if (!replyText) {
-                    alert('<?php echo esc_js(__('Veuillez saisir votre réponse.', 'cobra-ai')); ?>');
+                    alert('<?php echo esc_js(__('Please enter your reply.', 'cobra-ai')); ?>');
                     return;
                 }
                 
-                $('.send-reply-btn').prop('disabled', true).text('<?php echo esc_js(__('Envoi...', 'cobra-ai')); ?>');
+                $('.send-reply-btn').prop('disabled', true).text('<?php echo esc_js(__('Sending...', 'cobra-ai')); ?>');
                 
                 $.ajax({
                     url: ajaxurl,
@@ -1146,10 +1146,10 @@ class Feature extends FeatureBase
                         }
                     },
                     error: function() {
-                        alert('<?php echo esc_js(__('Erreur lors de l envoi de la réponse.', 'cobra-ai')); ?>');
+                        alert('<?php echo esc_js(__('The reply could not be sent.', 'cobra-ai')); ?>');
                     },
                     complete: function() {
-                        $('.send-reply-btn').prop('disabled', false).text('<?php echo esc_js(__('Envoyer la Réponse', 'cobra-ai')); ?>');
+                        $('.send-reply-btn').prop('disabled', false).text('<?php echo esc_js(__('Send the reply', 'cobra-ai')); ?>');
                     }
                 });
             }
@@ -1165,7 +1165,7 @@ class Feature extends FeatureBase
     {
         // Verify nonce and user authentication
         if (!check_ajax_referer('cobra_contact_user_nonce', 'nonce', false) || !is_user_logged_in()) {
-            wp_send_json_error(['message' => __('Accès refusé.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('Access denied.', 'cobra-ai')]);
         }
         
         $user_id = get_current_user_id();
@@ -1178,7 +1178,7 @@ class Feature extends FeatureBase
         ));
         
         if (empty($messages)) {
-            wp_send_json_error(['message' => __('Aucun message trouvé.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('No message found.', 'cobra-ai')]);
         }
         
         ob_start();
@@ -1202,9 +1202,9 @@ class Feature extends FeatureBase
                 </div>
                 
                 <div class="message-meta">
-                    <span><?php _e('Envoyé le', 'cobra-ai'); ?> <?php echo esc_html(mysql2date('d/m/Y à H:i', $message->created_at)); ?></span>
+                    <span><?php _e('Sent on', 'cobra-ai'); ?> <?php echo esc_html(mysql2date(__('Y-m-d H:i', 'cobra-ai'), $message->created_at)); ?></span>
                     <?php if ($has_response): ?>
-                        <span class="has-response"><?php echo cobra_ai_icon('check'); ?> <?php _e('Réponse reçue', 'cobra-ai'); ?></span>
+                        <span class="has-response"><?php echo cobra_ai_icon('check'); ?> <?php _e('Reply received', 'cobra-ai'); ?></span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -1222,14 +1222,14 @@ class Feature extends FeatureBase
     {
         // Verify nonce and user authentication
         if (!check_ajax_referer('cobra_contact_user_nonce', 'nonce', false) || !is_user_logged_in()) {
-            wp_send_json_error(['message' => __('Accès refusé.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('Access denied.', 'cobra-ai')]);
         }
         
         $message_id = isset($_POST['message_id']) ? absint($_POST['message_id']) : 0;
         $user_id = get_current_user_id();
         
         if ($message_id <= 0) {
-            wp_send_json_error(['message' => __('ID de message invalide.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('Invalid message ID.', 'cobra-ai')]);
         }
         
         global $wpdb;
@@ -1243,7 +1243,7 @@ class Feature extends FeatureBase
         ));
         
         if (!$message) {
-            wp_send_json_error(['message' => __('Message non trouvé.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('Message not found.', 'cobra-ai')]);
         }
         
         // Mark as read if unread
@@ -1261,8 +1261,8 @@ class Feature extends FeatureBase
         ?>
         <div class="conversation-message">
             <div class="conversation-meta">
-                <strong><?php _e('Votre message', 'cobra-ai'); ?></strong> - 
-                <?php echo esc_html(mysql2date('d/m/Y à H:i', $message->created_at)); ?>
+                <strong><?php _e('Your message', 'cobra-ai'); ?></strong> - 
+                <?php echo esc_html(mysql2date(__('Y-m-d H:i', 'cobra-ai'), $message->created_at)); ?>
             </div>
             <div class="conversation-content">
                 <h5><?php echo esc_html($message->subject); ?></h5>
@@ -1273,8 +1273,8 @@ class Feature extends FeatureBase
         <?php if (!empty($message->response)): ?>
             <div class="conversation-message conversation-reply">
                 <div class="conversation-meta">
-                    <strong><?php _e('Réponse de l\'équipe', 'cobra-ai'); ?></strong> - 
-                    <?php echo esc_html(mysql2date('d/m/Y à H:i', $message->response_date)); ?>
+                    <strong><?php _e('Reply from the team', 'cobra-ai'); ?></strong> - 
+                    <?php echo esc_html(mysql2date(__('Y-m-d H:i', 'cobra-ai'), $message->response_date)); ?>
                 </div>
                 <div class="conversation-content">
                     <?php echo wpautop(esc_html($message->response)); ?>
@@ -1299,7 +1299,7 @@ class Feature extends FeatureBase
     {
         // Verify nonce and user authentication
         if (!check_ajax_referer('cobra_contact_user_nonce', 'nonce', false) || !is_user_logged_in()) {
-            wp_send_json_error(['message' => __('Accès refusé.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('Access denied.', 'cobra-ai')]);
         }
         
         $message_id = isset($_POST['message_id']) ? absint($_POST['message_id']) : 0;
@@ -1307,7 +1307,7 @@ class Feature extends FeatureBase
         $user_id = get_current_user_id();
         
         if ($message_id <= 0 || empty($reply)) {
-            wp_send_json_error(['message' => __('Données invalides.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('Invalid data.', 'cobra-ai')]);
         }
         
         global $wpdb;
@@ -1321,7 +1321,7 @@ class Feature extends FeatureBase
         ));
         
         if (!$message || empty($message->response)) {
-            wp_send_json_error(['message' => __('Impossible de répondre à ce message.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('This message cannot be answered.', 'cobra-ai')]);
         }
         
         // Create a new submission as user reply
@@ -1345,13 +1345,13 @@ class Feature extends FeatureBase
         );
         
         if ($result === false) {
-            wp_send_json_error(['message' => __('Erreur lors de l\'envoi de la réponse.', 'cobra-ai')]);
+            wp_send_json_error(['message' => __('The reply could not be sent.', 'cobra-ai')]);
         }
         
         // Send notification email to admin about user reply
         $this->send_user_reply_notification($user, $message, $reply);
         
-        wp_send_json_success(['message' => __('Votre réponse a été envoyée avec succès.', 'cobra-ai')]);
+        wp_send_json_success(['message' => __('Your reply has been sent.', 'cobra-ai')]);
     }
 
     /**
@@ -1365,12 +1365,12 @@ class Feature extends FeatureBase
         }
         
         $to = $notifications['recipients'];
-        $subject = sprintf(__('[%s] Nouvelle réponse utilisateur: %s', 'cobra-ai'), 
+        $subject = sprintf(__('[%s] New user reply: %s', 'cobra-ai'), 
                           get_bloginfo('name'), 
                           $original_message->subject);
         
         $message = sprintf(
-            __("L'utilisateur %s a répondu au message #%d:\n\nMessage original: %s\n\nRéponse:\n%s\n\nVoir dans l'admin: %s", 'cobra-ai'),
+            __("User %s replied to message #%d:\n\nOriginal message: %s\n\nReply:\n%s\n\nView in the admin: %s", 'cobra-ai'),
             $user->display_name . ' (' . $user->user_email . ')',
             $original_message->id,
             wp_trim_words($original_message->message, 20),
@@ -1388,11 +1388,11 @@ class Feature extends FeatureBase
     {
         switch ($status) {
             case 'unread':
-                return __('Non lu', 'cobra-ai');
+                return __('Unread', 'cobra-ai');
             case 'read':
-                return __('Lu', 'cobra-ai');
+                return __('Read', 'cobra-ai');
             case 'replied':
-                return __('Répondu', 'cobra-ai');
+                return __('Replied', 'cobra-ai');
             default:
                 return $status;
         }
