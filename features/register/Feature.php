@@ -9,7 +9,7 @@ class Feature extends FeatureBase
     protected string $feature_id = 'register';
     protected string $name = 'User Registration';
     protected string $description = 'Enhanced user registration with email verification and admin approval';
-    protected string $version = '1.1.0';
+    protected string $version = '1.2.0';
     protected string $author = 'Onlevelup.com';
     protected bool $has_settings = true;
     protected bool $has_admin = true;

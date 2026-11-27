@@ -19,7 +19,7 @@ class Feature extends FeatureBase
     protected string $feature_id = 'recaptcha';
     protected string $name = 'Google reCAPTCHA';
     protected string $description = 'Add Google reCAPTCHA protection to various WordPress forms';
-    protected string $version = '1.1.0';
+    protected string $version = '1.2.0';
     protected string $author = 'Onlevelup.com';
     protected bool $has_settings = true;
     protected bool $has_admin = true;
