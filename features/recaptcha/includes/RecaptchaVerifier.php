@@ -145,6 +145,9 @@ class RecaptchaVerifier {
                 'ip' => ClientIp::get()
             ]);
 
+            // For monitoring (number of refused checks)
+            do_action('cobra_recaptcha_refused', $action);
+
             throw $e;
         }
     }
