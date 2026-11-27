@@ -28,8 +28,8 @@ do_action('cobra_before_register_form');
                     'label' => esc_html__('Username', 'cobra-ai'),
                     'type' => 'text',
                     'autocomplete' => 'username',
-                    'pattern' => '[a-zA-Z0-9_\\-]{3,}',
-                    'title' => __('Username must be at least 3 characters and may only contain letters, numbers, underscores and hyphens', 'cobra-ai')
+                    'pattern' => \CobraAI\Features\Register\UsernamePolicy::pattern(),
+                    'title' => \CobraAI\Features\Register\UsernamePolicy::message()
                 ],
                 'email' => [
                     'label' => __('Email', 'cobra-ai'),
@@ -63,18 +63,13 @@ do_action('cobra_before_register_form');
                                 required
                                 value="<?php echo $this->get_field_value($field_id, 'register'); ?>"
                                 autocomplete="<?php echo esc_attr($field['autocomplete']); ?>"
-                                <?php if ($field_id === 'password'): ?>
-                                minlength="8"
-                                <?php endif; ?>>
+                                <?php echo $field_id === 'password' ? 'minlength="8" data-cobra-new-password' : 'data-cobra-confirm="#password"'; ?>>
                             <button type="button" class="toggle-password" aria-label="<?php esc_attr_e('Toggle password visibility', 'cobra-ai'); ?>">
                                 <?php echo cobra_ai_password_toggle_icon(); ?>
                             </button>
                         </div>
                         <?php if ($field_id === 'password'): ?>
-                            <div class="password-strength-meter">
-                                <div class="strength-bar"></div>
-                                <span class="strength-text"></span>
-                            </div>
+                            <div class="password-strength-meter" aria-live="polite"><span class="strength-track"><span class="strength-bar"></span></span><span class="strength-text"></span></div>
                         <?php endif; ?>
                     <?php else: ?>
                         <input type="<?php echo esc_attr($field['type']); ?>"
@@ -117,10 +112,7 @@ do_action('cobra_before_register_form');
                             <textarea name="<?php echo esc_attr($field_id); ?>"
                                 id="<?php echo esc_attr($field_id); ?>"
                                 rows="4"
-                                <?php echo !empty($field_config['required']) ? 'required' : ''; ?>>
-                            <?php echo esc_textarea($this->get_field_value($field_id, 'register') ?? ''); ?>
-                           
-                        </textarea>
+                                <?php echo !empty($field_config['required']) ? 'required' : ''; ?>><?php echo esc_textarea($this->get_field_value($field_id, 'register') ?? ''); ?></textarea>
                         <?php break;
 
                         case 'country': ?>
@@ -208,205 +200,3 @@ do_action('cobra_before_register_form');
     <?php endif; // End success check 
     ?>
 </div>
-
-<style>
-    .cobra-register-wrapper {
-        max-width: 600px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-
-    .cobra-form {
-        background: #fff;
-        padding: 25px;
-        border-radius: 4px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    }
-
-    .cobra-form-row {
-        margin-bottom: 20px;
-    }
-
-    .cobra-form-row label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: 500;
-    }
-
-    .cobra-form-row select {
-        min-height: 44px;
-        background: #fff;
-    }
-
-    .cobra-form-row input[type="text"],
-    .cobra-form-row input[type="email"],
-    .cobra-form-row input[type="password"],
-    .cobra-form-row input[type="tel"],
-    .cobra-form-row select,
-    .cobra-form-row textarea {
-        width: 100%;
-        padding: 8px 12px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        font-size: 14px;
-    }
-
-    .cobra-form-row input:focus,
-    .cobra-form-row select:focus,
-    .cobra-form-row textarea:focus {
-        border-color: #2271b1;
-        box-shadow: 0 0 0 1px #2271b1;
-        outline: none;
-    }
-
-    .password-wrapper {
-        position: relative;
-    }
-
-    .toggle-password {
-        position: absolute;
-        right: 10px;
-        top: 24px;
-        transform: translateY(-50%);
-        background: none;
-        border: none;
-        padding: 0;
-        color: #666;
-        cursor: pointer;
-    }
-
-    .password-strength-meter {
-        margin-top: 5px;
-        background: #f0f0f1;
-        height: 4px;
-        border-radius: 2px;
-    }
-
-    .strength-bar {
-        height: 100%;
-        width: 0;
-        background: #dc3232;
-        border-radius: 2px;
-        transition: all 0.3s;
-    }
-
-    .strength-text {
-        display: block;
-        font-size: 12px;
-        margin-top: 5px;
-        color: #666;
-    }
-
-    .cobra-button {
-        background: #2271b1;
-        border: none;
-        color: #fff;
-        padding: 10px 20px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 14px;
-        font-weight: 500;
-        width: 100%;
-    }
-
-    .cobra-button:hover {
-        background: #135e96;
-    }
-
-    .cobra-form-links {
-        text-align: center;
-        margin-top: 15px;
-    }
-
-    .cobra-form-links a {
-        color: #2271b1;
-        text-decoration: none;
-    }
-
-    .cobra-form-links a:hover {
-        color: #135e96;
-        text-decoration: underline;
-    }
-
-    .privacy-agreement {
-        font-size: 13px;
-    }
-
-    .privacy-agreement a {
-        color: #2271b1;
-        text-decoration: none;
-    }
-
-    .privacy-agreement a:hover {
-        text-decoration: underline;
-    }
-
-    .cobra-message {
-        padding: 12px 15px;
-        margin-bottom: 20px;
-        border-radius: 4px;
-        border-left: 4px solid;
-    }
-
-    .cobra-message.error {
-        background: #fbeaea;
-        border-color: #dc3232;
-    }
-
-    .cobra-message.success {
-        background: #edfaef;
-        border-color: #46b450;
-    }
-
-    .required {
-        color: #dc3232;
-        margin-left: 2px;
-    }
-
-    .recaptcha {
-        display: flex;
-        justify-content: center;
-        margin: 20px 0;
-    }
-
-    /* Loading state */
-    .cobra-button.loading {
-        position: relative;
-        color: transparent;
-    }
-
-    .cobra-button.loading::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 20px;
-        height: 20px;
-        border: 2px solid #fff;
-        border-radius: 50%;
-        border-right-color: transparent;
-        transform: translate(-50%, -50%);
-        animation: button-loading 0.8s linear infinite;
-    }
-
-    @keyframes button-loading {
-        from {
-            transform: translate(-50%, -50%) rotate(0deg);
-        }
-
-        to {
-            transform: translate(-50%, -50%) rotate(360deg);
-        }
-    }
-
-    /* Responsive styles */
-    @media (max-width: 480px) {
-        .cobra-register-wrapper {
-            padding: 10px;
-        }
-
-        .cobra-form {
-            padding: 15px;
-        }
-    }
-</style>

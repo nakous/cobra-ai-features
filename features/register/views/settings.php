@@ -100,6 +100,16 @@ $recaptcha_available = $this->is_recaptcha_available();
                     </td>
                 </tr>
                 <tr>
+                    <th scope="row"><?php _e('Administrator notice', 'cobra-ai'); ?></th>
+                    <td>
+                        <label>
+                            <input type="hidden" name="settings[general][password_reset_admin_notice]" value="0">
+                            <input type="checkbox" name="settings[general][password_reset_admin_notice]" value="1" <?php checked(!empty($settings['general']['password_reset_admin_notice'])); ?>>
+                            <?php _e('Write to the administrator when a user resets a password', 'cobra-ai'); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row"><?php _e('Default Role', 'cobra-ai'); ?></th>
                     <td>
                         <select name="settings[general][default_role]">
@@ -272,6 +282,11 @@ $recaptcha_available = $this->is_recaptcha_available();
                     'after_logout' => [
                         'label' => __('Redirect After Logout', 'cobra-ai'),
                         'description' => __('Where to redirect users after logout. Leave empty to use the Login page.', 'cobra-ai'),
+                        'type' => 'page_or_url'
+                    ],
+                    'after_register' => [
+                        'label' => __('After Registration', 'cobra-ai'),
+                        'description' => __('Leave empty to show the « check your inbox » screen on the registration page.', 'cobra-ai'),
                         'type' => 'page_or_url'
                     ],
                     'policy' => [

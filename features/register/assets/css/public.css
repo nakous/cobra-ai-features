@@ -1,43 +1,447 @@
-/* Field validation feedback */
-.cobra-form-error {
-    color: #dc3232;
-    font-size: 12px;
-    margin-top: 5px;
+/*
+ * Forms of the register module: sign in, sign up, lost password, confirmation and account.
+ * A theme sets its colour with --cobra-primary and --cobra-primary-hover.
+ */
+.cobra-login-wrapper,
+.cobra-register-wrapper,
+.cobra-forgot-password-wrapper,
+.cobra-reset-password-wrapper,
+.cobra-account-wrapper,
+.cobra-confirm-email,
+.cobra-check-inbox {
+    --cobra-accent: var(--cobra-primary, #2271b1);
+    --cobra-accent-hover: var(--cobra-primary-hover, #135e96);
+    --cobra-danger: #b32d2e;
+    --cobra-success: #1e7e34;
+    --cobra-border: #d5dae1;
+    --cobra-muted: #646970;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+}
+
+.cobra-login-wrapper,
+.cobra-forgot-password-wrapper,
+.cobra-reset-password-wrapper { max-width: 440px; }
+.cobra-register-wrapper { max-width: 600px; }
+.cobra-account-wrapper { max-width: 800px; }
+
+/* Card */
+.cobra-login-wrapper .cobra-form,
+.cobra-register-wrapper .cobra-form,
+.cobra-forgot-password-wrapper .cobra-form,
+.cobra-reset-password-wrapper .cobra-form,
+.cobra-password-requirements {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+}
+
+.cobra-reset-password-wrapper .cobra-form { margin-bottom: 20px; }
+
+.cobra-form-header { text-align: center; margin-bottom: 20px; }
+.cobra-form-header h2 { margin: 0 0 8px; }
+.cobra-form-header p { color: var(--cobra-muted); margin: 0; }
+
+/* Rows and fields */
+.cobra-form .cobra-form-row { margin: 0 0 18px; }
+
+.cobra-form .cobra-form-row > label {
     display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 500;
 }
 
-.availability-feedback {
-    font-size: 12px;
-    margin-top: 5px;
-    display: block;
+.cobra-form input[type="text"],
+.cobra-form input[type="email"],
+.cobra-form input[type="password"],
+.cobra-form input[type="tel"],
+.cobra-form input[type="url"],
+.cobra-form select,
+.cobra-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: inherit;
+    background: #fff;
+    border: 1px solid var(--cobra-border, #d5dae1);
+    border-radius: 8px;
 }
 
-.availability-feedback.success {
-    color: #46b450;
+.cobra-form textarea { min-height: 110px; resize: vertical; }
+
+.cobra-form input:focus,
+.cobra-form select:focus,
+.cobra-form textarea:focus {
+    border-color: var(--cobra-accent, #2271b1);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--cobra-accent, #2271b1);
+    outline: none;
 }
 
-.availability-feedback.error {
-    color: #dc3232;
+.cobra-form input[readonly] { background: #f6f7f8; color: var(--cobra-muted, #646970); }
+
+.cobra-form label input[type="checkbox"] { width: 18px; height: 18px; margin: 0 8px 0 0; vertical-align: -3px; }
+
+.cobra-form label a,
+.cobra-form .description a { font-size: inherit; text-decoration: underline; }
+
+.cobra-account-wrapper .required,
+.cobra-form .required { color: var(--cobra-danger, #b32d2e); margin-left: 2px; }
+
+.cobra-form .description {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--cobra-muted, #646970);
 }
 
+/* Errors: red text under the field, red frame */
+.cobra-form .cobra-form-row.has-error input,
+.cobra-form .cobra-form-row.has-error select,
+.cobra-form .cobra-form-row.has-error textarea {
+    border-color: var(--cobra-danger, #b32d2e);
+    box-shadow: 0 0 0 1px var(--cobra-danger, #b32d2e);
+}
+
+.cobra-form-error,
+.availability-feedback,
 .password-match-feedback {
-    font-size: 12px;
-    margin-top: 5px;
     display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
 }
 
-.password-match-feedback.success {
-    color: #46b450;
+.cobra-form-error,
+.availability-feedback.error,
+.password-match-feedback.error { color: var(--cobra-danger, #b32d2e); }
+
+.availability-feedback.success,
+.password-match-feedback.success { color: var(--cobra-success, #1e7e34); }
+
+.checking { background-image: url('../images/loading.gif'); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; }
+
+/* Password */
+.cobra-form .password-wrapper { position: relative; }
+.cobra-form .password-wrapper input { padding-right: 52px; }
+
+.cobra-form .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--cobra-muted, #646970);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    cursor: pointer;
 }
 
-.password-match-feedback.error {
-    color: #dc3232;
+.cobra-form .toggle-password:hover,
+.cobra-form .toggle-password:focus-visible { color: var(--cobra-accent, #2271b1); }
+
+.password-strength-meter { margin-top: 8px; }
+
+.password-strength-meter .strength-track {
+    display: block;
+    height: 4px;
+    overflow: hidden;
+    background: #eceef0;
+    border-radius: 2px;
 }
 
-/* Loading indicator for availability check */
-.checking {
-    background-image: url('../images/loading.gif');
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 16px;
+.password-strength-meter .strength-bar {
+    display: block;
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+    transition: width 0.25s ease;
 }
+
+.password-strength-meter .strength-text { display: block; margin-top: 4px; font-size: 13px; }
+
+.cobra-password-requirements h3 { margin: 0 0 12px; font-size: 16px; }
+.cobra-password-requirements ul { margin: 0; padding: 0; list-style: none; }
+
+.cobra-password-requirements .requirement {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--cobra-muted, #646970);
+}
+
+.requirement .requirement-icon { display: inline-flex; font-size: 16px; }
+.cobra-password-requirements .requirement.met { color: var(--cobra-success, #1e7e34); }
+.requirement.met .requirement-icon__no,
+.requirement:not(.met) .requirement-icon__yes { display: none; }
+.requirement .requirement-icon__no { color: var(--cobra-danger, #b32d2e); }
+
+/* Buttons */
+.cobra-form .cobra-button,
+.cobra-account-wrapper .cobra-button,
+.cobra-confirm-email .cobra-button,
+.cobra-check-inbox .cobra-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: var(--cobra-accent, #2271b1);
+    border: 1px solid var(--cobra-accent, #2271b1);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cobra-form .cobra-button:hover,
+.cobra-form .cobra-button:focus-visible,
+.cobra-account-wrapper .cobra-button:hover,
+.cobra-confirm-email .cobra-button:hover,
+.cobra-check-inbox .cobra-button:hover {
+    color: #fff;
+    background: var(--cobra-accent-hover, #135e96);
+    border-color: var(--cobra-accent-hover, #135e96);
+}
+
+.cobra-login-wrapper .cobra-form .cobra-button,
+.cobra-register-wrapper .cobra-form .cobra-button,
+.cobra-forgot-password-wrapper .cobra-form .cobra-button,
+.cobra-reset-password-wrapper .cobra-form .cobra-button { width: 100%; }
+
+.cobra-account-wrapper .cobra-button.button-secondary,
+.cobra-check-inbox .cobra-button.button-secondary {
+    color: var(--cobra-accent, #2271b1);
+    background: #fff;
+}
+
+.cobra-account-wrapper .cobra-button.button-secondary:hover,
+.cobra-check-inbox .cobra-button.button-secondary:hover { color: #fff; background: var(--cobra-accent, #2271b1); }
+
+.cobra-account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.cobra-button.loading { position: relative; color: transparent !important; pointer-events: none; }
+
+.cobra-button.loading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #fff;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: cobra-button-loading 0.8s linear infinite;
+}
+
+@keyframes cobra-button-loading { to { transform: rotate(360deg); } }
+
+/* Links */
+.cobra-form-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.cobra-register-wrapper .cobra-form-links { justify-content: center; }
+.cobra-form-links a, .cobra-form-links { font-size: 14px; }
+.cobra-form-links a { text-decoration: underline; }
+.cobra-form-policy { margin-top: 18px; font-size: 13px; text-align: center; color: var(--cobra-muted, #646970); }
+.cobra-form-policy a { font-size: inherit; }
+.privacy-agreement { font-size: 15px; }
+.cobra-form .recaptcha { display: flex; justify-content: center; }
+
+/* Messages */
+.cobra-login-wrapper .cobra-message,
+.cobra-register-wrapper .cobra-message,
+.cobra-forgot-password-wrapper .cobra-message,
+.cobra-reset-password-wrapper .cobra-message,
+.cobra-account-wrapper .cobra-message {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    line-height: 1.5;
+    color: #1d2327;
+    background: #f6f7f8;
+    border: 1px solid #d5dae1;
+    border-left-width: 4px;
+    border-radius: 8px;
+}
+
+.cobra-message p { margin: 0; }
+.cobra-message p + p { margin-top: 8px; }
+
+.cobra-login-wrapper .cobra-message.error,
+.cobra-register-wrapper .cobra-message.error,
+.cobra-forgot-password-wrapper .cobra-message.error,
+.cobra-reset-password-wrapper .cobra-message.error,
+.cobra-account-wrapper .cobra-message.error {
+    color: var(--cobra-danger, #b32d2e);
+    background: #fcf0f0;
+    border-color: var(--cobra-danger, #b32d2e);
+}
+
+.cobra-login-wrapper .cobra-message.success,
+.cobra-register-wrapper .cobra-message.success,
+.cobra-forgot-password-wrapper .cobra-message.success,
+.cobra-reset-password-wrapper .cobra-message.success,
+.cobra-account-wrapper .cobra-message.success {
+    color: var(--cobra-success, #1e7e34);
+    background: #eef8f0;
+    border-color: var(--cobra-success, #1e7e34);
+}
+
+/* Confirmation of the address and « check your inbox » screen */
+.cobra-confirm-email,
+.cobra-check-inbox {
+    max-width: 440px;
+    padding: 32px 24px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+}
+
+.cobra-confirm-email h2,
+.cobra-check-inbox h2 { margin: 0 0 12px; font-size: 1.4rem; line-height: 1.3; }
+.cobra-confirm-email p,
+.cobra-check-inbox p { margin: 0 0 16px; }
+.cobra-confirm-email__address,
+.cobra-check-inbox__address { font-weight: 600; overflow-wrap: anywhere; }
+.cobra-confirm-email .cobra-button,
+.cobra-check-inbox .cobra-button { width: 100%; }
+.cobra-check-inbox form { margin: 0 0 12px; }
+.cobra-check-inbox__hint { font-size: 14px; color: var(--cobra-muted, #646970); }
+.cobra-check-inbox__icon { display: block; margin: 0 auto 4px; font-size: 40px; line-height: 1; color: var(--cobra-accent, #2271b1); }
+
+/* Choice cards (one choice) */
+.cobra-form .cobra-choice-cards { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+/* Some themes float the legend: the cards must stay under it. */
+.cobra-form .cobra-choice-cards legend { float: none; width: auto; margin: 0 0 8px; padding: 0; font-size: 15px; font-weight: 500; line-height: 1.4; }
+.cobra-choice-cards__list { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; width: 100%; }
+
+.cobra-choice-card { position: relative; display: block; margin: 0; cursor: pointer; }
+.cobra-choice-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.cobra-choice-card__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 14px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    background: #fff;
+    border: 2px solid var(--cobra-border, #d5dae1);
+    border-radius: 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cobra-form .cobra-choice-card__box img { width: 56px; height: 56px; margin: 0; padding: 0; object-fit: contain; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.cobra-choice-card:hover .cobra-choice-card__box { border-color: var(--cobra-accent, #2271b1); }
+.cobra-choice-card input:focus-visible + .cobra-choice-card__box { outline: 2px solid var(--cobra-accent, #2271b1); outline-offset: 2px; }
+
+.cobra-choice-card input:checked + .cobra-choice-card__box {
+    border-color: var(--cobra-accent, #2271b1);
+    box-shadow: 0 0 0 1px var(--cobra-accent, #2271b1), 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.cobra-choice-card input:checked + .cobra-choice-card__box::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 12px;
+    border: solid var(--cobra-accent, #2271b1);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+/* Account tabs: one line, scrollable on small screens */
+.cobra-account-wrapper .cobra-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0 0 16px !important;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e2e5e9;
+    scrollbar-width: thin;
+}
+
+.cobra-account-wrapper .cobra-tabs li { flex: 0 0 auto; margin: 0 !important; padding: 0; }
+
+.cobra-account-wrapper ul.cobra-tabs li a {
+    display: block;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--cobra-muted, #646970);
+    border-bottom: 3px solid transparent;
+}
+
+.cobra-account-wrapper ul.cobra-tabs li a.active { color: var(--cobra-accent, #2271b1); border-bottom-color: var(--cobra-accent, #2271b1); }
+
+.cobra-account-wrapper .cobra-tab-content { display: none; padding: 20px; background: #fff; border: 1px solid #e2e5e9; border-radius: 12px; }
+.cobra-account-wrapper .cobra-tab-content.active { display: block; }
+
+.cobra-avatar-preview { margin-bottom: 20px; text-align: center; }
+.cobra-avatar-preview img { max-width: 150px; height: auto; border-radius: 50%; }
+.cobra-gdpr-section h3 { margin-top: 0; }
+
+@media (max-width: 480px) {
+    .cobra-login-wrapper,
+    .cobra-register-wrapper,
+    .cobra-forgot-password-wrapper,
+    .cobra-reset-password-wrapper,
+    .cobra-account-wrapper { padding: 6px 0; }
+
+    .cobra-login-wrapper .cobra-form,
+    .cobra-register-wrapper .cobra-form,
+    .cobra-forgot-password-wrapper .cobra-form,
+    .cobra-reset-password-wrapper .cobra-form,
+    .cobra-password-requirements,
+    .cobra-account-wrapper .cobra-tab-content { padding: 16px; }
+
+    .cobra-choice-cards__list { grid-template-columns: repeat(2, 1fr); }
+    .cobra-form-links { flex-direction: column; align-items: center; }
+}
+
+/* Buttons that are links: themes usually colour every link of the page content. */
+.cobra-account-wrapper a.cobra-button.cobra-button,
+.cobra-check-inbox a.cobra-button.cobra-button { color: #fff; text-decoration: none; }
+.cobra-account-wrapper a.cobra-button.cobra-button.button-secondary,
+.cobra-check-inbox a.cobra-button.cobra-button.button-secondary { color: var(--cobra-accent, #2271b1); }
+.cobra-account-wrapper a.cobra-button.cobra-button.button-secondary:hover,
+.cobra-check-inbox a.cobra-button.cobra-button.button-secondary:hover { color: #fff; }
+

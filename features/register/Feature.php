@@ -9,7 +9,7 @@ class Feature extends FeatureBase
     protected string $feature_id = 'register';
     protected string $name = 'User Registration';
     protected string $description = 'Enhanced user registration with email verification and admin approval';
-    protected string $version = '1.2.0';
+    protected string $version = '1.3.0';
     protected string $author = 'Onlevelup.com';
     protected bool $has_settings = true;
     protected bool $has_admin = true;
@@ -65,6 +65,8 @@ class Feature extends FeatureBase
         require_once __DIR__ . '/includes/ShortcodeHandler.php';
         require_once __DIR__ . '/includes/LoginProtection.php';
         require_once __DIR__ . '/includes/PasswordPolicy.php';
+        require_once __DIR__ . '/includes/UsernamePolicy.php';
+        require_once __DIR__ . '/includes/RegistrationScreens.php';
         require_once __DIR__ . '/includes/EmailVerification.php';
         require_once __DIR__ . '/includes/ChoiceFields.php';
         require_once __DIR__ . '/includes/Notifications.php';
@@ -75,6 +77,16 @@ class Feature extends FeatureBase
         // Add hooks
         // // resend_verification
 
+    }
+
+    private $screens;
+
+    public function screens(): RegistrationScreens
+    {
+        if (!$this->screens) {
+            $this->screens = new RegistrationScreens($this);
+        }
+        return $this->screens;
     }
 
     /**
@@ -89,6 +101,7 @@ class Feature extends FeatureBase
                 'default_role' => 'pending',
                 'verification_reminder' => false,
                 'password_changed_notice' => true,
+                'password_reset_admin_notice' => false,
             ],
             'pages' => [
                 'login' => '',
@@ -102,6 +115,7 @@ class Feature extends FeatureBase
             'redirects' => [
                 'after_login' => 'account',
                 'after_logout' => 'login',
+                'after_register' => '',
             ],
             'emails' => [
                 'global_template' => $this->get_default_email_template(),
@@ -228,6 +242,13 @@ class Feature extends FeatureBase
         add_filter('send_password_change_email', [$this->registration, 'filter_core_password_notice']);
         // Account page « change password » form, handled before any output.
         add_action('template_redirect', [$this->shortcode, 'handle_password_change']);
+        // « Check your inbox » screen and logout links with an outdated token.
+        $this->screens()->hooks();
+        // WordPress writes to the administrator after every password reset: only when asked to.
+        $general = $this->get_settings('general');
+        if (empty($general['password_reset_admin_notice'])) {
+            remove_action('after_password_reset', 'wp_password_change_notification');
+        }
         // WordPress' own reset screen (wp-login.php) follows the same password rule.
         add_action('validate_password_reset', [$this, 'validate_core_password_reset'], 10, 1);
         
@@ -590,7 +611,7 @@ class Feature extends FeatureBase
                     'user_id' => $user_id,
                     'token' => $token,
                     'type' => 'email_verify',
-                    'expires_at' => date('Y-m-d H:i:s', strtotime('+24 hours')),
+                    'expires_at' => gmdate('Y-m-d H:i:s', time() + DAY_IN_SECONDS),
                 ],
                 ['%d', '%s', '%s', '%s']
             );
@@ -909,6 +930,7 @@ class Feature extends FeatureBase
             $validated_general['use_recaptcha'] = isset($settings['general']['use_recaptcha']) && $settings['general']['use_recaptcha'];
             $validated_general['verification_reminder'] = !empty($settings['general']['verification_reminder']);
             $validated_general['password_changed_notice'] = !empty($settings['general']['password_changed_notice']);
+            $validated_general['password_reset_admin_notice'] = !empty($settings['general']['password_reset_admin_notice']);
 
             // Handle default role
             if (!empty($settings['general']['default_role'])) {
@@ -1247,7 +1269,10 @@ class Feature extends FeatureBase
             'fieldRequired' => __('This field is required', 'cobra-ai'),
             'passwordTooWeak' => __('Password is too weak', 'cobra-ai'),
             'passwordRequirements' => __('Password does not meet the requirements', 'cobra-ai'),
-            'passwordMismatch' => __('Passwords do not match', 'cobra-ai')
+            'passwordMismatch' => __('Passwords do not match', 'cobra-ai'),
+            'checkRequired' => __('Please tick this box', 'cobra-ai'),
+            'invalidEmail' => __('Please enter a valid email address', 'cobra-ai'),
+            'invalidFormat' => __('This format is not accepted', 'cobra-ai')
         ];
     }
 

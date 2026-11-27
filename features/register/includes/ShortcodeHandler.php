@@ -50,7 +50,7 @@ class ShortcodeHandler
      */
     public function prevent_caching_of_form_messages(): void
     {
-        if (!$this->get_flash()) {
+        if (!$this->get_flash() && !isset($_GET['cobra_confirm']) && !isset($_GET['cobra_registered'])) {
             return;
         }
         if (!defined('DONOTCACHEPAGE')) {
@@ -188,10 +188,10 @@ class ShortcodeHandler
                 break;
 
             case 'username':
-                // Validate username format
-                if (!validate_username($value)) {
+                // Validate username format, with the same rule as the form
+                if (($refused = UsernamePolicy::error((string) wp_unslash($_POST['value']))) !== '') {
                     wp_send_json_error([
-                        'message' => __('Invalid username format.', 'cobra-ai')
+                        'message' => $refused
                     ]);
                     return;
                 }
@@ -279,8 +279,26 @@ class ShortcodeHandler
     {
         $this->feature->load_assets();
 
+        // Confirmation link just opened: show the button, signed in or not. Only for the holder of a
+        // valid link: otherwise any account number would reveal part of its address.
+        if (isset($_GET['cobra_confirm'], $_GET['cobra_user'])) {
+            $user_id = absint($_GET['cobra_user']);
+            $token = sanitize_text_field(wp_unslash($_GET['cobra_confirm']));
+            if ($this->feature->registration->has_valid_token($user_id, $token) && EmailVerification::is_unverified($user_id)) {
+                return EmailVerification::confirmation_form($user_id, $token, $this->feature->get_path());
+            }
+        }
+
         if (is_user_logged_in()) {
-            return $this->get_logged_in_message();
+            $verified = isset($_GET['verified']) ? sanitize_key($_GET['verified']) : '';
+            $notice = '';
+            if ($verified === '1' || $verified === 'already') {
+                $text = $verified === '1'
+                    ? __('Your email address is confirmed.', 'cobra-ai')
+                    : __('Your email address is already confirmed.', 'cobra-ai');
+                $notice = '<div class="cobra-message success"><p>' . esc_html($text) . '</p></div>';
+            }
+            return $notice . $this->get_logged_in_message();
         }
 
         ob_start();
@@ -321,10 +339,15 @@ class ShortcodeHandler
             $this->redirect_back();
         }
 
-        // Successful registration
-        wp_safe_redirect($this->get_redirect_url('after_login'));
+        // Successful registration: confirmation screen, or the page chosen in the settings
+        $register = wp_get_raw_referer() ?: $this->get_page_url('register');
+        $register = remove_query_arg(['cobra_registered', 'sent'], $this->get_page_url('register') ?: $register);
+        wp_safe_redirect($this->feature->screens()->after_register_url($this->registered_user_id, $register));
         exit;
     }
+    /** Account created by the form being handled. */
+    private $registered_user_id = 0;
+
     /**
      * Process registration form
      */
@@ -340,6 +363,7 @@ class ShortcodeHandler
             // Create user
             $registration_handler = new UserRegistrationHandler($this->feature);
             $user_id = $registration_handler->register_user($user_data);
+            $this->registered_user_id = (int) $user_id;
 
             return [new \WP_Error(), true];
         } catch (\Exception $e) {
@@ -353,6 +377,15 @@ class ShortcodeHandler
     public function register_form($atts = []): string
     {
         $this->feature->load_assets();
+
+        // Account just created: say what to do next.
+        if (isset($_GET['cobra_registered'])) {
+            $screen = $this->feature->screens()->check_inbox_screen((string) $this->get_page_url('login'));
+            if ($screen !== '') {
+                return $screen;
+            }
+        }
+
         // Get current user
         $current_user = wp_get_current_user();
 
@@ -794,7 +827,9 @@ class ShortcodeHandler
         if (!$response) {
             return new \WP_Error(
                 'recaptcha_required',
-                __('Please complete the reCAPTCHA verification.', 'cobra-ai')
+                method_exists($recaptcha, 'missing_response_message')
+                    ? $recaptcha->missing_response_message()
+                    : __('Please complete the reCAPTCHA verification.', 'cobra-ai')
             );
         }
 

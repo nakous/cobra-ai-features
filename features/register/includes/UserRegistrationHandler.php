@@ -157,19 +157,27 @@ class UserRegistrationHandler
 
         try {
             $user_id = absint($_GET['user_id']);
-            $token = sanitize_text_field($_GET['token']);
+            $token = sanitize_text_field(wp_unslash($_GET['token']));
 
-            // Verify token
-            if (!$this->verify_token($user_id, $token, 'email_verify')) {
-                $redirect_url = add_query_arg(
-                    ['verified' => '0'],
-                    $this->get_page_url('login')
-                );
-                wp_redirect($redirect_url);
+            // Unknown or expired link
+            if (!$this->has_valid_token($user_id, $token)) {
+                wp_redirect(add_query_arg(['verified' => '0'], $this->get_page_url('login')));
                 exit;
             }
 
+            if (!EmailVerification::is_unverified($user_id)) {
+                wp_redirect(add_query_arg(['verified' => 'already'], $this->get_page_url('login')));
+                exit;
+            }
+
+            // Opening the link changes nothing: mail scanners open links before the user does.
+            // The address is confirmed by the button of the page, which sends a POST request.
+            if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || empty($_POST['cobra_confirm_email'])) {
+                $this->ask_confirmation($user_id, $token);
+            }
+
             $this->mark_verified($user_id, true);
+            $this->delete_other_tokens($user_id, $token);
 
             // Still signed in as this user: back to the page the confirmation was asked from.
             $return_url = (string) get_user_meta($user_id, EmailVerification::META_RETURN, true);
@@ -190,6 +198,35 @@ class UserRegistrationHandler
             $this->log_action($user_id ?? 0, 'verify', 'failed', ['error' => $e->getMessage()]);
             wp_die($e->getMessage());
         }
+    }
+
+    /** New confirmation link sent to the address of the account. */
+    public function send_new_confirmation(int $user_id): bool
+    {
+        return $this->email_handler->send_verification_email($user_id, $this->generate_verification_token($user_id));
+    }
+
+    /** Sends the visitor to the page holding the « confirm my address » button. */
+    private function ask_confirmation(int $user_id, string $token): void
+    {
+        $settings = $this->feature->get_settings();
+
+        if (!empty($settings['pages']['login'])) {
+            nocache_headers();
+            wp_safe_redirect(add_query_arg(
+                ['cobra_confirm' => $token, 'cobra_user' => $user_id],
+                $this->get_page_url('login')
+            ));
+            exit;
+        }
+
+        // No login page configured: the button is shown on a plain page.
+        nocache_headers();
+        wp_die(
+            EmailVerification::confirmation_form($user_id, $token, $this->feature->get_path()),
+            esc_html__('Confirm your email address', 'cobra-ai'),
+            ['response' => 200]
+        );
     }
 
     /** Records that the address of this account is confirmed. */
@@ -252,7 +289,10 @@ class UserRegistrationHandler
             throw new \Exception(__('Email address already registered.', 'cobra-ai'));
         }
 
-        // Validate username
+        // Validate username: same rule as the form
+        if (($refused = UsernamePolicy::error((string) $data['username'])) !== '') {
+            throw new \Exception($refused);
+        }
         if (username_exists($data['username'])) {
             throw new \Exception(__('Username already exists.', 'cobra-ai'));
         }
@@ -464,7 +504,7 @@ class UserRegistrationHandler
                 'user_id' => $user_id,
                 'token' => $token,
                 'type' => 'email_verify',
-                'expires_at' => date('Y-m-d H:i:s', strtotime('+24 hours')),
+                'expires_at' => gmdate('Y-m-d H:i:s', time() + DAY_IN_SECONDS),
             ],
             ['%d', '%s', '%s', '%s']
         );
@@ -473,35 +513,35 @@ class UserRegistrationHandler
     }
 
     /**
-     * Verify token
+     * Whether this confirmation link exists and is not expired. The link is not consumed: opening it
+     * again after the confirmation says that the address is already confirmed.
      */
-    private function verify_token(int $user_id, string $token, string $type): bool
+    public function has_valid_token(int $user_id, string $token): bool
     {
         global $wpdb;
 
         $table = $this->feature->get_table_name('verification_tokens');
-        $result = $wpdb->get_row($wpdb->prepare(
-            "SELECT * FROM {$table} 
-            WHERE user_id = %d 
-            AND token = %s 
-            AND type = %s 
-            AND expires_at > NOW()",
+
+        // expires_at is stored in UTC
+        return (bool) $wpdb->get_var($wpdb->prepare(
+            "SELECT id FROM {$table} WHERE user_id = %d AND token = %s AND type = 'email_verify' AND expires_at > %s",
             $user_id,
             $token,
-            $type
+            gmdate('Y-m-d H:i:s')
         ));
+    }
 
-        if ($result) {
-            // Delete used token
-            $wpdb->delete(
-                $table,
-                ['id' => $result->id],
-                ['%d']
-            );
-            return true;
-        }
+    /** Once the address is confirmed, the other links of the account stop working. */
+    private function delete_other_tokens(int $user_id, string $token): void
+    {
+        global $wpdb;
 
-        return false;
+        $table = $this->feature->get_table_name('verification_tokens');
+        $wpdb->query($wpdb->prepare(
+            "DELETE FROM {$table} WHERE user_id = %d AND type = 'email_verify' AND token <> %s",
+            $user_id,
+            $token
+        ));
     }
 
     /**

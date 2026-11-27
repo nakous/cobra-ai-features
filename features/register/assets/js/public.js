@@ -1,336 +1,278 @@
-(function($) {
+/**
+ * Forms of the register module: field errors, password strength and match, availability checks,
+ * password visibility, account tabs and choice cards.
+ */
+(function ($) {
     'use strict';
 
-    // Password strength criteria
-    const PASSWORD_CRITERIA = {
-        minLength: 8,
-        hasUpperCase: /[A-Z]/,
-        hasLowerCase: /[a-z]/,
-        hasNumbers: /[0-9]/,
-        hasSpecialChar: /[^A-Za-z0-9]/,
-        maxLength: 60
-    };
+    var config = window.cobraAIRegister || {};
+    var T = config.i18n || {};
+    var MIN_LENGTH = 8;
+    var FIELDS = 'input:not([type="hidden"]):not([type="submit"]):not([type="radio"]):not([type="file"]), select, textarea';
 
-    class RegistrationForm {
-        constructor() {
-            this.$form = $('#cobra-register-form');
-            this.$password = $('#password');
-            this.$confirmPassword = $('#confirm_password');
-            this.$username = $('#username');
-            this.$email = $('#email');
-            this.$submitButton = this.$form.find('button[type="submit"]');
+    /* ---------- Field errors ---------- */
 
-            if (this.$form.length) {
-                this.initializeHandlers();
-            }
-        }
-
-        initializeHandlers() {
-            // Password strength checker
-            this.$password.on('input', () => this.checkPasswordStrength());
-
-            // Password confirmation checker
-            this.$confirmPassword.on('input', () => this.checkPasswordMatch());
-
-            // Username availability checker
-            this.$username.on('blur', () => this.checkUsernameAvailability());
-
-            // Email availability checker
-            this.$email.on('blur', () => this.checkEmailAvailability());
-
-            // Password visibility toggle
-
-            // Form submission
-            this.$form.on('submit', (e) => this.handleSubmit(e));
-        }
-
-        checkPasswordStrength() {
-            const password = this.$password.val();
-            const $strengthBar = $('.strength-bar');
-            const $strengthText = $('.strength-text');
-
-            if (!password) {
-                this.updateStrengthIndicator($strengthBar, $strengthText, 0, '');
-                return;
-            }
-
-            let score = 0;
-            let feedback = [];
-
-            // Check length
-            if (password.length >= PASSWORD_CRITERIA.minLength) {
-                score++;
-            } else {
-                feedback.push(cobraAIRegister.i18n.passwordTooShort);
-            }
-            if (password.length < PASSWORD_CRITERIA.maxLength) {
-                score++;
-            } else {
-                feedback.push(cobraAIRegister.i18n.passwordTooLong);
-            }
-
-            // Check uppercase
-            if (PASSWORD_CRITERIA.hasUpperCase.test(password)) score++;
-            else feedback.push(cobraAIRegister.i18n.passwordNeedsUpper);
-
-            // Check lowercase
-            if (PASSWORD_CRITERIA.hasLowerCase.test(password)) score++;
-            else feedback.push(cobraAIRegister.i18n.passwordNeedsLower);
-
-            // Check numbers
-            if (PASSWORD_CRITERIA.hasNumbers.test(password)) score++;
-            else feedback.push(cobraAIRegister.i18n.passwordNeedsNumber);
-
-            // Check special characters
-            if (PASSWORD_CRITERIA.hasSpecialChar.test(password)) score++;
-            else feedback.push(cobraAIRegister.i18n.passwordNeedsSpecial);
-
-            // Calculate percentage
-            const strengthPercentage = (score / 5) * 100;
-            
-            // Get strength text
-            let strengthText = '';
-            if (score < 2) strengthText = cobraAIRegister.i18n.veryWeak;
-            else if (score < 3) strengthText = cobraAIRegister.i18n.weak;
-            else if (score < 4) strengthText = cobraAIRegister.i18n.medium;
-            else if (score < 5) strengthText = cobraAIRegister.i18n.strong;
-            else strengthText = cobraAIRegister.i18n.veryStrong;
-
-            // Add feedback if password is weak
-            if (score < 3 && feedback.length) {
-                strengthText += ': ' + feedback.join(', ');
-            }
-
-            this.updateStrengthIndicator($strengthBar, $strengthText, strengthPercentage, strengthText);
-        }
-
-        updateStrengthIndicator($bar, $text, percentage, message) {
-            // Update strength bar
-            $bar.css({
-                'width': `${percentage}%`,
-                'background-color': this.getStrengthColor(percentage)
-            });
-
-            // Update strength text
-            $text.text(message)
-                 .css('color', this.getStrengthColor(percentage));
-        }
-
-        getStrengthColor(percentage) {
-            if (percentage <= 20) return '#dc3232'; // Very weak - Red
-            if (percentage <= 40) return '#dc3232'; // Weak - Red
-            if (percentage <= 60) return '#dba617'; // Medium - Yellow
-            if (percentage <= 80) return '#7ad03a'; // Strong - Light green
-            return '#00a32a'; // Very strong - Green
-        }
-
-        checkPasswordMatch() {
-            const password = this.$password.val();
-            const confirmPassword = this.$confirmPassword.val();
-            const $feedback = this.$confirmPassword.siblings('.password-match-feedback');
-
-            if (!confirmPassword) {
-                this.removePasswordMatchFeedback($feedback);
-                return;
-            }
-
-            if (password === confirmPassword) {
-                this.showPasswordMatchSuccess($feedback);
-            } else {
-                this.showPasswordMatchError($feedback);
-            }
-        }
-
-        removePasswordMatchFeedback($feedback) {
-            $feedback.remove();
-        }
-
-        showPasswordMatchSuccess($feedback) {
-            this.updatePasswordMatchFeedback($feedback, cobraAIRegister.i18n.passwordsMatch, 'success');
-        }
-
-        showPasswordMatchError($feedback) {
-            this.updatePasswordMatchFeedback($feedback, cobraAIRegister.i18n.passwordsMismatch, 'error');
-        }
-
-        updatePasswordMatchFeedback($feedback, message, type) {
-            if ($feedback.length) {
-                $feedback.text(message).attr('class', `password-match-feedback ${type}`);
-            } else {
-                this.$confirmPassword.after(
-                    `<span class="password-match-feedback ${type}">${message}</span>`
-                );
-            }
-        }
-
-        checkUsernameAvailability() {
-            const username = this.$username.val();
-            if (!username) return;
-
-            this.checkAvailability('username', username, this.$username);
-        }
-
-        checkEmailAvailability() {
-            const email = this.$email.val();
-            if (!email) return;
-
-            this.checkAvailability('email', email, this.$email);
-        }
-
-        checkAvailability(type, value, $field) {
-            $.ajax({
-                url: cobraAIRegister.ajax_url,
-                type: 'POST',
-                data: {
-                    action: 'cobra_check_availability',
-                    nonce: cobraAIRegister.nonce,
-                    type: type,
-                    value: value
-                },
-                beforeSend: () => {
-                    $field.addClass('checking');
-                    this.removeAvailabilityFeedback($field);
-                },
-                success: (response) => {
-                    if (response.success) {
-                        this.showAvailabilitySuccess($field);
-                    } else {
-                        this.showAvailabilityError($field, response.data.message);
-                    }
-                },
-                error: () => {
-                    this.showAvailabilityError($field, cobraAIRegister.i18n.checkFailed);
-                },
-                complete: () => {
-                    $field.removeClass('checking');
-                }
-            });
-        }
-
-        removeAvailabilityFeedback($field) {
-            $field.siblings('.availability-feedback').remove();
-        }
-
-        showAvailabilitySuccess($field) {
-            this.updateAvailabilityFeedback(
-                $field,
-                cobraAIRegister.i18n.available,
-                'success'
-            );
-        }
-
-        showAvailabilityError($field, message) {
-            this.updateAvailabilityFeedback($field, message, 'error');
-        }
-
-        updateAvailabilityFeedback($field, message, type) {
-            const $feedback = $field.siblings('.availability-feedback');
-            
-            if ($feedback.length) {
-                $feedback.text(message).attr('class', `availability-feedback ${type}`);
-            } else {
-                $field.after(`<span class="availability-feedback ${type}">${message}</span>`);
-            }
-        }
-
-        handleSubmit(event) {
-            if (!this.validateForm()) {
-                event.preventDefault();
-                return;
-            }
-
-            this.$submitButton.prop('disabled', true).addClass('loading');
-        }
-
-        validateForm() {
-            let isValid = true;
-
-            // Clear previous errors AND password match feedback
-            $('.cobra-form-error').remove();
-            $('.password-match-feedback').remove();
-
-            // Check required fields
-            this.$form.find('[required]').each((index, element) => {
-                const $field = $(element);
-                if (!$field.val()) {
-                    this.showFieldError($field, cobraAIRegister.i18n.fieldRequired);
-                    isValid = false;
-                }
-            });
-
-            // Check password strength
-            if (this.$password.val() && !this.isPasswordStrengthAcceptable()) {
-                const message = this.passwordMissing && this.passwordMissing.length > 0
-                    ? cobraAIRegister.i18n.passwordTooWeak + ': ' + this.passwordMissing.join(', ')
-                    : cobraAIRegister.i18n.passwordTooWeak;
-                this.showFieldError(this.$password, message);
-                isValid = false;
-            }
-
-            // Check password match
-            if (this.$password.val() !== this.$confirmPassword.val()) {
-                this.showFieldError(this.$confirmPassword, cobraAIRegister.i18n.passwordsMismatch);
-                isValid = false;
-            }
-
-            return isValid;
-        }
-
-        isPasswordStrengthAcceptable() {
-            const password = this.$password.val();
-            const missing = [];
-
-            // Same rule as the server: length, one letter, one number
-            if (password.length < PASSWORD_CRITERIA.minLength) {
-                missing.push(cobraAIRegister.i18n.passwordTooShort);
-            }
-            if (!/\p{L}/u.test(password)) {
-                missing.push(cobraAIRegister.i18n.passwordNeedsLetter);
-            }
-            if (!PASSWORD_CRITERIA.hasNumbers.test(password)) {
-                missing.push(cobraAIRegister.i18n.passwordNeedsNumber);
-            }
-
-            // Store missing requirements for error message
-            this.passwordMissing = missing;
-
-            return missing.length === 0;
-        }
-
-        showFieldError($field, message) {
-            if (!$field.siblings('.cobra-form-error').length) {
-                $field.after(`<span class="cobra-form-error">${message}</span>`);
-            }
-        }
+    function row($field) {
+        var $row = $field.closest('.cobra-form-row');
+        return $row.length ? $row : $field.parent();
     }
 
-    // Initialize when document is ready
-    $(document).ready(() => {
-        new RegistrationForm();
+    function setError($field, message) {
+        var $row = row($field);
+        $row.addClass('has-error').children('.cobra-form-error').remove();
+        $row.children('.availability-feedback, .password-match-feedback').remove();
+        $row.append($('<span class="cobra-form-error" role="alert"></span>').text(message));
+        $field.attr('aria-invalid', 'true');
+    }
 
-     
-    });
-   
-})(jQuery);
-jQuery(document).ready(function($) {
-    $('.toggle-password').on('click', function() {
-        const $button = $(this);
-        const $input = $button.parent().find('input');
-        const $icon = $button.find('.cobra-ai-eye');
-        
-       
-        
-        if ($input.attr('type') === 'password') {
-            $input.attr('type', 'text');
-            $icon.addClass('is-visible');
-            $button.attr('aria-label', 'Hide password');
-           
-        } else {
-            $input.attr('type', 'password');
-            $icon.removeClass('is-visible');
-            $button.attr('aria-label', 'Show password');
-            
+    function clearError($field) {
+        var $row = row($field);
+        $row.removeClass('has-error').children('.cobra-form-error').remove();
+        $field.removeAttr('aria-invalid');
+    }
+
+    /** What the new password lacks, as the server rule: length, one letter, one number. */
+    function missingFromPassword(password) {
+        var missing = [];
+        if (password.length < MIN_LENGTH) {
+            missing.push(T.passwordTooShort);
         }
-         
+        if (!/\p{L}/u.test(password)) {
+            missing.push(T.passwordNeedsLetter);
+        }
+        if (!/[0-9]/.test(password)) {
+            missing.push(T.passwordNeedsNumber);
+        }
+        return missing;
+    }
+
+    /** Why a field is refused, or an empty string. */
+    function problem(field) {
+        var $field = $(field);
+        var value = field.type === 'password' ? field.value : $.trim(field.value || '');
+
+        if (field.disabled || field.readOnly) {
+            return '';
+        }
+        if (field.required && (field.type === 'checkbox' ? !field.checked : value === '')) {
+            return field.type === 'checkbox' ? T.checkRequired : T.fieldRequired;
+        }
+        if (value === '') {
+            return '';
+        }
+        if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            return T.invalidEmail;
+        }
+        if (field.getAttribute('pattern') && !new RegExp('^(?:' + field.getAttribute('pattern') + ')$').test(value)) {
+            return field.getAttribute('title') || T.invalidFormat;
+        }
+        if ($field.is('[data-cobra-new-password]')) {
+            var missing = missingFromPassword(field.value);
+            if (missing.length) {
+                return T.passwordTooWeak + ' : ' + missing.join(', ');
+            }
+        }
+        var other = $field.attr('data-cobra-confirm');
+        if (other && field.value !== $(field.form).find(other).val()) {
+            return T.passwordsMismatch;
+        }
+        return '';
+    }
+
+    function check(field) {
+        var message = problem(field);
+        if (message) {
+            setError($(field), message);
+        } else {
+            clearError($(field));
+        }
+        return !message;
+    }
+
+    /* ---------- Password strength and match ---------- */
+
+    function updateStrength(field) {
+        var password = field.value;
+        var $meter = row($(field)).find('.password-strength-meter');
+        var score = 0;
+
+        if (password) {
+            score = [password.length >= MIN_LENGTH, /\p{Ll}/u.test(password), /\p{Lu}/u.test(password),
+                /[0-9]/.test(password), /[^\p{L}0-9]/u.test(password)].filter(Boolean).length;
+        }
+
+        var colors = ['#b32d2e', '#b32d2e', '#b32d2e', '#b7791f', '#2e8540', '#1e7e34'];
+        var labels = ['', T.veryWeak, T.weak, T.medium, T.strong, T.veryStrong];
+        $meter.find('.strength-bar').css({ width: (score * 20) + '%', backgroundColor: colors[score] });
+        $meter.find('.strength-text').text(labels[score] || '').css('color', colors[score]);
+
+        // Checklist of the reset page
+        var $form = $(field.form).parent();
+        $form.find('.requirement[data-requirement="length"]').toggleClass('met', password.length >= MIN_LENGTH);
+        $form.find('.requirement[data-requirement="letter"]').toggleClass('met', /\p{L}/u.test(password));
+        $form.find('.requirement[data-requirement="number"]').toggleClass('met', /[0-9]/.test(password));
+    }
+
+    /** Message under the confirmation field, kept up to date whichever of the two fields changes. */
+    function updateMatch(form) {
+        $(form).find('[data-cobra-confirm]').each(function () {
+            var $confirm = $(this);
+            var $row = row($confirm);
+            $row.children('.password-match-feedback').remove();
+            clearError($confirm);
+            if (!this.value) {
+                return;
+            }
+            var same = this.value === $(form).find($confirm.attr('data-cobra-confirm')).val();
+            $row.append($('<span class="password-match-feedback" role="status"></span>')
+                .addClass(same ? 'success' : 'error')
+                .text(same ? T.passwordsMatch : T.passwordsMismatch));
+        });
+    }
+
+    /* ---------- Availability of the user name and email address ---------- */
+
+    function checkAvailability(type, field) {
+        var $field = $(field);
+        var value = $.trim(field.value);
+        row($field).children('.availability-feedback').remove();
+
+        // The format is checked first: a refused value is never announced as available.
+        if (!value || !check(field)) {
+            return;
+        }
+        $field.addClass('checking');
+        $.post(config.ajax_url, { action: 'cobra_check_availability', nonce: config.nonce, type: type, value: value })
+            .done(function (response) {
+                if ($.trim(field.value) !== value) {
+                    return;
+                }
+                if (response.success) {
+                    row($field).append($('<span class="availability-feedback success" role="status"></span>').text(T.available));
+                } else {
+                    setError($field, response.data.message);
+                }
+            })
+            .fail(function () {
+                row($field).append($('<span class="availability-feedback error" role="status"></span>').text(T.checkFailed));
+            })
+            .always(function () {
+                $field.removeClass('checking');
+            });
+    }
+
+    /* ---------- Submission ---------- */
+
+    // Capture on window: runs before reCAPTCHA and before the other handlers of the page.
+    window.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || !$(form).is('form.cobra-form[data-cobra-validate]')) {
+            return;
+        }
+        var invalid = $(form).find(FIELDS).filter(function () {
+            return !check(this);
+        });
+        var $button = $(form).find('button[type="submit"]');
+        if (invalid.length) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            $button.removeClass('loading');
+            invalid.first().trigger('focus');
+            return;
+        }
+        $button.addClass('loading');
+    }, true);
+
+    $(function () {
+        // Errors are shown under the fields instead of the browser bubbles.
+        $('form.cobra-form').not('.cobra-contact-form').attr({ novalidate: 'novalidate', 'data-cobra-validate': '1' });
+
+        // Coming back with the browser button must not leave a spinning button.
+        $(window).on('pageshow', function () {
+            $('.cobra-button.loading').removeClass('loading');
+        });
+
+        $(document)
+            .on('input change', 'form[data-cobra-validate] :input', function () {
+                if ($(this).is('[data-cobra-new-password]')) {
+                    updateStrength(this);
+                }
+                if ($(this).is('[data-cobra-new-password], [data-cobra-confirm]')) {
+                    updateMatch(this.form);
+                }
+                if (row($(this)).hasClass('has-error') && !$(this).is('[data-cobra-confirm]')) {
+                    check(this);
+                }
+            })
+            .on('input', '#cobra-register-form #username, #cobra-register-form #email', function () {
+                row($(this)).children('.availability-feedback').remove();
+            })
+            .on('blur', '#cobra-register-form #username', function () {
+                checkAvailability('username', this);
+            })
+            .on('blur', '#cobra-register-form #email', function () {
+                checkAvailability('email', this);
+            });
+
+        $(document).on('click', '.toggle-password', function () {
+            var $button = $(this);
+            var $input = $button.parent().find('input');
+            var show = $input.attr('type') === 'password';
+            $input.attr('type', show ? 'text' : 'password');
+            $button.find('.cobra-ai-eye').toggleClass('is-visible', show);
+            $button.attr({ 'aria-label': show ? T.hidePassword : T.showPassword, 'aria-pressed': show ? 'true' : 'false' });
+        });
+
+        // Choice cards: clicking the selected card removes the choice.
+        $('.cobra-choice-card input').each(function () {
+            this.dataset.was = this.checked ? '1' : '';
+        }).on('click', function () {
+            var $group = $(this.form).find('input[type="radio"][name="' + this.name + '"]');
+            if (this.dataset.was === '1') {
+                this.checked = false;
+            }
+            var checked = this.checked;
+            $group.each(function () {
+                this.dataset.was = '';
+            });
+            this.dataset.was = checked ? '1' : '';
+        });
+
+        // Account tabs
+        var $tabs = $('.cobra-account-wrapper .cobra-tabs a');
+        $tabs.on('click', function (event) {
+            event.preventDefault();
+            var tab = $(this).data('tab');
+            $tabs.removeClass('active');
+            $(this).addClass('active');
+            $('.cobra-account-wrapper .cobra-tab-content').removeClass('active');
+            $('#' + tab + '-content').addClass('active');
+            // On a small screen the tabs scroll sideways: the chosen one stays visible.
+            var list = this.closest('.cobra-tabs');
+            if (list) {
+                list.scrollLeft += this.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - this.offsetWidth) / 2;
+            }
+            history.replaceState(null, '', $(this).attr('href'));
+        });
+        if (window.location.hash) {
+            $tabs.filter(function () {
+                return $(this).attr('href') === window.location.hash;
+            }).trigger('click');
+        }
+
+        // Profile picture
+        $('#avatar').on('change', function () {
+            var file = this.files && this.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('.cobra-avatar-preview img').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        $('input[name="remove_avatar"]').on('change', function () {
+            $('#avatar').prop('disabled', this.checked);
+        });
     });
-});
+})(jQuery);

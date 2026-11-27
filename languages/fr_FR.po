@@ -7266,7 +7266,7 @@ msgid "Include at least one letter"
 msgstr "Ajoutez au moins une lettre"
 
 msgid "Confirm your email address"
-msgstr "Confirmez votre adresse e-mail"
+msgstr "Confirmez votre adresse e‑mail"
 
 msgid "A confirmation link can be sent to %s."
 msgstr "Un lien de confirmation peut être envoyé à %s."
@@ -7579,3 +7579,118 @@ msgstr "Rappeler une fois aux destinataires les messages sans réponse après 48
 
 msgid "Unanswered Messages Template"
 msgstr "Modèle du rappel des messages sans réponse"
+
+msgid "Click the button below to confirm the address of your account."
+msgstr "Cliquez sur le bouton ci-dessous pour confirmer l’adresse de votre compte."
+
+msgid "Confirm my address"
+msgstr "Confirmer mon adresse"
+
+msgid "Your email address is confirmed."
+msgstr "Votre adresse e-mail est confirmée."
+
+msgid "Your email address is already confirmed."
+msgstr "Votre adresse e-mail est déjà confirmée."
+
+msgid "Your email address is already confirmed. You can sign in."
+msgstr "Votre adresse e-mail est déjà confirmée. Vous pouvez vous connecter."
+
+msgid "Please tick this box"
+msgstr "Veuillez cocher cette case"
+
+msgid "Please enter a valid email address"
+msgstr "Saisissez une adresse e-mail valide"
+
+msgid "This format is not accepted"
+msgstr "Ce format n’est pas accepté"
+
+msgid "Check your inbox"
+msgstr "Vérifiez votre boîte e-mail"
+
+msgid "Your account has been created. We sent a confirmation email to:"
+msgstr "Votre compte est créé. Nous avons envoyé un e-mail de confirmation à :"
+
+msgid "Open it and confirm your address to finish your registration."
+msgstr "Ouvrez-le et confirmez votre adresse pour terminer votre inscription."
+
+msgid "Nothing received? Check your spam folder."
+msgstr "Rien reçu ? Regardez dans vos courriers indésirables."
+
+msgid "The email has been sent again."
+msgstr "L’e-mail a été renvoyé."
+
+msgid "Send the email again"
+msgstr "Renvoyer l’e-mail"
+
+msgid "Sign in"
+msgstr "Se connecter"
+
+msgid "Your password has been changed."
+msgstr "Votre mot de passe a été modifié."
+
+msgid "Contact us about my data"
+msgstr "Nous contacter à propos de mes données"
+
+msgid "Administrator notice"
+msgstr "Avis à l’administrateur"
+
+msgid "Write to the administrator when a user resets a password"
+msgstr "Écrire à l’administrateur quand un utilisateur réinitialise son mot de passe"
+
+msgid "After Registration"
+msgstr "Après l’inscription"
+
+msgid "Leave empty to show the « check your inbox » screen on the registration page."
+msgstr "Laisser vide pour afficher l’écran « Vérifiez votre boîte e-mail » sur la page d’inscription."
+
+msgid "General Inquiry"
+msgstr "Question générale"
+
+msgid "Technical Support"
+msgstr "Assistance technique"
+
+msgid "Billing Question"
+msgstr "Question de facturation"
+
+msgid "Feedback"
+msgstr "Avis et suggestions"
+
+msgid "New message from the contact form"
+msgstr "Nouveau message du formulaire de contact"
+
+msgid "A new message has been submitted on {{site_name}}:"
+msgstr "Un nouveau message a été envoyé sur {{site_name}} :"
+
+msgid "Subject:"
+msgstr "Sujet :"
+
+msgid "Hello {{name}},"
+msgstr "Bonjour {{name}},"
+
+msgid "Thank you for contacting us. Here is our answer:"
+msgstr "Merci de nous avoir contactés. Voici notre réponse :"
+
+msgid "Your message:"
+msgstr "Votre message :"
+
+msgid "If you have any other question, do not hesitate to contact us again."
+msgstr "Pour toute autre question, n’hésitez pas à nous recontacter."
+
+msgid "Your response is saved, but the email could not be sent. Check the email settings and try again."
+msgstr "Votre réponse est enregistrée, mais l’e-mail n’a pas pu être envoyé. Vérifiez les réglages d’envoi puis réessayez."
+
+msgid "Load reCAPTCHA on every page"
+msgstr "Charger reCAPTCHA sur toutes les pages"
+
+msgid "Disable submit button until reCAPTCHA is completed (reCAPTCHA v2 only)"
+msgstr "Désactiver le bouton d’envoi tant que reCAPTCHA n’est pas rempli (reCAPTCHA v2 seulement)"
+
+msgid "The security check could not load. Disable your ad blocker, reload the page and try again."
+msgstr "La vérification de sécurité n’a pas pu se charger. Désactivez votre bloqueur de publicités, rechargez la page puis réessayez."
+
+msgid "Sign in with Google"
+msgstr "Se connecter avec Google"
+
+msgctxt "separator between two ways of signing in"
+msgid "or"
+msgstr "ou"

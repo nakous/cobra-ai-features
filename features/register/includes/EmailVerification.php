@@ -54,6 +54,28 @@ class EmailVerification
         }
     }
 
+    /** « Confirm my address » button shown when a confirmation link is opened. */
+    public static function confirmation_form(int $user_id, string $token, string $path): string
+    {
+        $user = get_user_by('id', $user_id);
+        $address = $user ? self::mask_email($user->user_email) : '';
+        $action = add_query_arg(
+            ['action' => 'verify_email', 'token' => rawurlencode($token), 'user_id' => $user_id],
+            home_url('/')
+        );
+
+        ob_start();
+        include $path . 'views/forms/confirm-email.php';
+        return (string) ob_get_clean();
+    }
+
+    /** « j•••@example.com » */
+    public static function mask_email(string $email): string
+    {
+        $at = strrpos($email, '@');
+        return $at ? substr($email, 0, 1) . '•••' . substr($email, $at) : '';
+    }
+
     /** Page the user comes back to once the address is confirmed (same site only). */
     public static function set_return_url(int $user_id, string $url): void
     {
