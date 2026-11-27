@@ -7477,3 +7477,15 @@ msgstr "Bloquer les e-mails"
 
 msgid "Unblock e-mails"
 msgstr "Débloquer les e-mails"
+
+msgid "My notifications"
+msgstr "Mes notifications"
+
+msgid "Your choices are saved."
+msgstr "Vos choix sont enregistrés."
+
+msgid "E-mails about your account and your purchases are always sent."
+msgstr "Les e-mails liés à votre compte et à vos achats restent envoyés."
+
+msgid "Save"
+msgstr "Enregistrer"

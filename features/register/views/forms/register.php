@@ -156,6 +156,8 @@ do_action('cobra_before_register_form');
                 </div>
             <?php endforeach; ?>
 
+            <?php \CobraAI\Features\Register\ChoiceFields::render(); ?>
+
             <?php if ($this->is_recaptcha_enabled()): ?>
                 <div class="cobra-form-row recaptcha">
                     <?php $this->render_recaptcha('register'); ?>
@@ -229,6 +231,16 @@ do_action('cobra_before_register_form');
         display: block;
         margin-bottom: 5px;
         font-weight: 500;
+    }
+
+    .cobra-form-row select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: #fff;
+        font-size: 16px;
     }
 
     .cobra-form-row input[type="text"],

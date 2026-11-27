@@ -66,6 +66,8 @@ class Feature extends FeatureBase
         require_once __DIR__ . '/includes/LoginProtection.php';
         require_once __DIR__ . '/includes/PasswordPolicy.php';
         require_once __DIR__ . '/includes/EmailVerification.php';
+        require_once __DIR__ . '/includes/ChoiceFields.php';
+        require_once __DIR__ . '/includes/Notifications.php';
 
         // Initialize components
         $this->init_components();
@@ -208,6 +210,7 @@ class Feature extends FeatureBase
         // resend_verification
         add_action('wp_ajax_cobra_resend_verification', [$this->registration, 'handle_resend_verification']);
         (new EmailVerification($this->registration))->hooks();
+        (new Notifications())->hooks();
         // Account page « change password » form, handled before any output.
         add_action('template_redirect', [$this->shortcode, 'handle_password_change']);
         // WordPress' own reset screen (wp-login.php) follows the same password rule.

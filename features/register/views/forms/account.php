@@ -130,6 +130,8 @@ $current_user = wp_get_current_user();
                 </div>
             <?php endforeach; ?>
 
+            <?php \CobraAI\Features\Register\ChoiceFields::render(get_current_user_id()); ?>
+
             <div class="cobra-form-row">
                 <button type="submit" class="cobra-button">
                     <?php _e('Update Profile', 'cobra-ai'); ?>
@@ -369,6 +371,16 @@ $current_user = wp_get_current_user();
     .cobra-form-row label {
         display: block;
         margin-bottom: 5px;
+    }
+
+    .cobra-form-row select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: #fff;
+        font-size: 16px;
     }
 
     .cobra-form-row input[type="text"],
