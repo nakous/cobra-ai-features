@@ -545,11 +545,26 @@ class Feature extends FeatureBase
 
     
 
+    /** Message for a form sent without the reCAPTCHA response. */
+    public function missing_response_message(): string
+    {
+        $settings = $this->get_settings();
+
+        // With v3 there is nothing to complete: the script did not load.
+        return ($settings['version'] ?? '') === 'v3'
+            ? __('The security check could not load. Disable your ad blocker, reload the page and try again.', 'cobra-ai')
+            : __('Please complete the reCAPTCHA verification.', 'cobra-ai');
+    }
+
     /**
      * Get error message
      */
     private function get_error_message(string $code): string
     {
+        if ($code === 'missing_input_response' && ($this->get_settings()['version'] ?? '') === 'v3') {
+            return $this->missing_response_message();
+        }
+
         $settings = $this->get_settings();
         $messages = $settings['error_messages'] ?? [];
 

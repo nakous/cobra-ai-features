@@ -12,7 +12,9 @@
 }
 
 .cobra-google-auth-wrapper::after {
-    content: '-||-';
+    content: attr(data-label);
+    box-shadow: none;
+    border: 0;
     position: absolute;
     bottom: -10px;
     left: 50%;

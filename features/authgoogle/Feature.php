@@ -13,7 +13,7 @@ class Feature extends FeatureBase
     protected string $feature_id = 'authgoogle';
     protected string $name = 'Google Authentication';
     protected string $description = 'Allow users to login with their Google accounts and set them as subscribers';
-    protected string $version = '1.1.0';
+    protected string $version = '1.2.0';
     protected string $author = 'Onlevelup.com';
     protected bool $has_settings = true;
     
@@ -71,6 +71,14 @@ class Feature extends FeatureBase
         }
     }
     
+    /** Text of the button: the default one follows the language of the site, even once saved. */
+    public function button_text(): string
+    {
+        $text = (string) $this->get_settings('login.button_text', '');
+
+        return $text === '' || $text === 'Login with Google' ? __('Sign in with Google', 'cobra-ai') : $text;
+    }
+
     /**
      * Render Google login button for Cobra AI forms
      */
@@ -80,7 +88,8 @@ class Feature extends FeatureBase
             return;
         }
         
-        echo '<div class="cobra-google-auth-wrapper">';
+        // The word of the separator under the button is given to the stylesheet.
+        echo '<div class="cobra-google-auth-wrapper" data-label="' . esc_attr_x('or', 'separator between two ways of signing in', 'cobra-ai') . '">';
         if (!empty($_GET['cobra_google_error'])) {
             echo '<div class="cobra-google-error">'
                 . esc_html($this->get_google_error_message(sanitize_key(wp_unslash($_GET['cobra_google_error']))))
@@ -184,7 +193,7 @@ class Feature extends FeatureBase
         wp_localize_script('cobra-google-login', 'cobraGoogleLogin', [
             'client_id' => $sets["google"]['client_id'],
             'redirect_uri' => $sets["google"]['redirect_uri'],
-            'button_text' => $this->get_settings('login.button_text', __('Login with Google', 'cobra-ai')),
+            'button_text' => $this->button_text(),
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('cobra-google-login'),
             'is_user_logged_in' => is_user_logged_in(),
@@ -254,7 +263,7 @@ class Feature extends FeatureBase
     {
         $this->enqueue_google_assets();
 
-        $button_text = $this->get_settings('login.button_text', __('Login with Google', 'cobra-ai'));
+        $button_text = $this->button_text();
         
         ob_start();
         ?>

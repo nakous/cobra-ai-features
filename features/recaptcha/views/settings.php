@@ -272,21 +272,9 @@ $current_version = $settings['version'] ?? 'v2';
                                 <input type="hidden" name="settings[enabled_forms][custom_form]" value="0">
                                 <input type="checkbox" name="settings[enabled_forms][custom_form]" value="1"
                                     <?php checked($settings['enabled_forms']['custom_form'] ?? false); ?>>
-                                <?php echo esc_html__('Custom Form', 'cobra-ai'); ?>
+                                <?php echo esc_html__('Load reCAPTCHA on every page', 'cobra-ai'); ?>
                             </label>
                         </fieldset>
-                    </td>
-                </tr>
-                <tr id="custom-form-settings" <?php echo empty($settings['enabled_forms']['custom_form']) ? 'style="display:none;"' : ''; ?>>
-                    <th scope="row">
-                        <label for="custom_form_selectors"><?php echo esc_html__('Custom Form Selectors', 'cobra-ai'); ?></label>
-                    </th>
-                    <td>
-                        <textarea id="custom_form_selectors" name="settings[custom_form_selectors]"
-                            class="large-text code" rows="4"><?php echo esc_textarea($settings['custom_form_selectors'] ?? ''); ?></textarea>
-                        <p class="description">
-                            <?php echo esc_html__('Enter CSS selectors for custom forms (one per line). Example: #my-form, .custom-form', 'cobra-ai'); ?>
-                        </p>
                     </td>
                 </tr>
             </table>
@@ -305,7 +293,7 @@ $current_version = $settings['version'] ?? 'v2';
                             <input type="hidden" name="settings[disable_submit]" value="0">
                             <input type="checkbox" id="disable_submit" name="settings[disable_submit]" value="1"
                                 <?php checked($settings['disable_submit'] ?? true); ?>>
-                            <?php echo esc_html__('Disable submit button until reCAPTCHA is completed', 'cobra-ai'); ?>
+                            <?php echo esc_html__('Disable submit button until reCAPTCHA is completed (reCAPTCHA v2 only)', 'cobra-ai'); ?>
                         </label>
                     </td>
                 </tr>
@@ -427,10 +415,6 @@ $current_version = $settings['version'] ?? 'v2';
             $('#badge-settings').toggle(version !== 'v2');
         });
 
-        // Toggle custom form settings
-        $('input[name="settings[enabled_forms][custom_form]"]').on('change', function() {
-            $('#custom-form-settings').toggle(this.checked);
-        });
 
         // Test reCAPTCHA functionality
         $('#test-recaptcha').on('click', function() {

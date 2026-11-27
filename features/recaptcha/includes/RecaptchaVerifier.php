@@ -300,6 +300,10 @@ class RecaptchaVerifier {
         $settings = $this->feature->get_settings();
         $messages = $settings['error_messages'] ?? [];
 
+        if ($code === 'missing_input_response' && ($settings['version'] ?? '') === 'v3') {
+            return $this->feature->missing_response_message();
+        }
+
         return $messages[$code] ?? $this->get_default_error_message($code);
     }
 
