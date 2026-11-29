@@ -13,7 +13,7 @@ class Feature extends FeatureBase
     protected string $feature_id = 'authgoogle';
     protected string $name = 'Google Authentication';
     protected string $description = 'Allow users to login with their Google accounts and set them as subscribers';
-    protected string $version = '1.2.0';
+    protected string $version = '1.2.1';
     protected string $author = 'Onlevelup.com';
     protected bool $has_settings = true;
     

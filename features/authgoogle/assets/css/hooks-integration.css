@@ -88,18 +88,6 @@
     margin-top: 0;
 }
 
-/* Dark theme support */
-@media (prefers-color-scheme: dark) {
-    .cobra-google-auth-wrapper {
-        border-bottom-color: #444;
-    }
-    
-    .cobra-google-auth-wrapper::after {
-        background: #1a1a1a;
-        color: #ccc;
-    }
-}
-
 /* Loading state for Google button */
 .cobra-google-auth-wrapper .cobra-google-login-btn.loading {
     position: relative;
